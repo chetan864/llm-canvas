@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model canvas</title>
+<style>
+:root{--bg:#eef2f4;--ink:#14232b;--card:#fff;--line:#b8c6cd}
+@media(prefers-color-scheme:dark){:root{--bg:#132027;--ink:#e4eef2;--card:#1c2d36;--line:#3d545f;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-items:center;border-bottom:1px solid var(--line)}
+textarea{flex:1;min-width:220px}textarea,button,select{font:inherit;padding:6px}
+#board{position:relative;height:calc(100vh - 110px);overflow:auto;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.card{position:absolute;width:300px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:6px}
+.card b{display:block;padding:6px 10px;cursor:move;touch-action:none}
+.card pre{margin:0;padding:0 10px 10px;max-height:260px;overflow:auto;white-space:pre-wrap;font:inherit}
+</style>
+<header><div id="signin"></div><textarea id="task" rows="2" placeholder="What should the models build or design?"></textarea>
+<span id="picks"></span><button id="run">Start discussion</button><span id="status"></span></header>
+<p style="margin:6px 10px">Bring your own API keys. They stay in this tab and go only to each provider. Usage is billed to you.</p>
+<div id="board"></div>
+<script>
+const $=id=>document.getElementById(id),colors={claude:'#c2603f',chatgpt:'#0f8a6c',gemini:'#3b6fd4',slm:'#8a55b8'};
+const CLIENT_ID=''; // paste your Google OAuth client ID to show sign-in
+const M={claude:'claude-sonnet-5-6',chatgpt:'gpt-6.1-sol',gemini:'gemini-4-argon'},keys={};
+async function post(url,headers,body){
+ const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error?.message||'HTTP '+r.status);return j;
+}
+async function api(u,{model:n,prompt}){
+ const key=keys[n],model=M[n],messages=[{role:'user',content:prompt}];
+ if(!key)return{text:`[DEMO, no real model] add your ${n} key to hear from it.`};
+ if(n==='claude'){const j=await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model,max_tokens:8000,messages});return{text:j.content.filter(c=>c.type==='text').map(c=>c.text).join('\n')};}
+ if(n==='chatgpt'){const j=await post('https://api.openai.com/v1/chat/completions',{authorization:'Bearer '+key},{model,max_completion_tokens:8000,messages});return{text:j.choices[0].message.content};}
+ const j=await post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{'x-goog-api-key':key},{contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:8000}});
+ return{text:(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('')};
+}
+function card(title,color,x,y){
+ const d=document.createElement('div'),h=document.createElement('b'),p=document.createElement('pre');
+ d.className='card';d.style.cssText=`left:${x}px;top:${y}px;--c:${color}`;h.textContent=title;p.textContent='Thinking…';d.append(h,p);$('board').append(d);
+ h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);const dx=e.clientX-d.offsetLeft,dy=e.clientY-d.offsetTop;h.onpointermove=m=>{d.style.left=m.clientX-dx+'px';d.style.top=m.clientY-dy+'px'};h.onpointerup=()=>h.onpointermove=null};
+ return p;
+}
+const ROLES={claude:'builder',chatgpt:'reviewer and tester',gemini:'systems architect and synthesizer',slm:"devil's advocate"};
+let live=[];
+async function turn(model,title,prompt,x,y){
+ const out=card(title,colors[model],x,y);
+ try{const {text}=await api('/api/turn',{model,prompt});out.textContent=text;return text;}catch(e){out.textContent='Failed: '+e.message;return null;}
+}
+const pick=(want,team)=>[want,...team].find(m=>team.includes(m)&&live.includes(m))||team[0];
+$('run').onclick=async()=>{
+ const task=$('task').value.trim(),team=[...document.querySelectorAll('#picks input:checked')].map(i=>i.value);
+ if(!task||!team.length){$('status').textContent='Enter a task and pick a model.';return;}
+ $('run').disabled=true;$('board').textContent='';
+ const join=o=>o.map(([n,t])=>`--- ${n} (${ROLES[n]}) ---\n${t}`).join('\n');
+ const round=async(label,y,make)=>(await Promise.all(team.map(async(m,i)=>[m,await turn(m,`${m}: ${ROLES[m]}, ${label}`,make(m),20+i*320,y)]))).filter(r=>r[1]);
+ $('status').textContent='Independent ideas';
+ const ideas=await round('idea',20,m=>`Task: ${task}\nYou are the ${ROLES[m]}. Without seeing others, propose your approach in under 200 words.`);
+ $('status').textContent='Critique';
+ const crit=await round('critique',340,m=>`Task: ${task}\n${join(ideas)}\nYou are the ${ROLES[m]}. Do not just agree. Name the biggest flaw, give your evidence, and say how to test it. Under 150 words.`);
+ $('status').textContent='Finding disagreements';
+ const talk=join(ideas)+'\n'+join(crit),s=pick('gemini',team);
+ const raw=await turn(s,`${s}: disagreements`,`Task: ${task}\n${talk}\nReply with only a JSON array of up to 4 real disagreements: [{"topic":"","a":"option and who backs it","b":"option and who backs it","tradeoff":""}]. Use [] if none.`,20,660);
+ let list=[];try{list=JSON.parse(raw.slice(raw.indexOf('['),raw.lastIndexOf(']')+1))}catch{}
+ const box=card('Your call','#d29a16',340,660);box.textContent=list.length?'':'No structured disagreements. Add your notes below.';
+ list.forEach((d,i)=>{
+  box.append(Object.assign(document.createElement('strong'),{textContent:`\n${d.topic} (${d.tradeoff})\n`}));
+  for(const v of [d.a,d.b]){const l=document.createElement('label'),r=Object.assign(document.createElement('input'),{type:'radio',name:'d'+i,value:`${d.topic}: ${v}`});l.append(r,` ${v}\n`);box.append(l);}
+ });
+ const note=Object.assign(document.createElement('textarea'),{placeholder:'Veto or extra instructions'}),go=Object.assign(document.createElement('button'),{textContent:'Build with my choices'});
+ box.append('\n',note,'\n',go);$('status').textContent='Waiting for you';$('run').disabled=false;
+ go.onclick=async()=>{
+  go.disabled=true;$('status').textContent='Building';
+  const picks=[...box.querySelectorAll('input:checked')].map(i=>i.value).join('\n'),b=pick('claude',team);
+  const code=await turn(b,`${b}: build`,`Task: ${task}\n${talk}\nThe human decided (this overrides the models):\n${picks}\n${note.value}\nBuild a small working version as one HTML file. Reply with code only.`,660,660);
+  if(code){const t=pick('chatgpt',team);await turn(t,`${t}: review of the build (not executed)`,`Task: ${task}\nReview this code for bugs and edge cases. List test steps a human can run.\n${code}`,980,660);}
+  $('status').textContent='Done';go.disabled=false;
+ };
+};
+for(const n in M){
+ const l=document.createElement('label'),c=Object.assign(document.createElement('input'),{type:'checkbox',value:n,checked:true}),k=Object.assign(document.createElement('input'),{type:'password',placeholder:n+' API key',autocomplete:'off'});
+ k.oninput=()=>{keys[n]=k.value.trim();live=Object.keys(keys).filter(x=>keys[x])};l.append(c,` ${n} `,k,' ');$('picks').append(l);
+}
+if(CLIENT_ID){
+ $('run').hidden=true;const g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';
+ g.onload=()=>{google.accounts.id.initialize({client_id:CLIENT_ID,auto_select:true,callback:()=>{$('run').hidden=false;$('signin').textContent='Signed in'}});google.accounts.id.renderButton($('signin'),{});google.accounts.id.prompt()};document.head.append(g);
+}
+</script>
