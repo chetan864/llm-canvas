@@ -11,3 +11,4 @@ Create an OAuth "Web application" client, add https://<username>.github.io as an
 
 ## Keys
 Each visitor enters their own. Never commit a key. Use a key with a low spending limit.
+
