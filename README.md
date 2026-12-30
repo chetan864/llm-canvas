@@ -45,6 +45,8 @@ model-canvas build "a bill splitter" --demo  # the same, in the terminal
 
 It can also tell Slack, Teams, Google Chat, email or your AWS, Azure or Google Cloud function when a person is needed or a tool is ready: [deploy/connect](deploy/connect).
 
+It is ready to try and to pilot with one team. It is not ready as a company-wide service: runs are kept in memory, approver names are not checked, and there is no company sign-in.
+
 Setup, every call, safety and a runbook: https://chetan864.github.io/llm-canvas/api.html
 
 Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sandbox code, and a test checks that the two stay the same.
