@@ -416,7 +416,7 @@ function codeOf(t){
  const m=t.match(/```(?:html)?\s*\n([\s\S]*?)```/);return m&&/<\w/.test(m[1])?m[1].trim():'';
 }
 // What was said around the code: a line or two for the conversation.
-const noteOf=t=>{const a=t.search(/```|<!doctype html|<html/i);return(a<0?t:t.slice(0,a)).replace(/^\s*NOTE:\s*/i,'').trim().slice(0,600)};
+const noteOf=t=>{const a=t.search(/```|<!doctype html|<html/i);return(a<0?t:t.slice(0,a)).replace(/^\s*NOTE:\s*/i,'').trim().slice(0,1200)};
 const list=v=>Array.isArray(v)?v:[],str=(v,n=600)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'';
 const intro=(n,task)=>`You are ${nm(n)}, the ${JOBS[n]} in a team of three. ⟦A⟧ is the Architect, ⟦B⟧ is the Builder and ⟦T⟧ is the Tester. Together you develop one piece of software for a customer.\nCustomer request: ${task}\n${LIMITS}`;
 
@@ -460,31 +460,37 @@ async function develop(task,sample){
  await makeItPass(spec);
  // 4. The tester reviews, and marks it complete
  phase(3);
- for(let i=0;i<2;i++){
+ job.review=null;
+ for(let i=0;i<3;i++){ // sent back twice at most
   if(!job.best.run.all)break;
-  const r=await ask1('tester','review',`${intro('tester',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by ⟦B⟧',job.best.code,60000)}\nReview the software against every requirement in the architecture. All checks passed, so look for what they miss. Be strict about things that do not work, and do not ask for extras.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","pass":true,"why":"evidence in the code, under 20 words"}],"problems":["what ⟦B⟧ must fix"]}. Set complete to false only if a requirement does not work.`),v=json(r.text,'{','}');
-  const probs=list(v?.problems).map(p=>str(p,300)).filter(Boolean).slice(0,5);
-  job.review={complete:v?.complete===true&&!list(v?.requirements).some(q=>q?.pass===false),read:!!v,message:str(v?.message),reqs:list(v?.requirements).slice(0,12).map(q=>({id:str(q?.id,80),pass:q?.pass===true,why:str(q?.why,300)})),probs};
-  if(job.review.complete||!v){break;}
-  post1('tester','builder',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p}`).join('\n'):''}`,'Problems found');
-  if(i===1)break;
-  const keep=job.best,fx=await ask1('builder','fix',fixPrompt(spec,`⟦T⟧ reviewed it and found these problems:\n${fence('problems found by ⟦T⟧',probs.join('\n')||job.review.message)}`));
+  const before=job.review;
+  const r=await ask1('tester','review',`${intro('tester',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by ⟦B⟧',job.best.code,60000)}\n${before?fence('what you asked ⟦B⟧ to fix last time',before.probs.map(p=>'- '+p.text).join('\n')||before.message)+'\nThis is a new version. Check that each of those points is fixed. Do not raise any other small point now. Add something new only if it is broken.\n':'Review the software against every requirement in the architecture. All checks passed, so look for what they miss. '}Be strict about things that do not work, and do not ask for extras. List everything you find now, because you can\'t add small points later.\nSort every finding. "broken": a person can\'t do something the architecture asks for, gets a wrong result, loses data or is put at risk. "small": it works, but its look, size, wording or code could be better. When in doubt, it is broken.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","result":"works","why":"evidence in the code, under 20 words"}],"problems":[{"text":"what ⟦B⟧ must fix","kind":"broken"}]}. result is works, small or broken. Set complete to false if anything is broken or small.`),v=json(r.text,'{','}');
+  const probs=list(v?.problems).map(p=>({text:str(typeof p==='string'?p:p?.text,300),small:p?.kind==='small'})).filter(p=>p.text).slice(0,8);
+  const reqs=list(v?.requirements).slice(0,12).map(q=>({id:str(q?.id,80),pass:q?.pass===true||q?.result==='works',small:q?.result==='small',why:str(q?.why,300)}));
+  const complete=v?.complete===true&&reqs.every(q=>q.pass)&&!probs.some(p=>!p.small);
+  // Works: nothing is broken, and what is left was called small by the tester itself
+  job.review={complete,works:!complete&&!!v&&reqs.every(q=>q.pass||q.small)&&probs.every(p=>p.small)&&(probs.length>0||reqs.some(q=>q.small)),read:!!v,message:str(v?.message),reqs,probs};
+  if(complete||!v)break;
+  post1('tester','builder',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p.text}${p.small?' (small)':''}`).join('\n'):''}`,job.review.works?'Small points':'Problems found');
+  if(i===2)break;
+  const keep=job.best,fx=await ask1('builder','fix',fixPrompt(spec,`⟦T⟧ reviewed it and found these problems:\n${fence('problems found by ⟦T⟧',probs.map(p=>p.text).join('\n')||job.review.message)}`));
   job.best=null;await tryBuild(fx,false);await makeItPass(spec);
   if(!job.best.run.all){job.best=keep;note('The change broke a check, so the earlier version was kept.');break;}
-  job.review=null;
  }
  job.complete=job.best.run.all&&job.tests.length>0&&!!job.review?.complete;
+ job.works=!job.complete&&job.best.run.all&&job.tests.length>0&&!!job.review?.works;job.tips=job.works?(job.review.probs.length?job.review.probs.map(p=>p.text):job.review.reqs.filter(q=>q.small).map(q=>`${q.id}: ${q.why}`)):[];
  const bad=job.best.run.total-job.best.run.passed;
  post1('tester','team',job.complete?`${job.review.message||'Every requirement works.'}\n\n**I mark this software complete.** ${job.best.run.passed} of ${job.best.run.total} checks passed.`
-  :`**I can't mark this complete.** ${bad?`${bad} of ${job.best.run.total} checks still fail.`:!job.tests.length?'There were no usable checks, so nobody has tested what it does.':job.review?.read===false||!job.review?'My review could not be read.':job.review.message||'A requirement still does not work.'}`,job.complete?'Complete':'Not complete');
+  :job.works?`**It works, with small suggestions.** ${job.best.run.passed} of ${job.best.run.total} checks passed, and I found nothing broken.\n\n${job.tips.map(t=>`- ${t}`).join('\n')}`
+  :`**I can't mark this complete.** ${bad?`${bad} of ${job.best.run.total} checks still fail.`:!job.tests.length?'There were no usable checks, so nobody has tested what it does.':job.review?.read===false||!job.review?'My review could not be read.':job.review.message||'A requirement still does not work.'}`,job.complete?'Complete':job.works?'Works':'Not complete');
  // 5. Documents
  phase(4);
- const facts=`${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('decision',job.complete?'complete':'not complete')}\n`;
+ const facts=`${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('decision',job.complete?'complete':job.works?'it works, with small suggestions left: '+job.tips.join('; '):'not complete')}\n`;
  try{job.docb=(await ask1('builder','docb',`${intro('builder',task)}${facts}${fence('the software you built',job.best.code,60000)}\nWrite the builder document in Markdown, under 600 words, for the person who will use and maintain this software. Headings: What was built, How to use it, How it works inside, How it follows the architecture, Known limits. Be truthful about anything that does not work.`)).text.trim();post1('builder','team','My builder document is ready.');mark1('docb');}
  catch(e){if(ctl.signal.aborted)throw e;job.docb=P('⟦B⟧ could not write this document: ')+e.message;}
  try{job.doct=(await ask1('tester','doct',`${intro('tester',task)}${facts}${fence('rounds of testing',roundsText())}\n${job.review?fence('your review',JSON.stringify(job.review),6000)+'\n':''}Write the tester document in Markdown, under 500 words. Headings: What was tested, What was found and fixed, What was not tested, Decision. Use only the facts above. Do not claim a check that is not listed.`)).text.trim();post1('tester','team','My tester document is ready.');}
  catch(e){if(ctl.signal.aborted)throw e;job.doct=P('⟦T⟧ could not write this document: ')+e.message;}
- phase(5);status(job.complete?'Complete':'Finished, but not complete');await finish();
+ phase(5);status(job.complete?'Complete':job.works?'Works, with small suggestions':'Finished, but not complete');await finish();
 }
 const qaText=()=>job.qa.map(q=>`${nm(q.from)} asked ${nm(q.to)}: ${q.q}\n${nm(q.to)} answered: ${q.a}`).join('\n\n');
 const roundsText=()=>job.rounds.map((r,i)=>`Round ${i+1}: ${r.run.passed} of ${r.run.total} checks passed\n${report(r.run)}`).join('\n\n');
@@ -559,7 +565,7 @@ const sample=()=>job.sample?'\n\nThis is a sample. No AI was called, and we wrot
 const DOCS={
  arch:['Architecture document','architecture','⟦A⟧',()=>job.arch+(job.qa.length?'\n\n## Questions and answers\n'+job.qa.map(q=>`**${nm(q.from)} to ${nm(q.to)}:** ${q.q}\n\n**${nm(q.to)}:** ${q.a}`).join('\n\n'):'')],
  docb:['Builder document','builder','⟦B⟧',()=>job.docb],
- doct:['Tester document','tester','⟦T⟧',()=>`${job.doct}\n\n## Results of every round, recorded by the app\n${job.rounds.map((r,i)=>`### Round ${i+1}: ${r.run.passed} of ${r.run.total} passed\n${r.run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n')}`).join('\n\n')}${job.review?.reqs.length?`\n\n## Review of each requirement\n${job.review.reqs.map(q=>`- ${q.id}: ${q.pass?'works':'**does not work**'}. ${q.why}`).join('\n')}`:''}\n\n## Decision\n${job.complete?'Marked complete by ⟦T⟧.':'**Not marked complete.**'}`],
+ doct:['Tester document','tester','⟦T⟧',()=>`${job.doct}\n\n## Results of every round, recorded by the app\n${job.rounds.map((r,i)=>`### Round ${i+1}: ${r.run.passed} of ${r.run.total} passed\n${r.run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n')}`).join('\n\n')}${job.review?.reqs.length?`\n\n## Review of each requirement\n${job.review.reqs.map(q=>`- ${q.id}: ${q.pass?'works':q.small?'works, with a small suggestion':'**does not work**'}. ${q.why}`).join('\n')}`:''}\n\n## Decision\n${job.complete?'Marked complete by ⟦T⟧.':job.works?'Works, with small suggestions. ⟦T⟧ found nothing broken.\n\n'+job.tips.map(t=>`- ${t}`).join('\n'):'**Not marked complete.**'}`],
  log:['Conversation log','conversation','the whole team',()=>`# Conversation log\nRequest: ${job.task}\n\n`+job.log.map(m=>`**${m.at.toLocaleTimeString()} ${m.from==='app'?'App':JOBS[m.from]?NICE[org(m.from)]:label(m.from)}${JOBS[m.from]?` (${JOBS[m.from]})`:''} to ${label(m.to)}${m.tag?`, ${m.tag.toLowerCase()}`:''}**\n\n${m.text}`).join('\n\n')]};
 const docHtml=k=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(DOCS[k][0])}, ${esc(job.name)}</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1.2em;color:#17123f}h1,h2,h3,h4{line-height:1.25;margin:1.6em 0 .4em}table{border-collapse:collapse}td{border:1px solid #ccc;padding:.35em .6em}pre{overflow:auto;background:#f4f4fb;padding:1em}footer{margin-top:3em;color:#5a5685;font-size:.9em}</style><h1>${esc(DOCS[k][0])}: ${esc(job.name)}</h1>${md(P(DOCS[k][3]()+sample()))}<footer>Written by ${DOCS[k][2]==='the whole team'?'the team':P(DOCS[k][2])}, an AI, on ${job.at.toLocaleDateString()}. Have a person check it.</footer></html>`;
 function drawOut(){
@@ -587,16 +593,17 @@ async function appFiles(){
   ['sw.js',bytes(`const C=${JSON.stringify(id)},F=${JSON.stringify(files)};\naddEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));\naddEventListener('activate',e=>e.waitUntil(clients.claim()));\naddEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});\n`)],
   ['icon-192.png',await icon(192)],['icon-512.png',await icon(512)],['HOW-TO-INSTALL.html',bytes(HOWTO())]];
 }
-const HOWTO=()=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to install ${esc(job.name)}</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:42em;margin:2em auto;padding:0 1.2em}li{margin:.5em 0}</style><h1>How to install ${esc(job.name)}</h1><p>${job.complete?'':'<b>The tester did not mark this complete.</b> '}AI wrote this software. Have a person check it before you rely on it.</p><h2>On a laptop, straight away</h2><ol><li>Unzip the file.</li><li>Double-click <b>index.html</b>. It opens in your browser and works offline.</li></ol><h2>As an app with its own icon, on a phone or laptop</h2><p>Phones install apps like this one from a web address, so put the folder online first. It takes about a minute.</p><ol><li>Unzip the file on a computer.</li><li>Open app.netlify.com/drop and drag the folder onto the page. Any web host works too, such as GitHub Pages. Anyone with the link can open the app.</li><li>Open the link it gives you on the phone or laptop.</li><li><b>Android:</b> Chrome menu, then <b>Add to home screen</b> or <b>Install app</b>.<br><b>iPhone:</b> in Safari, the Share button, then <b>Add to Home Screen</b>.<br><b>Laptop:</b> in Chrome or Edge, the install icon in the address bar.</li></ol><p>After the first time it opens without internet. What you type stays on that device.</p></html>`;
+const HOWTO=()=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to install ${esc(job.name)}</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:42em;margin:2em auto;padding:0 1.2em}li{margin:.5em 0}</style><h1>How to install ${esc(job.name)}</h1><p>${job.complete||job.works?'':'<b>The tester did not mark this complete.</b> '}AI wrote this software. Have a person check it before you rely on it.</p><h2>On a laptop, straight away</h2><ol><li>Unzip the file.</li><li>Double-click <b>index.html</b>. It opens in your browser and works offline.</li></ol><h2>As an app with its own icon, on a phone or laptop</h2><p>Phones install apps like this one from a web address, so put the folder online first. It takes about a minute.</p><ol><li>Unzip the file on a computer.</li><li>Open app.netlify.com/drop and drag the folder onto the page. Any web host works too, such as GitHub Pages. Anyone with the link can open the app.</li><li>Open the link it gives you on the phone or laptop.</li><li><b>Android:</b> Chrome menu, then <b>Add to home screen</b> or <b>Install app</b>.<br><b>iPhone:</b> in Safari, the Share button, then <b>Add to Home Screen</b>.<br><b>Laptop:</b> in Chrome or Edge, the install icon in the address bar.</li></ol><p>After the first time it opens without internet. What you type stays on that device.</p></html>`;
 async function finish(){
  const out=$('out'),give=(name,blob)=>{const a=el('a',{download:name,href:URL.createObjectURL(blob)});return a};
  const app=await appFiles(),n=slug(),tag=job.sample?'Sample: ':'';
- const h=el('h3',{textContent:`${tag}${job.name}`}),verdict=el('p',{className:job.complete?'ok':'bad',textContent:P(job.complete?`Complete. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ⟦T⟧ signed it off.`:'Not complete. Read the tester document before you use it.')});
+ const h=el('h3',{textContent:`${tag}${job.name}`}),verdict=el('p',{className:job.complete||job.works?'ok':'bad',textContent:P(job.complete?`Complete. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ⟦T⟧ signed it off.`:job.works?`Works, with small suggestions. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ⟦T⟧ found nothing broken.`:'Not complete. Read the tester document before you use it.')});
+ const tips=el('ul',{className:'small',id:'tips'});(job.tips||[]).forEach(t=>tips.append(el('li',{textContent:P(t)})));
  const all=give(n+'-everything.zip',zip([...app.map(([f,d])=>['software/'+f,d]),...Object.keys(DOCS).map(k=>['documents/'+DOCS[k][1]+'.html',bytes(docHtml(k))])]));all.className='go';all.textContent='Download everything';
  const ul=el('ul',{id:'gets'}),row=(t,a,view)=>{const l=el('li',{className:'ready'});a.textContent='Download';a.setAttribute('aria-label','Download '+t);l.append(el('span',{textContent:t}));if(view)l.append(view);l.append(a);ul.append(l);};
  row('The software, ready to install',give(n+'-app.zip',zip(app)));
  for(const k in DOCS){const b=el('button',{textContent:'Read',className:'quiet',onclick(){const d=$('reader');d.querySelector('h3').textContent=P(`${DOCS[k][0]}, by ${DOCS[k][2]}`);d.querySelector('.text').innerHTML=md(P(DOCS[k][3]()+sample()));d.showModal();}});row(DOCS[k][0],give(`${n}-${DOCS[k][1]}.html`,new Blob([docHtml(k)],{type:'text/html'})),b);}
- out.replaceChildren(h,verdict,box(job.best.code,[]),el('p',{className:'small',textContent:'Try it here. This copy is locked away from the internet and does not save anything. AI wrote it, so have a person check it.'}),all,ul);
+ out.replaceChildren(h,verdict,...(job.tips?.length?[tips]:[]),box(job.best.code,[]),el('p',{className:'small',textContent:'Try it here. This copy is locked away from the internet and does not save anything. AI wrote it, so have a person check it.'}),all,ul);
  if(matchMedia('(max-width:900px)').matches)out.scrollIntoView();
 }
 const status=t=>$('status').textContent=P(t)+(spent?`, $${spent.toFixed(spent<.1?3:2)} spent`:'')+(demo?' (sample, no AI is called)':'');

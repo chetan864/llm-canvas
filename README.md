@@ -10,7 +10,7 @@ This is the usual team. You can give any of the three jobs to Claude, ChatGPT or
 2. **Questions.** Claude and ChatGPT read it, say what they understood, and ask Gemini or each other. Every answer is passed on to the whole team.
 3. **Tests, then the build.** ChatGPT writes the checks from the design. Claude builds the software from the design, the answers and the checks.
 4. **Back and forth.** The page really runs the checks. Failures go back to Claude, up to 4 times. If Claude thinks a check is wrong, it asks ChatGPT, who answers or corrects it.
-5. **Review.** ChatGPT reviews the software against every requirement. It can send it back once more. Only software that passes every check and the review is marked complete.
+5. **Review.** ChatGPT reviews the software against every requirement. It can send it back twice. Software that passes every check and the review is marked complete. If nothing is broken and only small points are left, the result says it works and lists them.
 6. **Documents.** Gemini, Claude and ChatGPT each hand over their own document.
 
 ## What you download
