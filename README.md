@@ -39,8 +39,8 @@ Run the same flow inside your own systems. It runs on your computer or server, w
 ```
 pip install "git+https://github.com/chetan864/llm-canvas"
 python -m playwright install chromium
-model-canvas api --demo                      # sample replies: no key, no cost
-model-canvas build "a bill splitter" --demo  # the same, in the terminal
+model-canvas api --demo                      # sample replies: no key, no cost, always a counter
+model-canvas build "a bill splitter"         # a real run in the terminal, with OPENROUTER_API_KEY set
 ```
 
 It can also tell Slack, Teams, Google Chat, email or your AWS, Azure or Google Cloud function when a person is needed or a tool is ready: [deploy/connect](deploy/connect).
@@ -56,7 +56,7 @@ Setup, every call, safety and a runbook: https://chetan864.github.io/llm-canvas/
 Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sandbox code, and a test checks that the two stay the same.
 
 ## Plans
-Everything here is free. Pro and Enterprise are planned and not on sale yet: https://chetan864.github.io/llm-canvas/#plans
+Everything here is free. Pro and Enterprise are planned and not on sale yet: https://chetan864.github.io/llm-canvas/api.html#plans
 
 ## Safety
 - Builds run in a sandboxed frame that cannot read your sign-in or keys, this page or browser storage, or send network requests. If a build tries to leave its page, Chrome may open a bare connection to that site before the request is blocked.

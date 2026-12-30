@@ -100,12 +100,12 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wait{animation:none;color:var(--soft);background:none}}
 </style></head><body>
 <div class="top"><nav class="wrap"><div class="brand"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#ff6b4a"/><circle cx="22" cy="8" r="7" fill="#1fcf9a"/><circle cx="15" cy="16" r="7" fill="#ffc51f"/></svg>Model canvas</div>
-<a href="#how">How to use it</a><a href="api.html">API</a><a href="#plans">Plans</a><a href="#advanced">Advanced</a><a href="https://github.com/chetan864/llm-canvas" rel="noopener">GitHub</a><button id="login">Sign in with Google (via OpenRouter)</button><button id="logout" hidden>Sign out</button></nav>
-<main class="hero wrap"><div><h1><span>Three AIs argue.</span><span>You decide.</span><span>Then it gets tested.</span></h1>
-<p class="lead">Describe a small web tool. The models challenge each other's ideas, you settle what they disagree on, and the page runs the build and sends failures back to be fixed.</p>
-<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="A bill splitter that adds the tip and rounds fairly"></textarea><div class="askbar"><p id="teamline"></p><button id="run">Start discussion</button></div>
+<a href="#how">How to use it</a><a href="api.html">API and plans</a><button id="login">Sign in with Google (via OpenRouter)</button><button id="logout" hidden>Sign out</button></nav>
+<main class="hero wrap"><div><h1><span>Describe a small tool.</span><span>Get it built.</span><span>Get it tested.</span></h1>
+<p class="lead">A calculator, a checklist, a converter. Three AI models build it and check each other's work, and you settle what they disagree on.</p>
+<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="A bill splitter that adds the tip and rounds fairly"></textarea><div class="askbar"><p id="teamline"></p><button id="run">Sign in and start</button></div>
 <div id="teambox" hidden><label class="team">Team <select id="team"></select></label><div id="picks"></div><p id="teamnote" role="status"></p><button id="all" class="quiet" aria-pressed="false">Show every model</button></div></div>
-<div class="plan"><span id="who">Sign in once to start on free models, no card needed. Leave out private or company data.</span><details id="acctbox" hidden><summary>Plan and spending</summary><div><label id="planl" hidden>Use <select id="plan"><option value="auto">my paid credit, then free</option><option value="free">free models only</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a><label>Stop a run at <select id="cap"><option value="0.25">$0.25</option><option value="0.5" selected>$0.50</option><option value="1">$1</option><option value="2">$2</option><option value="0">no limit</option></select></label></div></details></div></div>
+<div class="plan"><span id="who">Free, no card needed. You sign in once, with Google if you like, on OpenRouter, which runs the AI models. Leave out private or company data.</span><details id="acctbox" hidden><summary>Plan and spending</summary><div><label id="planl" hidden>Use <select id="plan"><option value="auto">my paid credit, then free</option><option value="free">free models only</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a><label>Stop a run at <select id="cap"><option value="0.25">$0.25</option><option value="0.5" selected>$0.50</option><option value="1">$1</option><option value="2">$2</option><option value="0">no limit</option></select></label></div></details></div></div>
 <div class="scene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#ffffff8c" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M22 18C22 40 46 34 46 52"/><path vector-effect="non-scaling-stroke" d="M76 22C76 44 52 36 52 52"/><path vector-effect="non-scaling-stroke" d="M50 52L50 66"/></svg>
 <div class="say s1" style="--c:#ff6b4a"><b>Builder</b><p>Round each share to two decimals.</p></div><div class="say s2" style="--c:#1fcf9a"><b>Tester</b><p>Then 110 split three ways is a cent out.</p></div><div class="say s3" style="--c:#4b95ff"><b>Architect</b><p>Round up, and show the extra.</p></div>
 <div class="youpick">You: round up, show the extra</div>
@@ -113,27 +113,18 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 <p class="cap">An example we wrote. The calculator works, so try it.</p></div></main></div>
 <section id="space" hidden><div class="bar"><ol id="steps"><li>Ideas</li><li>Your call</li><li>Result</li></ol><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div><div id="board"></div></section>
 <section class="how wrap" id="how"><h2>How Priya splits a restaurant bill</h2><ol>
-<li><h3>She signs in</h3><p>Priya clicks Sign in with Google, picks her account on the OpenRouter page and comes back with three free models ready.</p></li>
-<li><h3>She says what she wants</h3><p>She types "a bill splitter" and clicks Start discussion. Three models each suggest an approach and point out flaws in the others.</p></li>
+<li><h3>She says what she wants</h3><p>Priya types "a bill splitter" and clicks Sign in and start.</p></li>
+<li><h3>She signs in, once</h3><p>She picks her Google account on the OpenRouter page and comes back. Her request starts by itself, on three free models.</p></li>
 <li><h3>She settles the argument</h3><p>Where the models disagree, Priya picks a side, adds "show the extra cent" and clicks Build with my choices.</p></li>
 <li><h3>She tries it and keeps it</h3><p>The page runs the tool, gets errors fixed and shows whether it passed. Priya tries it, asks for bigger buttons, gets version 2 and downloads it.</p></li></ol>
-<p class="note">The free models are stand-ins, and the page shows their real names. If Priya adds credit on OpenRouter, the page uses Claude, GPT and Gemini, or any model she picks under Change, then goes back to free models when the credit runs out. Not signed in? Click Start discussion anyway to watch a demo with sample replies.</p></section>
-<section class="plans wrap" id="plans"><h2>Start free. Pay when your team depends on it.</h2>
-<p>The free version does the whole job. Pro is for one person who wants a history. Enterprise is for a company that must know who approved what. You pay the AI models separately, through your own OpenRouter credit or keys.</p>
-<div class="tiers">
-<div><h3>Free</h3><p class="price">$0</p><p class="per">₹0. Open source, MIT licence</p><ul><li>This website and every model team</li><li>Tests, fixes, a second opinion and new versions</li><li>A spending limit on every run</li><li>The API and the command line, on your own computer or server</li><li>A separate API key for each of your apps</li><li>Ask, decide and get the tool inside Slack</li><li>Messages to Slack, Teams, Google Chat, email and your cloud</li></ul><a class="go" href="api.html">Set up the API</a></div>
-<div><h3>Pro</h3><p class="price">$39</p><p class="per">about ₹3,630, one time. 1 person, any number of their computers</p><p class="soon">Not on sale yet. Planned:</p><ul><li>Everything in Free</li><li>Run history that survives a restart, with the cost of each run</li><li>One monthly budget across all your runs</li><li>Your own saved teams and house rules</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Pro%3A%20tell%20me%20when%20it%20opens">Email me when Pro opens</a></div>
-<div><h3>Enterprise</h3><p class="price">$2,490</p><p class="per">about ₹2,31,570, per year. Up to 50 people</p><p class="soon">Not on sale yet. Built, and being tested:</p><ul><li>Everything in Free</li><li>Company sign-in, with Microsoft, Google or Okta</li><li>Named approvers, and a log of who approved what, as a file for your auditor</li><li>Run history and one monthly budget for everyone</li><li>Your company's own AI models on Azure, AWS or Google Cloud</li><li>Help connecting it to your systems</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Enterprise">Talk to us about Enterprise</a></div>
-</div>
-<p>Prices are exclusive of taxes. The US dollar price is the standard price. The rupee amount is only a conversion, at about ₹93 to the dollar (24 December 2026). Prices and features may change before these plans open. The prices are for the basic version, and changes you ask for are priced in a new plan.</p>
-<p>Need it to read from or write to your own database or system, or to handle large amounts of data? <a href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20custom%20work">Ask us and we can add it</a>.</p></section>
+<p class="note">The free models are stand-ins, and the page shows their real names. If Priya adds credit on OpenRouter, the page uses Claude, GPT and Gemini, or any model she picks under Change, then goes back to free models when the credit runs out.</p></section>
 <section class="more wrap" id="advanced" hidden><h2>Advanced</h2><details class="panel"><summary>Benchmark: is a team better than one model?</summary><div>
 <p>Runs fixed tasks twice: once with the team you picked, once with a single model working alone. Both get the same tests and the same number of fixes. Tests decide first. If both pass everything, a model that did not build either compares them blind, in both orders.</p>
 <p class="row"><label>Tasks <select id="bn"></select></label> <label>Compare with <select id="bv"><option value="same">the team's own builder, alone</option><option value="strong">Claude, alone</option></select></label> <label>Stop at <select id="bcap"><option value="1">$1</option><option value="2" selected>$2</option><option value="5">$5</option><option value="0">no limit</option></select></label> <button id="bench">Run benchmark</button> <button id="bstop" class="stop" hidden>Stop</button> <button id="bsave" hidden>Download results</button></p>
 <p id="bcost"></p><p id="bstat" role="status"></p><p id="bsum" role="status"></p><div class="scroll"><table id="btable" hidden><thead><tr><th>Task<th>Team tests<th>Single tests<th>Better<th>Why</tr></thead><tbody></tbody></table></div></div></details>
 <details class="panel"><summary>Use your own API keys instead</summary><div><p>A key you enter here is used for that company's models in your team, instead of the sign-in. It stays in this tab, goes only to that provider, and the provider bills you.</p><div id="keybox"></div></div></details>
 </section>
-<footer class="wrap">Free and open source under the MIT licence. <a href="https://github.com/chetan864/llm-canvas" rel="noopener">Read the code</a> or <a href="https://github.com/chetan864/llm-canvas/issues/new?title=Feedback&amp;body=What%20I%20tried%3A%0A%0AWhat%20happened%3A%0A%0AWhat%20would%20make%20it%20better%3A%0A%0A(This%20page%20is%20public.%20Please%20leave%20out%20private%20details.)" target="_blank" rel="noopener">send feedback</a>.<br>This whole app is for sale, to anyone who wants to own it. <a href="mailto:chetan.vs9202@gmail.com?subject=Buying%20Model%20canvas">Write to us</a>.</footer>
+<footer class="wrap">Free and open source under the MIT licence. <a href="https://github.com/chetan864/llm-canvas" rel="noopener">Read the code</a> or <a href="https://github.com/chetan864/llm-canvas/issues/new?title=Feedback&amp;body=What%20I%20tried%3A%0A%0AWhat%20happened%3A%0A%0AWhat%20would%20make%20it%20better%3A%0A%0A(This%20page%20is%20public.%20Please%20leave%20out%20private%20details.)" target="_blank" rel="noopener">send feedback</a>. <a href="#advanced">Advanced settings</a>.<br>This whole app is for sale, to anyone who wants to own it. <a href="mailto:chetan.vs9202@gmail.com?subject=Buying%20Model%20canvas">Write to us</a>.</footer>
 <script>
 const $=id=>document.getElementById(id),el=(t,p={})=>Object.assign(document.createElement(t),p);
 const colors={claude:'#ff6b4a',chatgpt:'#1fcf9a',gemini:'#4b95ff',app:'#ffc51f'};
@@ -141,7 +132,7 @@ const keys={}; // your own keys, by company: claude is Anthropic, chatgpt is Ope
 // The three roles. The names on the left are only labels in this code: any model can fill any role.
 const ROLES={claude:'builder',chatgpt:'reviewer and tester',gemini:'systems architect and synthesizer'};
 const MAX_FIXES=3;
-let live=[],demo=false,calls=0,ctl=new AbortController();
+let live=[],calls=0,ctl=new AbortController();
 
 /* ---------- 0. Cost guard ---------- */
 // Before each paid call, work out the most it could cost and shorten or refuse it so the run stays under the visitor's limit.
@@ -165,7 +156,6 @@ async function post(url,headers,body){
 // Returns {text, cut}. cut is true when the provider stopped at the length limit.
 async function ask(n,kind,prompt){
  ctl.signal.throwIfAborted();
- if(demo)return{text:DEMO(kind,nameOf(n)),cut:false};
  calls++;
  const id=modelId(n),key=keyFor(id);if(!key)return askOR(n,kind,prompt);
  const maker=company(id),model=id.replace(/^.*\//,'').replace(/\./g,maker==='anthropic'?'-':'.'),g=guard(id,kind,prompt,kind==='build'||kind==='fix'?16000:8000),max=g.max,messages=[{role:'user',content:prompt}];
@@ -213,7 +203,7 @@ async function login(){
 }
 function logout(){store.set('key','');Object.assign(OR,{key:'',paid:false,free:true,left:null,note:''});refresh();say('Signed out here. To cancel the key itself, delete it in your OpenRouter settings.');}
 async function start(){
- const u=new URL(location.href),code=u.searchParams.get('code'),state=u.searchParams.get('state');
+ const u=new URL(location.href),code=u.searchParams.get('code'),state=u.searchParams.get('state'),go=store.get('go');store.set('go','');
  if(code){
   const verifier=store.get('verifier'),want=store.get('state');store.set('verifier','');store.set('state','');
   history.replaceState(null,'',u.pathname);$('task').value=store.get('task');store.set('task','');
@@ -225,7 +215,7 @@ async function start(){
    store.set('key',j.key);
   }catch(e){return say('Sign-in failed: '+e.message+'. Please try again.')}
  }
- if(store.get('key')){OR.key=store.get('key');await connect();}
+ if(store.get('key')){OR.key=store.get('key');await connect();if(code&&go&&live.length&&$('task').value.trim())$('run').click();}
 }
 async function orGet(path){
  const r=await fetch('https://openrouter.ai/api/v1/'+path,OR.key&&path!=='models'?{headers:{authorization:'Bearer '+OR.key}}:{}),j=await r.json().catch(()=>({}));
@@ -323,7 +313,7 @@ function drawTeam(){
  else if(t.length<2)note.append(el('b',{textContent:'With one model there is no argument, and it judges its own work. '}));
  else if(company(OR.pick[i][b])===company(OR.pick[i][j])&&OR.pick[i][b]!=='openrouter/free')note.append(el('b',{textContent:`The builder and the judge both come from ${MAKERS[company(OR.pick[i][b])]||company(OR.pick[i][b])}, so the verdict may be biased. `}));
  const line=$('teamline'),warn=note.querySelector('b')?.cloneNode(true),verbs=['builds','reviews','plans'];
- line.textContent=t.length?SLOTS.map((n,k)=>OR.pick[i][n]?`${nameFor(OR.pick[i][n])} ${verbs[k]}`:'').filter(Boolean).join(', ')+'. ':'';if(warn)line.append(warn,' ');
+ line.textContent=!OR.key&&!live.length?'Three AI models will work on it. ':t.length?SLOTS.map((n,k)=>OR.pick[i][n]?`${nameFor(OR.pick[i][n])} ${verbs[k]}`:'').filter(Boolean).join(', ')+'. ':'';if(warn)line.append(warn,' ');
  line.append(el('button',{id:'change',textContent:$('teambox').hidden?'Change':'Hide',disabled:running,onclick(){$('teambox').hidden=!$('teambox').hidden;drawTeam();$('change').focus();}}));
  note.append((onFree?'':'Prices are US dollars per million output tokens, before fees and taxes. ')+'Models may run on servers in other countries, so leave out private or company data.');
 }
@@ -332,7 +322,7 @@ function refresh(){
  if(!OR.def.popular)choose([]);
  const on=!!OR.key;live=SLOTS.filter(n=>{const id=modelId(n);return id&&(keyFor(id)||on)});
  drawTeam();
- $('login').hidden=on;for(const i of ['planl','recheck','topup','logout'])$(i).hidden=!on;
+ $('login').hidden=on;$('run').textContent=on||live.length?'Start':'Sign in and start';for(const i of ['planl','recheck','topup','logout'])$(i).hidden=!on;
  $('acctbox').hidden=!on&&!Object.values(keys).some(Boolean);
  if(on)say(OR.note||(OR.free?`Free plan${OR.left===null?'':`, ${OR.left} requests left today`}. Free models stand in for Claude, GPT and Gemini. Leave out private data.`:'Paid plan, using your OpenRouter credit. Leave out private data.'));
  cost();
@@ -524,7 +514,7 @@ async function turn(model,kind,title,prompt,into){
   return text;
  }catch(e){out.textContent=ctl.signal.aborted?'Stopped.':'Failed: '+e.message;if(ctl.signal.aborted)throw e;return null;}
 }
-const status=t=>$(benching?'bstat':'status').textContent=t+(calls?`, ${calls} model calls`:'')+(spent?`, $${spent.toFixed(spent<.1?4:2)} spent`:'')+(demo?' (DEMO, sample replies)':'');
+const status=t=>$(benching?'bstat':'status').textContent=t+(calls?`, ${calls} model calls`:'')+(spent?`, $${spent.toFixed(spent<.1?4:2)} spent`:'');
 let benching=false;
 function busy(on){running=on;drawTeam();$('bstop').hidden=!(on&&benching);if(on&&!benching)$('space').hidden=false;for(const i of ['run','bench','plan','login','logout','recheck'])$(i).disabled=on;$('stop').disabled=!on;}
 $('stop').onclick=$('bstop').onclick=()=>ctl.abort();
@@ -539,13 +529,17 @@ function showRun(out,run,extra=''){
  if(extra)out.append(el('div',{textContent:extra}));
 }
 const checked=()=>SLOTS.filter(n=>modelId(n));
-$('run').onclick=()=>work(async()=>{
- const task=$('task').value.trim();calls=0;spent=0;demo=false;status('Starting');await freshPlan();demo=!live.length;calls=0;
- const team=checked().filter(m=>demo||live.includes(m)); // models without a key are skipped, not faked
- if(!team.length)return status(demo?'Pick at least one model.':'Connect at least one of the chosen models.');
- if(!task&&!demo)return status('Type what you want built first.');
+$('run').onclick=()=>{
+ if(!$('task').value.trim()){say('Type what you need first, such as a tip calculator.');return $('task').focus();}
+ if(!live.length&&!OR.key){store.set('go','1');return login();} // comes back signed in, and starts by itself
+ work(discuss);
+};
+async function discuss(){
+ const task=$('task').value.trim();calls=0;spent=0;status('Starting');await freshPlan();calls=0;
+ const team=checked().filter(m=>live.includes(m)); // models without a key are skipped, not faked
+ if(!team.length)return status(OR.key?'None of the chosen models can be used now. Click Change to pick others.':'Your sign-in has ended. Sign in again to start.');
  $('board').innerHTML=STEPS;step(0);$('space').scrollIntoView();
- const T=demo?'a counter that never goes below zero':task;
+ const T=task;
  const round=async(kind,into,make)=>{const got=(await Promise.all(team.map(async m=>[m,await turn(m,kind,`@, ${ROLES[m]}`,make(m),into)]))).filter(r=>r[1]);if(limitHit)throw Error(limitHit);return got;};
  status('Thinking up ideas');const ideas=await round('idea','in-ideas',m=>ideaP(T,m));
  if(!ideas.length)return status('No model replied. The cards say why.');
@@ -565,7 +559,7 @@ $('run').onclick=()=>work(async()=>{
  b.append('\n',note,'\n',go);status('Waiting for you');$('call').scrollIntoView({block:'center'});
  const job={task:T,team,talk,versions:[]};
  go.onclick=()=>{if($('run').disabled)return;work(()=>{go.disabled=true;Object.assign(job,{versions:[],picks:[...b.querySelectorAll('input:checked')].map(i=>i.value).join('\n'),note:note.value});return build(job)}).finally(()=>go.disabled=false)};
-});
+}
 // Builds version 1 from the discussion, or the next version from a change the visitor asks for.
 async function build(job,change){
  const {task,team,talk}=job,n=job.versions.length+1,old=change?.from;
@@ -584,7 +578,7 @@ async function build(job,change){
  let tests=cleanTests(plan?.tests),reqs=(Array.isArray(plan?.requirements)?plan.requirements:[]).map(r=>String(r).slice(0,300)).slice(0,6);
  if(old&&!tests.length)tests=old.tests;if(!reqs.length)reqs=old?.reqs||['Does what the task asks'];
  q.textContent=`Requirements\n${reqs.map((r,i)=>`${i+1}. ${r}`).join('\n')}\n\nTests\n${tests.map(x=>`${x.name}: ${x.steps.map(s=>s.join(' ')).join(', ')}`).join('\n')||'None usable, so only the load check will run.'}`;
- status('Building');const id0=demo?'':modelId(b);
+ status('Building');const id0=modelId(b);
  const r=card('Checks, really run',colors.app,grid),c=card('Code by @',colors[b],grid,nameOf(b));r.textContent='Waiting for the build…';c.classList.add('code');
  let done;
  const ask1=old?`Task: ${task}\n${human}Improve the current version below. Change only what is needed and keep the rest working.\n${fence('current version',old.code,60000)}\n`:`Task: ${task}\n${talk}\n${human}Build a small working version.\n`;
@@ -610,10 +604,10 @@ async function build(job,change){
 // The answer first: one line on whether it works, one on what to do next, then the tool itself.
 function showVersion(job,v,before=''){
  const {run,res}=v,wrong=(res||[]).filter(x=>x.pass===false),failed=run.total-run.passed,s=x=>x===1?'':'s';
- $('verdict').textContent=before+(demo?'Demo result: ':'')+(run.total<2&&run.all?'It opens without errors, but there were no usable tests, so nobody has checked that it works.':!run.all?`Not ready. It failed ${failed} of ${run.total} check${s(run.total)}.`:!wrong.length?`It works. It passed all ${run.total} checks${res&&res.some(x=>x.pass)?`, and ${v.judge} agrees it does what you asked`:''}.`:`It passed all ${run.total} checks, but ${v.judge} thinks ${wrong.length} thing${s(wrong.length)} still need${wrong.length===1?'s':''} work.`);
+ $('verdict').textContent=before+(run.total<2&&run.all?'It opens without errors, but there were no usable tests, so nobody has checked that it works.':!run.all?`Not ready. It failed ${failed} of ${run.total} check${s(run.total)}.`:!wrong.length?`It works. It passed all ${run.total} checks${res&&res.some(x=>x.pass)?`, and ${v.judge} agrees it does what you asked`:''}.`:`It passed all ${run.total} checks, but ${v.judge} thinks ${wrong.length} thing${s(wrong.length)} still need${wrong.length===1?'s':''} work.`);
  $('next').textContent=!run.all?'Next: let the builder try again, or describe the problem in your own words below.':wrong.length?'Next: try it yourself. If you agree with the second opinion, ask for the fix.':'Next: try it below, then download it or ask for a change.';
  const acts=el('div',{className:'acts'}),get=el('a',{className:'get',textContent:'Download',download:`version-${v.n}.html`,href:URL.createObjectURL(new Blob([v.code],{type:'text/html'}))});
- const improve=(request,findings)=>{if($('run').disabled)return;if(demo)return $('next').textContent='This is the demo. Sign in to ask for changes.';work(()=>build(job,{from:v,request,findings}));};
+ const improve=(request,findings)=>{if($('run').disabled)return;work(()=>build(job,{from:v,request,findings}));};
  acts.append(get);
  if(!run.all)acts.append(el('button',{textContent:'Try to fix it',onclick:()=>improve('',report(run))}));
  else if(wrong.length)acts.append(el('button',{textContent:'Ask for the fix',onclick:()=>improve('',wrong.map(x=>`${x.req}: ${x.why}`).join('\n'))}));
@@ -630,7 +624,7 @@ function compareCard(job,grid,{b,t,id0,tests,done}){
  btn.onclick=()=>{if($('run').disabled)return;work(async()=>{
   btn.disabled=true;const plan=OR.free;k.textContent='Building without the team…';
   const solo=await buildAndFix(b,`Task: ${task}\nBuild a small working version.\n`,task,tests,m=>status('Single model: '+m));
-  if(OR.free!==plan||(!demo&&id0!==modelId(b)))return k.textContent='Not a fair comparison: your plan or team changed, so the two builds came from different models. Build again, then compare.';
+  if(OR.free!==plan||id0!==modelId(b))return k.textContent='Not a fair comparison: your plan or team changed, so the two builds came from different models. Build again, then compare.';
   status('Comparing');const d=await decide(t,task,done,solo);
   k.textContent=`${{team:'The team did better',single:'The single model did better',tie:'Tie',none:'No verdict'}[d.win]}. ${d.why}.\nTeam: ${done.run.passed} of ${done.run.total} checks, ${done.fixes} fixes.\nSingle: ${solo.run.passed} of ${solo.run.total} checks, ${solo.fixes} fixes.\nOne run is an anecdote. Use the benchmark under Advanced for evidence.`;
   status('Done');}).then(()=>{if(/^Building/.test(k.textContent))k.textContent='Comparison did not finish.'})};
@@ -644,7 +638,7 @@ function showJudge(out,res,selfNote){
   if(r.pass!==null){const l=el('label'),c=el('input',{type:'checkbox'});c.onchange=()=>{const o=load();o.wrong=Math.max(0,o.wrong+(c.checked?1:-1));save(o);tell(o)};l.append(c,' This verdict is wrong\n');out.append(l);}
  }
  const tell=o=>total.textContent=`You have the last word: AI judges have given ${o.n} verdicts in this browser, and you marked ${o.wrong} wrong.`+selfNote;
- const o=load();if(!demo){o.n+=given;save(o);}tell(o);out.append(total);
+ const o=load();o.n+=given;save(o);tell(o);out.append(total);
 }
 
 /* ---------- 8. Benchmark: fixed tasks with hand-written tests ---------- */
@@ -666,7 +660,7 @@ function cost(){
  $('bcost').textContent=t<2?'Needs at least two connected models in the team.':`${n*(2*t+2)} to ${n*(2*t+4+2*MAX_FIXES)} model calls. ${OR.key&&OR.free?`On the free plan each one uses up a free request${OR.left===null?'':`, and you have ${OR.left} left today`}.`:'They are billed to you, so set a spending limit first.'}`;
 }
 $('bench').onclick=()=>{benching=true;work(async()=>{
- demo=false;calls=0;spent=0;status('Starting');await freshPlan();const plan=OR.free,team=checked().filter(m=>live.includes(m));if(team.length<2)return cost();
+ calls=0;spent=0;status('Starting');await freshPlan();const plan=OR.free,team=checked().filter(m=>live.includes(m));if(team.length<2)return cost();
  const body=$('btable').tBodies[0];body.textContent='';rows=[];$('btable').hidden=false;$('bsave').hidden=true;$('bsum').textContent='';
  const b=pick(['claude'],team),j=judgeFor(b,team),strong=$('bv').value==='strong',one=strong?'solo':b;
  OR.solo=OR.def.popular.claude;if(strong&&!(OR.solo&&(keyFor(OR.solo)||(OR.key&&!OR.free))))return $('bcost').textContent='Comparing with Claude needs credit on OpenRouter or your own Anthropic key.';
@@ -696,16 +690,6 @@ $('bench').onclick=()=>{benching=true;work(async()=>{
 }).finally(()=>benching=false)};
 $('bsave').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(rows,null,1)],{type:'application/json'}));el('a',{href:u,download:'canvas-benchmark.json'}).click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 
-/* ---------- 9. Demo replies: a sample counter whose first build has a real bug, so the fix loop has work to do ---------- */
-function DEMO(kind,n){
- const page=dec=>`<!doctype html><html><body style="font:20px system-ui;text-align:center"><p data-testid="count">0</p><button data-testid="dec">Less</button> <button data-testid="inc">More</button><script>let n=0;const q=i=>document.querySelector('[data-testid='+i+']'),s=()=>q('count').textContent=n;q('inc').onclick=()=>{n++;s()};q('dec').onclick=()=>{${dec};s()}<\/script></body></html>`;
- return{idea:`[DEMO, ${n} was not called] One number, two buttons, stop at zero.`,critique:`[DEMO, ${n} was not called] The stop at zero is easy to forget. Test it by pressing Less first.`,
- disagree:'[{"topic":"At zero","a":"Ignore the press","b":"Disable the button","tradeoff":"simpler vs clearer"}]',
- plan:'{"requirements":["Counts up and down","Never goes below zero"],"tests":[{"name":"counts up","steps":[["click","inc"],["click","inc"],["is","count","2"]]},{"name":"stops at zero","steps":[["click","dec"],["is","count","0"]]}]}',
- build:page('n--'),fix:page('n=Math.max(0,n-1)'),judge:'[{"n":1,"pass":true,"why":"DEMO: both buttons change the number"},{"n":2,"pass":true,"why":"DEMO: uses Math.max(0, n-1)"}]',
- compare:'{"winner":"tie","reason":"DEMO: both pages behave the same"}'}[kind];
-}
-
 /* ---------- 10. Setup ---------- */
 for(let i=1;i<=BENCH.length;i++)$('bn').append(el('option',{value:i,textContent:i,selected:i===3}));
 const HOME={claude:'anthropic',chatgpt:'openai',gemini:'google'};
@@ -723,12 +707,12 @@ for(const n in NICE){
 }
 $('team').onchange=()=>{useTeam(planNo(),$('team').value);remember();refresh();};
 $('all').onclick=()=>{showAll=!showAll;drawTeam();};
-$('bn').onchange=cost;$('login').onclick=login;$('logout').onclick=logout;$('recheck').onclick=()=>connect();$('plan').onchange=()=>{OR.free=$('plan').value==='free'||!OR.paid;refresh()};
+$('bn').onchange=cost;$('login').onclick=()=>{store.set('go','');login()};$('logout').onclick=logout;$('recheck').onclick=()=>connect();$('plan').onchange=()=>{OR.free=$('plan').value==='free'||!OR.paid;refresh()};
 for(const i of ['x1','x2','x3'])$(i).oninput=()=>{ // the example in the opening screen
  const total=Math.round(+$('x1').value*(100+ +$('x2').value)),n=+$('x3').value,ok=total>=0&&Number.isInteger(n)&&n>0,each=Math.ceil(total/n);
  $('x4').textContent=ok?(each/100).toFixed(2):'–';$('x5').textContent=ok?`each, ${((each*n-total)/100).toFixed(2)} extra`:'Enter a bill and at least one person';
 };
 const adv=()=>{if(location.hash==='#advanced'){$('advanced').hidden=false;$('advanced').scrollIntoView();}};addEventListener('hashchange',adv);adv();
-document.querySelector('nav a[href="#advanced"]').addEventListener('click',()=>{$('advanced').hidden=false;});
+document.querySelector('a[href="#advanced"]').addEventListener('click',()=>{$('advanced').hidden=false;});
 refresh();loadModels().then(refresh).then(start);
 </script></body></html>

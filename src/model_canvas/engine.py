@@ -257,6 +257,8 @@ class Run:
         else:
             answer = "It passed all %d checks%s." % (run["total"], ", and %s agrees it does what was asked" % who if any(o["pass"] for o in opinion or []) else "")
             nxt = "Have a person try it, then use it or send a change."
+        if self.llm.demo:
+            answer = "SAMPLE, always a counter. " + answer
         return {"version": len(self.versions) + 1, "works": run["all"] and run["total"] > 1 and not wrong, "answer": answer, "next": nxt, "note": note, "change": change or "",
                 "checks": run, "tests": tests, "requirements": reqs, "opinion": opinion, "opinion_from": who if opinion else None, "opinion_is": "an AI opinion, not verified",
                 "judge_is_builder": j == self.builder(), "fixes": best["fixes"], "html": best["html"]}
@@ -268,7 +270,7 @@ class Run:
         if self.error:
             out["error"] = self.error
         if self.llm.demo:
-            out["demo"] = "sample replies, no model was called"
+            out["demo"] = "sample replies, no model was called. The page is always a counter, whatever you ask for"
         return out
 
 
