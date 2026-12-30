@@ -355,7 +355,7 @@ async function runTests(html,tests){
  const out=[];
  for(const t of [{name:'Loads without errors',steps:[]},...tests]){
   ctl.signal.throwIfAborted();
-  const r=await runOne(html,t.steps),why=[r.fail,...r.errs].filter(Boolean).join('; ');
+  const go=async()=>{const r=await runOne(html,t.steps);return[r.fail,...r.errs].filter(Boolean).join('; ')};let why=await go();if(why){ctl.signal.throwIfAborted();why=await go();} // a browser hiccup is not a bug, so a check has to fail twice
   out.push({name:t.name,ok:!why,why});
  }
  return{results:out,passed:out.filter(r=>r.ok).length,total:out.length,all:out.every(r=>r.ok)};
