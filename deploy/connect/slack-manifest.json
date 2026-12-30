@@ -1,0 +1,9 @@
+{
+  "display_information": {"name": "Model canvas", "description": "Ask for a small tool. The models argue, you decide."},
+  "features": {
+    "bot_user": {"display_name": "Model canvas", "always_online": false},
+    "slash_commands": [{"command": "/canvas", "description": "Ask for a small web tool", "usage_hint": "a bill splitter", "should_escape": false}]
+  },
+  "oauth_config": {"scopes": {"bot": ["commands", "chat:write", "files:write"]}},
+  "settings": {"interactivity": {"is_enabled": true}, "socket_mode_enabled": true, "org_deploy_enabled": false, "token_rotation_enabled": false}
+}

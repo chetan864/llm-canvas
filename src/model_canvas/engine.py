@@ -4,12 +4,13 @@ from __future__ import annotations
 import json
 import re
 import secrets
+import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 from . import runner
-from .links import Links
+from .links import EVENTS, Links
 from .models import ROLES, ModelError, company, teams
 
 DUTY = {"builder": "builder", "reviewer": "reviewer and tester", "architect": "systems architect and synthesizer"}
@@ -58,6 +59,24 @@ class Run:
         self.ideas, self.critiques, self.splits, self.versions, self.decision = [], [], [], [], None
         self.spent = self.held = 0.0
         self.calls, self.touched, self.stopping, self.lock = 0, time.time(), False, threading.Lock()
+        self.started_by, self.started_at, self.talk, self.where = "", time.time(), "", {}
+
+    KEEP = ("id", "task", "team", "limit", "auto", "state", "step", "error", "ideas", "critiques", "splits", "versions", "decision", "spent", "calls", "started_by", "started_at",
+            "talk", "where")
+
+    def dump(self):
+        """Everything needed to carry on later, as plain data."""
+        return {k: getattr(self, k) for k in self.KEEP}
+
+    @classmethod
+    def load(cls, data, llm, check=runner.run_tests, tell=lambda event, run: None):
+        run = cls(llm, data["task"], data["team"], data["limit"], data["auto"], check, tell)
+        for k in cls.KEEP:
+            if k in data:
+                setattr(run, k, data[k])
+        if run.state == "working":                              # it was cut off when the program stopped
+            run.state, run.step, run.error = "failed", "ended early", "the service restarted while this was running"
+        return run
 
     # ---- models
     def name(self, role):
@@ -88,6 +107,7 @@ class Run:
             with self.lock:
                 self.held -= held
                 self.spent += cost
+            self.tell("spent", self)
         if self.stopping:
             raise Stopped
         if not text.strip():
@@ -244,7 +264,7 @@ class Run:
     def view(self):
         out = {"run": self.id, "state": self.state, "step": self.step, "team": {r: {"model": m, "name": self.name(r)} for r, m in self.team.items()},
                "spent_usd": round(self.spent, 4), "limit_usd": self.limit, "calls": self.calls, "ideas": self.ideas, "critiques": self.critiques, "disagreements": self.splits,
-               "decision": self.decision, "versions": [{k: v[k] for k in ("version", "works", "answer", "next", "note", "change")} for v in self.versions]}
+               "decision": self.decision, "started_by": self.started_by, "versions": [{k: v[k] for k in ("version", "works", "answer", "next", "note", "change")} for v in self.versions]}
         if self.error:
             out["error"] = self.error
         if self.llm.demo:
@@ -253,15 +273,42 @@ class Run:
 
 
 class Runs:
-    """Every run this API has, in memory. They go when it stops, or after a day."""
+    """Every run this API has, in memory. They go when it stops, or after a day.
 
-    def __init__(self, llm, check=runner.run_tests, links=None):
-        self.llm, self.check, self.runs, self.lock, self.pool = llm, check, {}, threading.Lock(), ThreadPoolExecutor(AT_ONCE)
-        self.links = links or Links()
+    An add-on can keep them longer or add rules of its own:
+      watchers  called as f(event, run, by) after each thing that happens: run.started, run.decided, change.asked, decision.needed, tool.ready, run.failed, spent
+      admit     called before a run or a change may spend money. Raise RunError to refuse
+      lookup    called for a run that isn't in memory. Return a Run or None
+      gate      called before a finished page is handed out. Raise RunError to refuse"""
+
+    def __init__(self, llm, check=runner.run_tests, links=None, at_once=AT_ONCE):
+        self.llm, self.check, self.runs, self.lock, self.pool = llm, check, {}, threading.Lock(), ThreadPoolExecutor(at_once)
+        self.links, self.watchers = links or Links(), []
+        self.admit = self.gate = lambda run, *a: None
+        self.lookup = lambda i: None
+
+    def happened(self, event, run, by=""):
+        """For things a model or a build did. A watcher that fails is reported, and never spoils the run."""
+        for f in list(self.watchers):
+            try:
+                f(event, run, by)
+            except Exception as e:  # noqa: BLE001
+                print("model-canvas: %s could not be recorded (%s: %s)" % (event, type(e).__name__, e), file=sys.stderr, flush=True)
+        if event in EVENTS:
+            self.links.tell(event, run)
+
+    def asked(self, event, run, by):
+        """For things a person or a system asked for. If it can't be recorded, it doesn't happen."""
+        for f in list(self.watchers):
+            f(event, run, by)
 
     def get(self, i):
         with self.lock:
             r = self.runs.get(i) if isinstance(i, str) else None
+            if r is None and isinstance(i, str) and len(i) < 100:
+                r = self.lookup(i)
+                if r is not None:
+                    self.runs[i] = r
         if r is None:
             raise RunError("no such run. Runs are kept in memory for %d hours, until the API stops" % HOURS)
         r.touched = time.time()
@@ -280,15 +327,17 @@ class Runs:
                 run.error = "stopped by the caller" if stopped else str(e) if known else "something went wrong inside model-canvas (%s)" % type(e).__name__
                 run.state, run.step = "stopped" if stopped else "failed", "ended early"
                 if not stopped:
-                    self.links.tell("run.failed", run)
+                    self.happened("run.failed", run)
+                else:
+                    self.happened("run.stopped", run)
         self.pool.submit(stage)
 
-    def start(self, task, team="popular", models=None, limit=.5, auto=False):
+    def start(self, task, team="popular", models=None, limit=.5, auto=False, by="", where=None):
         cat = self.llm.catalog()
         if self.llm.demo:
             chosen = {r: "demo/" + r for r in ROLES}
         else:
-            ready = teams(cat)
+            ready = self.llm.teams() if hasattr(self.llm, "teams") else teams(cat)
             if team not in ready:
                 raise RunError("'team' must be one of: " + ", ".join(ready))
             chosen = {r: m for r, m in ready[team].items() if m}
@@ -300,10 +349,11 @@ class Runs:
                 elif m in cat:
                     chosen[r] = m
                 else:
-                    raise RunError("OpenRouter has no text model called %s" % str(m)[:80])
+                    raise RunError("there is no text model called %s" % str(m)[:80])
             if not chosen:
                 raise RunError("the team has no models")
-        run = Run(self.llm, task, chosen, limit, auto, self.check, self.links.tell)
+        run = Run(self.llm, task, chosen, limit, auto, self.check, self.happened)
+        run.started_by, run.where = by, where or {}
         with self.lock:
             now = time.time()
             for i in [i for i, r in self.runs.items() if r.state != "working" and now - r.touched > HOURS * 3600]:
@@ -314,6 +364,13 @@ class Runs:
                     raise RunError("too many runs are open. Finish or stop some first")
                 del self.runs[min(done, key=lambda r: r.touched).id]
             self.runs[run.id] = run
+        try:
+            self.admit(run)
+            self.asked("run.started", run, by)
+        except Exception:
+            with self.lock:
+                del self.runs[run.id]
+            raise
         self.go(run, run.discuss)
         return run
 
@@ -327,14 +384,26 @@ class Runs:
             picked.append({"topic": d["topic"], "choice": c["choice"], "option": d[c["choice"]]})
         self.move(run, ("waiting_for_decision",), "this run isn't waiting for a decision")
         run.decision = {"choices": picked, "note": note, "decided_by": by}
+        try:
+            self.asked("run.decided", run, by)
+        except Exception:
+            run.decision, run.state, run.step = None, "waiting_for_decision", "a person needs to decide"
+            raise
         self.go(run, run.build)
         return run
 
-    def change(self, i, request):
+    def change(self, i, request, by=""):
         run = self.get(i)
         if not run.versions:
             raise RunError("this run has no version to change yet")
+        before = run.state, run.step, run.error
         self.move(run, ("done", "failed", "stopped"), "this run is still working")
+        try:
+            self.admit(run)
+            self.asked("change.asked", run, by)
+        except Exception:
+            run.state, run.step, run.error = before
+            raise
         self.go(run, lambda: run.build(request))
         return run
 
@@ -345,10 +414,12 @@ class Runs:
             run.state, run.step, run.error, run.stopping = "working", "waiting for a free slot", "", False
 
     def stop(self, i):
-        run = self.get(i)
+        run, ended = self.get(i), False
         with run.lock:
             if run.state == "waiting_for_decision":
-                run.state, run.step, run.error = "stopped", "ended early", "stopped by the caller"
+                run.state, run.step, run.error, ended = "stopped", "ended early", "stopped by the caller", True
             elif run.state == "working":
                 run.stopping = True
+        if ended:
+            self.happened("run.stopped", run)
         return run

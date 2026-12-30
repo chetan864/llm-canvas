@@ -21,7 +21,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from email.message import EmailMessage
 
-EVENTS = {"decision.needed": "A decision is waiting", "tool.ready": "A tool is ready", "run.failed": "A run failed"}
+EVENTS = {"decision.needed": "A decision is waiting", "tool.ready": "A tool is ready", "run.failed": "A run failed", "tool.approved": "A tool was approved for use"}
 WAITS = (0, 5, 30, 120, 600)
 HOSTS = {"slack": ("hooks.slack.com", "hooks.slack-gov.com"), "google-chat": ("chat.googleapis.com",)}
 TYPES = ("webhook", "slack", "teams", "google-chat", "email")

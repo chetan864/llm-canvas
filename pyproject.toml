@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-canvas"
-version = "0.2.0"
+version = "0.3.0"
 description = "Three AI models argue over a small web tool, a person decides, and the build is tested before anyone sees it. Run it as an API inside your own systems."
 readme = "README.md"
 license = "MIT"
@@ -15,6 +15,7 @@ dependencies = ["playwright>=1.45"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+slack = ["slack_sdk>=3.27"]
 
 [project.urls]
 Homepage = "https://chetan864.github.io/llm-canvas/"

@@ -1,0 +1,7 @@
+{
+  "channels": ["C0123ABCD"],
+  "deciders": ["U0123ABCD"],
+  "team": "popular",
+  "limit_usd": 0.25,
+  "daily_limit_usd": 5
+}

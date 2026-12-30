@@ -17,7 +17,7 @@ def canvas_ready(req: func.HttpRequest) -> func.HttpResponse:
     m = canvas.message(req.headers.get("X-Canvas-Signature"), req.get_body())
     if m is None:
         return func.HttpResponse(status_code=401)
-    if m["event"] == "tool.ready" and m["works"]:
+    if m["event"] in ("tool.ready", "tool.approved") and m["works"]:
         page = canvas.result(m["run"], m["version"])["html"]
         store = BlobServiceClient(os.environ["STORAGE_URL"], credential=DefaultAzureCredential())
         store.get_blob_client(os.environ["CONTAINER"], canvas.file_name(m)).upload_blob(page.encode(), overwrite=True, content_settings=ContentSettings(content_type="text/html; charset=utf-8"))

@@ -14,7 +14,7 @@ def handler(event, context):
     m = canvas.message(head.get("x-canvas-signature"), base64.b64decode(body) if event.get("isBase64Encoded") else body)
     if m is None:
         return {"statusCode": 401}
-    if m["event"] == "tool.ready" and m["works"]:
+    if m["event"] in ("tool.ready", "tool.approved") and m["works"]:
         page = canvas.result(m["run"], m["version"])["html"]
         boto3.client("s3").put_object(Bucket=os.environ["BUCKET"], Key=canvas.file_name(m), Body=page.encode(), ContentType="text/html; charset=utf-8")
     return {"statusCode": 200}
