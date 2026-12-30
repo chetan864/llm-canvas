@@ -1,31 +1,27 @@
 # Model canvas
-Claude, ChatGPT and Gemini argue over how to build a small web page. It uses only those three, and works with your free accounts. You settle their disagreements. The page then runs the build, has errors fixed, and a second model judges the result.
+One Google sign-in, three AIs, finished software. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions by name until it works, then hand over the app and its documents.
 
 Website: https://chetan864.github.io/llm-canvas/
 
-## What happens in a run
-1. **Ideas and critique.** Each ticked model suggests an approach, then points out flaws in the others.
-2. **Your call.** You pick a side where they disagree, or overrule them.
-3. **Tests first.** A model that is not the builder writes the tests before anything is built.
-4. **Build and fix.** The page runs in a sandbox. Failures go back for up to 3 fixes.
-5. **Judge.** If every check passes, a second model judges it against the requirements. You can mark a verdict wrong.
-6. **Was the team worth it?** One model builds the same thing alone, and the tests decide which is better.
+## How the team works
+1. **Architecture.** Gemini writes the design, with numbered requirements.
+2. **Questions.** Claude and ChatGPT read it, say what they understood, and ask Gemini or each other. Every answer is passed on to the whole team.
+3. **Tests, then the build.** ChatGPT writes the checks from the design. Claude builds the software from the design, the answers and the checks.
+4. **Back and forth.** The page really runs the checks. Failures go back to Claude, up to 4 times. If Claude thinks a check is wrong, it asks ChatGPT, who answers or corrects it.
+5. **Review.** ChatGPT reviews the software against every requirement. It can send it back once more. Only software that passes every check and the review is marked complete.
+6. **Documents.** Gemini, Claude and ChatGPT each hand over their own document.
 
-## Free, or automatic
-| | How it runs | What you need |
-|---|---|---|
-| Free | You copy each prompt into your own Claude, ChatGPT or Gemini and paste the reply back, about 7 times | Free accounts on their websites |
-| Gemini by itself | Gemini's steps run without copying | A free key from Google AI Studio |
-| Automatic | Everything runs by itself | Credit on OpenRouter, or your own keys |
+## What you download
+- The software as a folder that opens with a double-click on a laptop. Put online, it installs on a phone or laptop with its own icon and works offline. A guide is inside.
+- The architecture, builder and tester documents, and the whole conversation.
 
-By hand, Gemini does the critique and finds the disagreements in one step, to save you copying.
+It makes web apps that run on one device: no server, no accounts, no app store package.
 
-**Watch a sample run** shows the flow with replies we wrote. It always builds the same counter and never answers your request.
-
-The website has no spending limit of its own, so set one on OpenRouter before you add credit. The API has a limit on every run.
+## Cost
+The sign-in goes through OpenRouter, which needs credit, because Claude and ChatGPT have no free access for apps. **Low-cost versions** is the usual setting and stops a run before it passes $0.50. **Strongest versions** stops at $3. Without credit, a visitor can use their own free accounts by copy and paste. **Watch a sample run** calls no AI and always makes the same counter.
 
 ## API and command line
-Run the same flow inside your own systems. It runs on your computer or server, with your own OpenRouter key.
+The API still uses the earlier flow: the three argue, a person settles the disagreements, and the build is tested. It will move to the team flow next. It runs on your computer or server, with your own OpenRouter key.
 
 ```
 pip install "git+https://github.com/chetan864/llm-canvas"
@@ -60,15 +56,7 @@ Everything here is free. Pro and Enterprise add a history, a monthly budget, app
 3. Your site: https://<username>.github.io/<repo>/
 
 ## Sign-in
-**Make it automatic** signs a visitor in at OpenRouter, for example with Google. There is nothing for you to set up: no Google client ID, no server, no secret.
-
-| Visitor | What happens |
-|---|---|
-| Not signed in, or no credit | Copy and paste with their free accounts |
-| Has credit | Claude, GPT and Gemini run by themselves, paid from the credit |
-| Credit runs out | Back to copy and paste, even in the middle of a run |
-
-Claude and ChatGPT are free to people on their own websites, but not to apps. That is why the free way needs copying.
+**Sign in with Google** opens OpenRouter, where the visitor picks Google. There is nothing for you to set up: no Google client ID, no server, no secret. The newest versions of the three are read from OpenRouter's list at each sign-in. No other company's model ever stands in.
 
 ## Keys
 The sign-in key stays in the visitor's browser tab and is sent only to OpenRouter. Visitors can enter their own Anthropic, OpenAI or Google key instead, which is used for that company's models. Never commit a key.

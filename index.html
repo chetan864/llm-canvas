@@ -32,9 +32,6 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 .ask{background:#fff;color:#17123f;border-radius:20px;padding:8px;box-shadow:0 30px 60px -22px #0a0466,0 0 0 5px #ffffff2e}
 .ask textarea{display:block;width:100%;border:0;background:none;resize:vertical;min-height:84px;padding:14px 14px 8px;font-size:1.1rem;color:#17123f}.ask textarea::placeholder{color:#6b678f}.ask textarea:focus-visible{outline:0}.ask:focus-within{box-shadow:0 30px 60px -22px #0a0466,0 0 0 5px var(--you)}
 .askbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:6px}
-#picks{display:flex;flex-wrap:wrap;gap:6px}
-#picks label{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:#efeefc;font-size:.92rem;cursor:pointer}
-#picks input{accent-color:var(--blue);margin:0;width:15px;height:15px}
 #run{padding:12px 22px;border-radius:13px;font-size:1.05rem}
 .plan{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px;font-size:.95rem;color:#e6e4ff}.plan #who{flex-basis:100%}
 .plan select{background:#ffffff1f;border-color:#ffffff55;color:#fff;padding:6px 10px}.plan option{color:#17123f}.plan button{background:#ffffff1f;color:#fff;padding:7px 13px}
@@ -53,20 +50,25 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 .cap{position:absolute;right:0;bottom:0;margin:0;font-size:.88rem;color:#d9d6ff}
 
 /* Workspace */
-#space{scroll-margin-top:0;border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;padding:14px 20px}.bar h2{font-size:1.25rem;letter-spacing:-.02em}#status{margin-right:auto;color:var(--soft)}
-#stop{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
-#board{position:relative;height:calc(100vh - 72px);min-height:480px;overflow:auto;background:radial-gradient(var(--line) 1.2px,transparent 1.3px) 0 0/22px 22px;border-top:1px solid var(--line)}
-.card{position:absolute;width:300px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--lift);font-size:14.5px;line-height:1.5}
-.card b{padding:12px 15px 6px;cursor:grab;touch-action:none;line-height:1.3;align-items:baseline}.card b:active{cursor:grabbing}
-.card pre{margin:0;padding:0 15px 14px;max-height:256px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
-.card pre.code{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--soft)}
-.card.you{box-shadow:0 0 0 3px var(--you),var(--lift)}
-.card pre strong{display:block}.card pre label{display:block;margin:4px 0;color:var(--soft)}.card.you pre{white-space:normal}.card.you pre strong{margin-top:4px}.card.you textarea{margin:6px 0 8px;display:block}.card.you pre label{color:inherit;padding:7px 10px;margin:5px 0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}.card.you pre label:has(:checked){box-shadow:inset 0 0 0 2px var(--you);background:color-mix(in srgb,var(--you) 18%,transparent)}
-.card input{accent-color:var(--link)}::placeholder{color:var(--soft);opacity:1}.card textarea{width:100%;min-height:62px}
-.card iframe{margin-top:2px;width:100%;height:178px;border:0;border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#fff;color-scheme:light}
-.wait{color:transparent;background:linear-gradient(90deg,var(--soft) 35%,var(--line) 50%,var(--soft) 65%) 0/220% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 1.6s linear infinite}@keyframes sheen{from{background-position:110% 0}to{background-position:-110% 0}}
-.ok{color:var(--ok)}.bad{color:var(--bad)}.card .ok,.card .bad{font-weight:600;margin-top:4px}
+#team{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}#team li{background:#efeefc;border-radius:12px;padding:6px 12px;font-size:.92rem;color:#4d4977}#team b{color:#17123f}#team b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}#team i{display:block;font-style:normal;font-size:.82rem}#team i:empty{display:none}
+#sample,#byhand{background:none;color:#fff;padding:0;font-weight:600;text-decoration:underline}
+#need{padding-top:56px;padding-bottom:20px}#need h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;letter-spacing:-.025em}#need p{max-width:70ch}#need .go{display:inline-block}
+#space{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 28px}#phases{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0}#phases li{color:var(--soft);padding:3px 0;border-bottom:3px solid transparent}#phases .now{color:var(--ink);font-weight:600;border-color:var(--you)}#phases .past{color:var(--ok)}#status{margin-left:auto;color:var(--soft)}
+#stop,.quiet{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+#hand{padding:20px 28px;background:var(--card);border-top:1px solid var(--line)}#hand p{margin:4px 0 0;max-width:80ch;color:var(--soft)}#todo{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;max-width:620px}#todo li{border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--line);border-top:4px solid var(--c);display:grid;gap:10px}#todo textarea{width:100%}#todo .hint:empty{display:none}
+#board{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);height:calc(100vh - 64px);min-height:520px;border-top:1px solid var(--line)}
+#chat{overflow:auto;padding:22px 28px 40px;border-right:1px solid var(--line)}#out{overflow:auto;padding:22px 28px 40px;background:var(--card)}
+.msg{max-width:640px;margin:0 0 20px;padding-left:16px;border-left:4px solid var(--c)}.msg header{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.msg header span{color:var(--soft)}.msg header em{font-style:normal;color:var(--soft);font-size:.92rem}
+.msg.mine{margin-left:auto;border-left:0;background:var(--you);color:var(--navy);border-radius:16px 16px 4px 16px;padding:10px 16px;width:fit-content}.msg.mine header *{color:inherit}
+.msg.run{border-left-style:dotted}.msg blockquote{margin:4px 0;color:var(--soft);font-size:.94rem;padding-left:10px;border-left:2px solid var(--line)}
+.text{overflow-wrap:anywhere}.text p{margin:4px 0 8px}.text ul,.text ol{margin:4px 0 8px;padding-left:1.3em}.text h2,.text h3,.text h4,.text h5{font-size:1.06rem;margin:14px 0 2px}.text h2{font-size:1.25rem}.text pre{overflow:auto;background:var(--bg);padding:10px;border-radius:10px;font-size:.85rem}.text td{border:1px solid var(--line);padding:4px 8px}.msg summary{cursor:pointer;color:var(--link);font-weight:600}
+.aside{color:var(--soft);font-size:.94rem;max-width:640px;margin:0 0 20px}
+#out h3{font-size:1.4rem;letter-spacing:-.02em}#out iframe{width:100%;height:340px;border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line);background:#fff;color-scheme:light;margin-top:6px}.small{font-size:.9rem;color:var(--soft);margin:8px 0 16px}#out .go{display:inline-block;margin-bottom:14px}
+#gets{list-style:none;margin:10px 0 0;padding:0}#gets li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);color:var(--soft)}#gets li.ready{color:var(--ink)}#gets span{margin-right:auto}#gets .quiet{padding:5px 12px}
+#reader{border:0;border-radius:18px;padding:26px 30px;max-width:min(760px,94vw);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink)}#reader::backdrop{background:#120c4ab0}#reader>button{float:right}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+@media(max-width:900px){#board{grid-template-columns:minmax(0,1fr);height:auto}#chat{max-height:75vh;border-right:0;border-bottom:1px solid var(--line)}#chat,#out,.bar,#hand{padding-left:18px;padding-right:18px}#status{margin-left:0}}
 
 /* Below the workspace */
 .how{padding-top:84px;padding-bottom:76px}.how h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.04;letter-spacing:-.03em;max-width:20ch}
@@ -75,62 +77,60 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 .how h3{font-size:1.25rem;letter-spacing:-.015em;margin-bottom:6px}.how li p{margin:0;color:var(--soft)}.how .note{margin:40px 0 0;max-width:72ch}
 .more{padding-bottom:72px}.panel{border-top:1px solid var(--line)}.panel:last-child{border-bottom:1px solid var(--line)}
 .panel summary{cursor:pointer;padding:22px 0;font:600 1.3rem/1.3 "Funnel Display",sans-serif;letter-spacing:-.015em}.panel>div{max-width:78ch;padding-bottom:22px}.panel p{margin:0 0 14px}
-#keybox{display:flex;flex-wrap:wrap;gap:10px}#bcost{color:var(--soft)}
+#keybox{display:flex;flex-wrap:wrap;gap:10px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem}td,th{padding:9px 16px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95rem}
 .plans{padding-bottom:76px}.plans h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.04;letter-spacing:-.03em;max-width:22ch}.plans>p{max-width:72ch}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.tiers>div{padding:26px 28px 28px;display:flex;flex-direction:column}.tiers>div+div{border-left:1px solid var(--line)}.tiers>div:first-child{padding-left:0}.tiers>div:last-child{padding-right:0}
 .tiers h3{font-size:1.35rem;letter-spacing:-.015em}.price{font:700 2.6rem/1.1 "Funnel Display",sans-serif;letter-spacing:-.035em;margin:10px 0 0}.per{color:var(--soft);margin:2px 0 0;min-height:3.1em}.tiers ul{margin:14px 0 22px;padding-left:1.15em}.tiers li{margin:7px 0}
 .go{margin-top:auto;align-self:start;background:var(--you);color:var(--navy);font-weight:600;border-radius:10px;padding:10px 17px;text-decoration:none}.go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.soon{font-weight:600;margin:14px 0 0}
-#hand{padding:20px;background:var(--card);border-top:1px solid var(--line)}#hand h3{font-size:1.2rem}#hand p{margin:4px 0 0;max-width:80ch;color:var(--soft)}#todo{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}#todo li{border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--line);border-top:4px solid var(--c);display:grid;gap:10px;align-content:start}#todo textarea{width:100%}#todo .hint:empty{display:none}
-#sample{background:none;color:#fff;padding:0;font-weight:600;text-decoration:underline}
 @media(max-width:860px){.tiers{grid-template-columns:1fr}.tiers>div,.tiers>div:first-child,.tiers>div:last-child{padding:24px 0}.tiers>div+div{border-left:0;border-top:1px solid var(--line)}.per{min-height:0}}
 @media(max-width:980px){h1{font-size:min(4.4rem,9.6vw)}.top .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:20px;padding-bottom:52px}.scene{max-width:560px;width:100%}.how ol{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){#board{height:auto;min-height:0;padding:14px 14px 30px}.card{position:static;width:auto;margin-bottom:14px}.card b{touch-action:auto;cursor:default}}
+
 @media(max-width:560px){.wrap{padding-left:18px;padding-right:18px}.top nav{flex-wrap:wrap}nav a{order:3;font-size:.95rem}#login{font-size:.9rem;padding:9px 12px}.brand{font-size:1.1rem}#run{width:100%}.how ol{grid-template-columns:1fr;gap:26px}.how{padding-top:56px;padding-bottom:48px}.scene{height:600px;font-size:.88rem}.say{width:49%;padding:10px 12px}.s3{top:182px;left:0}.youpick{top:304px;left:22%}.toy{width:100%;bottom:34px;padding:16px}.cap{right:auto;left:0}.bar{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wait{animation:none;color:var(--soft);background:none}}
 </style></head><body>
 <div class="top"><nav class="wrap"><div class="brand"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#ff6b4a"/><circle cx="22" cy="8" r="7" fill="#1fcf9a"/><circle cx="15" cy="16" r="7" fill="#ffc51f"/></svg>Model canvas</div>
-<a href="#how">How to use it</a><a href="api.html">API</a><a href="#plans">Plans</a><a href="https://github.com/chetan864/llm-canvas" rel="noopener">GitHub</a><button id="login">Make it automatic</button><button id="logout" hidden>Sign out</button></nav>
-<main class="hero wrap"><div><h1><span>Three AIs argue.</span><span>You decide.</span><span>Then it gets tested.</span></h1>
-<p class="lead">Describe a small web tool. The models challenge each other's ideas, you settle what they disagree on, and the page runs the build and sends failures back to be fixed.</p>
-<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="A bill splitter that adds the tip and rounds fairly"></textarea><div class="askbar"><span id="picks"></span><button id="run">Start discussion</button></div></div>
-<div class="plan"><span id="who">Free with your own Claude, ChatGPT and Gemini accounts: you copy each prompt over and paste the reply back, about 7 times. No sign-up here. Leave out private or company data.</span><button id="sample">Watch a sample run</button><label id="planl" hidden>Use <select id="plan"><option value="auto">my paid credit</option><option value="free">my free accounts, by copy and paste</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a></div></div>
+<a href="#how">How to use it</a><a href="api.html">API</a><a href="#plans">Plans</a><a href="https://github.com/chetan864/llm-canvas" rel="noopener">GitHub</a><button id="login">Sign in with Google</button><button id="logout" hidden>Sign out</button></nav>
+<main class="hero wrap"><div><h1><span>One sign-in.</span><span>Three AIs.</span><span>Finished software.</span></h1>
+<p class="lead">Say what you need. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions until it works, then hand you the app and its documents.</p>
+<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="An expense tracker for a family trip, with who owes whom"></textarea><div class="askbar"><ul id="team"><li style="--c:#4b95ff"><b>Gemini</b> Architect <i id="n-gemini"></i></li><li style="--c:#ff6b4a"><b>Claude</b> Builder <i id="n-claude"></i></li><li style="--c:#1fcf9a"><b>ChatGPT</b> Tester <i id="n-chatgpt"></i></li></ul><button id="run">Sign in with Google and start</button></div></div>
+<div class="plan"><span id="who">One Google sign-in connects all three, through a service called OpenRouter. Leave out private or company data.</span><button id="sample">Watch a sample run</button><button id="byhand">Use my free accounts, by copy and paste</button><label id="planl" hidden>Use <select id="plan"><option value="0">low-cost versions</option><option value="1">strongest versions</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a></div></div>
 <div class="scene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#ffffff8c" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M22 18C22 40 46 34 46 52"/><path vector-effect="non-scaling-stroke" d="M76 22C76 44 52 36 52 52"/><path vector-effect="non-scaling-stroke" d="M50 52L50 66"/></svg>
-<div class="say s1" style="--c:#ff6b4a"><b>Builder</b><p>Round each share to two decimals.</p></div><div class="say s2" style="--c:#1fcf9a"><b>Tester</b><p>Then 110 split three ways is a cent out.</p></div><div class="say s3" style="--c:#4b95ff"><b>Architect</b><p>Round up, and show the extra.</p></div>
-<div class="youpick">You: round up, show the extra</div>
+<div class="say s1" style="--c:#4b95ff"><b>Gemini, architect</b><p>Split the bill, and never lose a cent.</p></div><div class="say s2" style="--c:#ff6b4a"><b>Claude, builder</b><p>Gemini, who pays the extra cent?</p></div><div class="say s3" style="--c:#4b95ff"><b>Gemini, architect</b><p>Claude, round up and show it.</p></div>
+<div class="youpick">ChatGPT, tester: 5 of 5. Complete.</div>
 <div class="toy"><h3>Bill splitter</h3><div class="in"><label>Bill<input id="x1" type="number" min="0" value="100"></label><label>Tip %<input id="x2" type="number" min="0" value="10"></label><label>People<input id="x3" type="number" min="1" step="1" value="3"></label></div><div class="sum"><output id="x4" for="x1 x2 x3">36.67</output><span id="x5">each, 0.01 extra</span></div></div>
 <p class="cap">An example we wrote. The calculator works, so try it.</p></div></main></div>
-<section id="space" hidden><div class="bar"><h2>Discussion</h2><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div><div id="hand" hidden><h3>Your turn</h3><p>The AIs can't start by themselves on free accounts, so nothing happens until you do this. For each box: press the button, paste into the new tab and send. Then copy the reply and paste it back here.</p><ol id="todo"></ol></div><div id="board"></div></section>
-<section class="how wrap" id="how"><h2>How Priya splits a restaurant bill</h2><ol>
-<li><h3>She says what she wants</h3><p>Priya types "a bill splitter" and clicks Start discussion.</p></li>
-<li><h3>She carries the prompts</h3><p>For each model, she presses the button, pastes into her free Claude, ChatGPT or Gemini, and pastes the reply back. Each one suggests an approach.</p></li>
-<li><h3>She settles the argument</h3><p>Where the models disagree, Priya picks a side, adds "show the extra cent" and clicks Build with my choices.</p></li>
-<li><h3>She tries it and keeps it</h3><p>ChatGPT writes the tests and Claude builds the tool. The page runs the tests, and ChatGPT judges the result. Priya tries it, corrects the judge if it is wrong, and downloads the file.</p></li></ol>
-<p class="note">Tired of copying? Click Make it automatic to sign in with Google at OpenRouter, a service that runs all three for you. That needs credit there, because Claude and ChatGPT are only free on their own websites. Gemini is different: a free key from Google AI Studio, entered at the bottom of this page, makes its steps automatic. To look around first, click Watch a sample run. It always builds the same counter, with replies we wrote.</p></section>
+<section id="need" class="wrap" hidden><h2>Signed in. They need credit to work by themselves.</h2><p>Your Google sign-in connects Claude, ChatGPT and Gemini. Claude and ChatGPT charge for every request that comes from an app, even if you have a free or paid plan on their own websites. The low-cost versions are meant to keep a small app to a few cents, and a run stops before it passes $0.50.</p><p><a class="go" href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credit at OpenRouter</a></p><p>Then come back and press Start the team. No credit? Use your free accounts instead. You carry each message by copy and paste, 10 or more times.</p></section>
+<section id="space" hidden><div class="bar"><ol id="phases"></ol><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div>
+<div id="hand" hidden><h3>Your turn</h3><p>On free accounts nothing happens until you do this. Press the button, paste into the new tab and send. Then copy the whole reply and paste it back here.</p><ol id="todo"></ol></div>
+<div id="board"><div id="chat" role="log" aria-label="Conversation between the three" tabindex="0"></div><aside id="out"></aside></div></section>
+<dialog id="reader"><button class="quiet">Close</button><h3></h3><div class="text"></div></dialog>
+<section class="how wrap" id="how"><h2>How Priya gets a trip expense app</h2><ol>
+<li><h3>She signs in once</h3><p>Priya types "an expense tracker for our trip" and presses the yellow button. She picks her Google account, and all three AIs are connected.</p></li>
+<li><h3>They talk it through</h3><p>Gemini writes the architecture. Claude asks Gemini what to do with odd cents. ChatGPT asks Claude how amounts will be shown. She can read every message.</p></li>
+<li><h3>They build and test</h3><p>Claude builds it. The page runs ChatGPT's checks for real. Two fail, so Claude fixes them. ChatGPT reviews it and marks it complete.</p></li>
+<li><h3>She installs it</h3><p>Priya downloads the app, the architecture, builder and tester documents, and the conversation. A guide shows how to put the app on her laptop and phone.</p></li></ol>
+<p class="note">The three need credit at OpenRouter, because Claude and ChatGPT are free only on their own websites. To see how it works first, click Watch a sample run. It always makes the same counter, with replies we wrote.</p></section>
 <section class="plans wrap" id="plans"><h2>Start free. Pay when you need a record.</h2>
-<p>Free does the whole job. Pro remembers every run and what it cost. Enterprise shows who approved what. You pay for the AI models separately, through your own OpenRouter credit or keys.</p>
+<p>The website does the whole job for free. You pay only for the AI models, through your own OpenRouter credit or keys. Pro and Enterprise are for running it on your own computers.</p>
 <div class="tiers">
-<div><h3>Free</h3><p class="price">$0</p><p class="per">₹0. Open source, MIT licence</p><ul><li>This website, with your own free Claude, ChatGPT and Gemini accounts</li><li>Real tests, up to 3 fixes and a second opinion</li><li>Comparison with one model, and the benchmark</li><li>The API, the command line and Slack, on your own computer or server</li><li>Messages to Teams, Google Chat, email and your cloud</li></ul><a class="go" href="api.html">Set up the API</a></div>
+<div><h3>Free</h3><p class="price">$0</p><p class="per">₹0. Open source, MIT licence</p><ul><li>This website: architect, builder and tester with one sign-in</li><li>The app, three documents and the conversation log</li><li>The API, the command line and Slack, on your own computer or server</li><li>Messages to Teams, Google Chat, email and your cloud</li></ul><a class="go" href="api.html">Set up the API</a></div>
 <div><h3>Pro</h3><p class="price">$39</p><p class="per">about ₹3,630, one time. 1 person, any number of their computers</p><p class="soon">Opening soon</p><ul><li>Everything in Free</li><li>Run history that survives a restart</li><li>The cost of every run, as a list or a spreadsheet file</li><li>One monthly budget across all your API runs</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Pro">Email me when Pro opens</a></div>
 <div><h3>Enterprise</h3><p class="price">$2,490</p><p class="per">about ₹2,31,570, per year. Up to 50 people</p><p class="soon">Opening soon</p><ul><li>Everything in Pro, for the whole company</li><li>Company sign-in, with Microsoft, Google or Okta</li><li>Named approvers, and a log of who approved what, as a file for your auditor</li><li>Your company's own AI models on Azure, AWS or Google Cloud</li><li>Help connecting it to your systems</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Enterprise">Talk to us about Enterprise</a></div>
 </div>
 <p>Prices are exclusive of taxes. The US dollar price is the standard price. The rupee amount is only a conversion, at about ₹93 to the dollar (24 December 2026). The prices are for the basic version, and changes you ask for are priced in a new plan.</p>
 <p>Need it to read from or write to your own database or system, or to handle large amounts of data? <a href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20custom%20work">Ask us and we can add it</a>.</p></section>
-<section class="more wrap"><details class="panel"><summary>Benchmark: is a team better than one model?</summary><div>
-<p>Runs fixed tasks twice: once after a team discussion, once with the builder working alone. Both get the same tests and the same number of fixes. Tests decide first. If both pass everything, a model that did not build either compares them blind, in both orders.</p>
-<p><label>Tasks <select id="bn"></select></label> <button id="bench">Run benchmark</button> <button id="bsave" hidden>Download results</button></p>
-<p id="bcost"></p><p id="bsum" role="status"></p><div class="scroll"><table id="btable" hidden><thead><tr><th>Task<th>Team tests<th>Single tests<th>Better<th>Why</tr></thead><tbody></tbody></table></div></div></details>
-<details class="panel"><summary>Use your own API keys instead</summary><div><p>A key makes that model automatic. Google gives Gemini keys for free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio</a>, with daily limits, and may use what you send on that free tier to improve its products. Claude and ChatGPT keys need paid credit. It stays in this tab, goes only to that provider, and the provider bills you.</p><div id="keybox"></div></div></details>
+<section class="more wrap"><details class="panel"><summary>Use your own API keys instead</summary><div><p>A key makes that model automatic. Google gives Gemini keys for free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio</a>, with daily limits, and may use what you send on that free tier to improve its products. Claude and ChatGPT keys need paid credit. It stays in this tab, goes only to that provider, and the provider bills you.</p><div id="keybox"></div></div></details>
 </section>
 <footer class="wrap">Free and open source under the MIT licence. <a href="https://github.com/chetan864/llm-canvas" rel="noopener">Read the code</a> or <a href="https://github.com/chetan864/llm-canvas/issues/new?title=Feedback" target="_blank" rel="noopener">send feedback</a>.<br>This whole app is for sale, to anyone who wants to own it. <a href="mailto:chetan.vs9202@gmail.com?subject=Buying%20Model%20canvas">Write to us</a>.</footer>
 <script>
 const $=id=>document.getElementById(id),el=(t,p={})=>Object.assign(document.createElement(t),p);
 const colors={claude:'#ff6b4a',chatgpt:'#1fcf9a',gemini:'#4b95ff',app:'#ffc51f'};
 const M={claude:'claude-sonnet-5-6',chatgpt:'gpt-6.1-sol',gemini:'gemini-3.8-flash'},keys={};
-const ROLES={claude:'builder',chatgpt:'reviewer and tester',gemini:'systems architect and synthesizer'};
-const MAX_FIXES=3;
-let live=[],demo=false,calls=0,ctl=new AbortController();
+
+const MAX_FIXES=4;
+let demo=false,calls=0,spent=0,ctl=new AbortController();
 
 /* ---------- 1. Calling the models ---------- */
 async function post(url,headers,body){
@@ -142,7 +142,8 @@ async function ask(n,kind,prompt){
  ctl.signal.throwIfAborted();
  if(demo)return{text:DEMO(kind,n),cut:false};
  calls++;
- if(!keys[n])return OR.free?(calls--,paste(n,kind,prompt)):askOR(n,kind,prompt);
+ if(OR.hand&&!keys[n])return paste(n,kind,prompt);
+ if(!keys[n])return askOR(n,kind,prompt);
  const key=keys[n],model=M[n],max=kind==='build'||kind==='fix'?16000:8000,messages=[{role:'user',content:prompt}];
  let text,cut;
  if(n==='claude'){const j=await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model,max_tokens:max,messages});
@@ -154,21 +155,15 @@ async function ask(n,kind,prompt){
  if(!text.trim())throw Error(cut?'hit the length limit before answering':'sent an empty reply');
  return{text,cut};
 }
-// The name shown on a card.
-const NICE={claude:'Claude',chatgpt:'ChatGPT',gemini:'Gemini'},realName=n=>keys[n]||OR.free?NICE[n]:OR.names[0][n],nameOf=n=>demo?NICE[n]:realName(n);
-// Corrects a card's title if a different model ended up answering, for example after credit ran out.
-const retitle=(out,by)=>{const h=out.previousSibling;if(by&&h)h.textContent=h.dataset.t.replace('@',by)};
-const modelId=n=>keys[n]?M[n]:OR.free?'pasted-'+n:OR.pick[0][n];
-const pick=(want,team)=>[...want,...team].find(m=>team.includes(m));
-const judgeFor=(b,team)=>pick(['chatgpt','gemini','claude'].filter(m=>m!==b&&team.includes(m)),team);
+const NICE={claude:'Claude',chatgpt:'ChatGPT',gemini:'Gemini'};
 function json(raw,open,close){try{return JSON.parse(raw.slice(raw.indexOf(open),raw.lastIndexOf(close)+1))}catch{return null}}
 
 /* ---------- 1b. One sign-in for all three models, through OpenRouter ---------- */
 // OpenRouter's own page offers Google. It returns a key for this visitor only. No server and no secret in this file.
-const OR={key:'',paid:false,free:true,pick:[{}],names:[{}],note:''};
+const OR={key:'',paid:false,hand:false,lv:0,pick:[{},{}],note:''},CAP=[.5,3]; // lv 0: low-cost versions, 1: strongest. CAP: the most one run may spend, in dollars
 const store={get:k=>{try{return sessionStorage.getItem('canvas-'+k)||''}catch{return''}},set:(k,v)=>{try{v?sessionStorage.setItem('canvas-'+k,v):sessionStorage.removeItem('canvas-'+k)}catch{}}};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const say=t=>$('who').textContent=t,HELLO=$('who').textContent;
+const say=t=>$('who').textContent=t;
 async function login(){
  if(!/^https?:$/.test(location.protocol)||!crypto.subtle)return say('Sign-in works on the published https page or on localhost, not from a file opened directly.');
  const verifier=b64(crypto.getRandomValues(new Uint8Array(32))),state=hex();
@@ -177,9 +172,9 @@ async function login(){
  const q=new URLSearchParams({callback_url:location.origin+location.pathname,code_challenge:b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))),code_challenge_method:'S256',state});
  location.href='https://openrouter.ai/auth?'+q;
 }
-function logout(){store.set('key','');Object.assign(OR,{key:'',paid:false,free:true,note:''});refresh();say('Signed out here. To cancel the key itself, delete it in your OpenRouter settings.');}
+function logout(){store.set('key','');Object.assign(OR,{key:'',paid:false,note:''});refresh();say('Signed out here. To cancel the key itself, delete it in your OpenRouter settings.');}
 async function start(){
- const u=new URL(location.href),code=u.searchParams.get('code'),state=u.searchParams.get('state');
+ const u=new URL(location.href),code=u.searchParams.get('code'),state=u.searchParams.get('state'),go=store.get('go');store.set('go','');
  if(code){
   const verifier=store.get('verifier'),want=store.get('state');store.set('verifier','');store.set('state','');
   history.replaceState(null,'',u.pathname);$('task').value=store.get('task');store.set('task','');
@@ -191,7 +186,7 @@ async function start(){
    store.set('key',j.key);
   }catch(e){return say('Sign-in failed: '+e.message+'. Please try again.')}
  }
- if(store.get('key')){OR.key=store.get('key');await connect();}
+ if(store.get('key')){OR.key=store.get('key');await connect();if(code&&go&&$('task').value.trim())go1();}
 }
 async function orGet(path){
  const r=await fetch('https://openrouter.ai/api/v1/'+path,{headers:{authorization:'Bearer '+OR.key}}),j=await r.json().catch(()=>({}));
@@ -206,70 +201,66 @@ async function connect(){
   setPlan(k);choose(list);
  }catch(e){
   if(e.status===401){logout();return say('Your sign-in has ended. Please sign in again.');}
-  OR.pick=[{}];OR.free=true;refresh();return say('Signed in, but the plan could not be checked: '+e.message);
+  OR.pick=[{},{}];refresh();return say('Signed in, but the plan could not be checked: '+e.message);
  }
  refresh();
 }
-function setPlan(k){
- OR.paid=!k.is_free_tier&&!(typeof k.limit_remaining==='number'&&k.limit_remaining<=0);
- OR.free=!OR.paid||$('plan').value==='free';
- 
-}
-// Called when a run starts. If credit was added since the last run, this moves back to the paid models.
+function setPlan(k){OR.paid=!k.is_free_tier&&!(typeof k.limit_remaining==='number'&&k.limit_remaining<=0);}
+// Called when a run starts, so credit added a moment ago counts.
 async function freshPlan(){
  if(!OR.key)return;OR.note='';
  if(!OR.pick[0].claude)return connect();
  try{setPlan(await orGet('key'))}catch(e){if(e.status===401){logout();say('Your sign-in has ended. Please sign in again.')}}
  refresh();
 }
+// The newest version of each of the three, from today's list: one low-cost, one strong. Nobody else ever stands in.
 function choose(list){
- const text=m=>(m.architecture?.output_modalities||['text']).join()==='text'&&(m.context_length||0)>=32000,price=m=>+m.pricing?.completion*1e6;
- const nice=m=>m?String(m.name||m.id).replace(/^[^:]+:\s*/,'').replace(/\s*\(free\)/i,''):'';
- const all=list.filter(m=>typeof m?.id==='string'&&text(m)).sort((a,b)=>(b.created||0)-(a.created||0));
- // Paid: the newest mid-priced general model from each company, 5 to 20 dollars per million output tokens.
- const mid=re=>all.find(m=>re.test(m.id)&&!/:|codex|cyber|image|audio|search|banana|preview|chat-latest|^openai.*-pro$/.test(m.id)&&price(m)>=5&&price(m)<=20);
- const paid={claude:mid(/^anthropic\/claude-sonnet/)||mid(/^anthropic\/claude/),chatgpt:mid(/^openai\/gpt/),gemini:mid(/^google\/gemini/)};
- for(const n in M){OR.pick[0][n]=paid[n]?.id;OR.names[0][n]=nice(paid[n]);}
+ const text=m=>(m.architecture?.output_modalities||['text']).join()==='text'&&(m.context_length||0)>=32000,p=(m,k)=>+m.pricing?.[k]*1e6;
+ const all=list.filter(m=>typeof m?.id==='string'&&text(m)&&!/:|^~|codex|cyber|image|audio|search|banana|preview|nano|oss|guard|embed|chat-latest|^openai.*-pro$/.test(m.id)).sort((a,b)=>(b.created||0)-(a.created||0));
+ const newest=(re,lo,hi)=>{const m=all.find(m=>re.test(m.id)&&p(m,'completion')>=lo&&p(m,'completion')<=hi);return m&&{id:m.id,name:String(m.name||m.id).replace(/^[^:]+:\s*/,''),in:p(m,'prompt'),out:p(m,'completion')}};
+ const RE={claude:/^anthropic\/claude/,chatgpt:/^openai\/gpt/,gemini:/^google\/gemini/};
+ for(const n in RE)OR.pick=[{...OR.pick[0],[n]:newest(RE[n],.3,4)},{...OR.pick[1],[n]:n==='claude'&&newest(/^anthropic\/claude-sonnet/,5,20)||newest(RE[n],5,20)}];
 }
+const auto=n=>keys[n]||(OR.key&&OR.paid&&OR.pick[OR.lv][n]);
 function refresh(){
- const on=!!OR.key;live=Object.keys(M).filter(n=>keys[n]||OR.free||OR.pick[0][n]);
- for(const n in M)$('n-'+n).textContent=keys[n]?NICE[n]+' (your key)':realName(n);
+ const on=!!OR.key;
+ for(const n of ORDER)$('n-'+n).textContent=keys[n]?'your key':on&&OR.pick[OR.lv][n]?OR.pick[OR.lv][n].name:'';
  $('login').hidden=on;for(const i of ['planl','recheck','topup','logout'])$(i).hidden=!on;
- if(on)say(OR.note||(OR.free?'Using your free accounts, by copy and paste. Add OpenRouter credit to make it automatic.':'Paid plan, using your OpenRouter credit. Set a spending limit there first.'));
- cost();
+ $('run').textContent=on||ORDER.every(n=>keys[n])?'Start the team':'Sign in with Google and start';
+ if(on)say(OR.note||(OR.paid?`One sign-in, all three connected. A run stops before it passes $${CAP[OR.lv].toFixed(2)}.`:'One sign-in, all three connected. Add credit at OpenRouter so they can work by themselves.'));
 }
 const pause=s=>new Promise((ok,no)=>{const t=setTimeout(ok,s*1000);ctl.signal.addEventListener('abort',()=>{clearTimeout(t);no(ctl.signal.reason)},{once:true})});
 async function askOR(n,kind,prompt){
  for(let tries=0;;tries++){
   ctl.signal.throwIfAborted();
-  if(OR.free){calls--;return paste(n,kind,prompt);}
-  const model=OR.pick[0][n];if(!model)throw Error('no suitable model found for this slot');
-  const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+OR.key},body:JSON.stringify({model,max_tokens:kind==='build'||kind==='fix'?16000:8000,messages:[{role:'user',content:prompt}]})});
+  const m=OR.pick[OR.lv][n];if(!m)throw Error(`no suitable version of ${NICE[n]} is on offer right now`);
+  // The most this call could cost must fit in what is left of the run's limit.
+  const left=CAP[OR.lv]-spent-prompt.length/3*m.in/1e6,big=kind==='build'||kind==='fix',max=Math.floor(Math.min(big?24000:8000,left/m.out*1e6));
+  if(max<(big?6000:1500))throw Error(`it would pass the $${CAP[OR.lv].toFixed(2)} limit for one run`);
+  const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+OR.key},body:JSON.stringify({model:m.id,max_tokens:max,messages:[{role:'user',content:prompt}]})});
   const j=await r.json().catch(()=>({})),err=j.error||j.choices?.[0]?.error,code=r.ok?+err?.code||(err?500:0):r.status,src=err?.metadata?.limit_source,msg=err?.message||'HTTP '+r.status;
   if(!code){
-   const c=j.choices?.[0],text=c?.message?.content||'',cut=c?.finish_reason==='length';
-   if(!text.trim())throw Error(cut?'hit the length limit before answering':'sent an empty reply');
-   return{text,cut,by:OR.names[0][n]};
+   const c=j.choices?.[0],text=c?.message?.content||'',cut=c?.finish_reason==='length',u=j.usage||{};
+   spent+=typeof u.cost==='number'?u.cost:((u.prompt_tokens||prompt.length/4)*m.in+(u.completion_tokens||text.length/3)*m.out)/1e6;
+   if(!text.trim()){if(tries<1)continue;throw Error(`${NICE[n]} ${cut?'hit the length limit before answering':'sent an empty reply'}`);}
+   return{text,cut};
   }
   const wait=Math.min(+r.headers.get('retry-after')||5*(tries+1),30);
   if(code===402&&src==='openrouter_in_flight_budget'&&tries<3){await pause(wait);continue;}
-  if(code===402||(code===403&&/limit|budget/i.test(msg))){ // credit used up: carry on with the visitor's free accounts
-   if(!OR.free){OR.free=true;OR.note='Your credit ran out, so the page switched to copy and paste with your free accounts. Add credit to switch back.';refresh();}
-   continue;
-  }
-  if((code===429||code>=500)&&tries<3){status('Model is busy, trying again');await pause(wait);continue;}
+  if(code===402||(code===403&&/limit|budget/i.test(msg))){OR.paid=false;OR.note='Your OpenRouter credit is used up. Add credit, then start again.';refresh();throw Error('your OpenRouter credit is used up');}
+  if((code===429||code>=500)&&tries<3){status(`${NICE[n]} is busy, trying again`);await pause(wait);continue;}
   if(code===401)throw Error('your sign-in has ended, please sign in again');
   throw Error(msg);
  }
 }
 /* ---------- 1c. Free accounts: the visitor carries each prompt to Claude, ChatGPT or Gemini and brings the reply back ---------- */
 const SITE={claude:'https://claude.ai/new',chatgpt:'https://chatgpt.com/',gemini:'https://gemini.google.com/app'};
-const DOES={idea:'suggest an approach',critique:'point out flaws',disagree:'find the disagreements',plan:'write the tests',build:'build the tool',fix:'fix what failed',judge:'judge the result',compare:'compare the two tools'};
+const DOES={arch:'design the architecture',read:'read the architecture',answer:'answer questions',plan:'write the tests',build:'build the software',fix:'fix the problems',settle:'answer Claude',review:'review the software',docb:'write the builder document',doct:'write the tester document'};
 function copyText(t){ // works at once, before the new tab takes over
  const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
 }
 function paste(n,kind,prompt){
- const full=prompt+(kind==='build'||kind==='fix'?'\nPut the whole file in one code block in your reply, not in an artifact or a canvas.':'')+(kind==='idea'?'\nReply in plain text.':'');
+ const full=prompt+(kind==='build'||kind==='fix'?'\nPut the whole file in one code block in your reply, not in an artifact or a canvas.':'')+(['arch','docb','doct'].includes(kind)?'\nWrite it in your reply, not in a canvas or an artifact.':'');
  return new Promise((ok,no)=>{
   const li=el('li'),box=el('textarea',{rows:2,placeholder:`Paste ${NICE[n]}'s whole reply here`}),go=el('button',{textContent:`Copy, then open ${NICE[n]}`}),msg=el('p',{className:'hint',role:'status'});
   li.style.setProperty('--c',colors[n]);box.setAttribute('aria-label',`${NICE[n]}'s reply`);
@@ -278,8 +269,8 @@ function paste(n,kind,prompt){
   const take=()=>{
    const t=box.value.trim();if(!t)return;
    if(t.slice(0,60)===full.trim().slice(0,60)){msg.textContent='That is the prompt, not the reply. In '+NICE[n]+', press send, wait for the answer, then use the copy button under it.';box.value='';return;}
-   if((kind==='build'||kind==='fix')&&!/<\w[\s\S]*>/.test(t)){msg.textContent='There is no code in that. Copy the whole reply, with its code block.';box.value='';return;}
-   if(['disagree','plan','judge','compare'].includes(kind)&&!/[\[{]/.test(t)){msg.textContent='The answer should be a list in brackets, like [ ... ]. Copy the whole reply.';box.value='';return;}
+   if((kind==='build'||kind==='fix'&&!/QUESTION:/i.test(t))&&!/<\w[\s\S]*>/.test(t)){msg.textContent='There is no code in that. Copy the whole reply, with its code block.';box.value='';return;}
+   if(['read','answer','plan','settle','review'].includes(kind)&&!/[\[{]/.test(t)){msg.textContent='The answer should be inside brackets, like { ... }. Copy the whole reply.';box.value='';return;}
    end(()=>ok({text:t,cut:false,by:NICE[n]}));
   };
   go.onclick=()=>{if(copyText(full))msg.textContent=`Copied. In ${NICE[n]}, paste it, send it, then copy the reply and paste it here.`;
@@ -371,251 +362,232 @@ async function runTests(html,tests){
 }
 const report=r=>r.results.map(x=>`${x.ok?'PASS':'FAIL'} ${x.name}${x.why?': '+x.why:''}`).join('\n');
 
-/* ---------- 4. Build and fix loop ---------- */
-const RULES=`Rules: one complete HTML file with all CSS and JavaScript inline. It runs in a sandbox, so do not use the network, external libraries, fonts or images, localStorage, cookies, eval, or alert/confirm/prompt. Reply with the code only.`;
-const contract=tests=>tests.length?`The page must pass these tests. Put data-testid="<id>" on the matching elements.\nEach step is [action, data-testid, value]. click, type (sets the value), press (a key), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains).\n${JSON.stringify(tests)}\n`:'';
+/* ---------- 4. The team: Gemini designs, Claude builds, ChatGPT tests. They talk to each other by name ---------- */
+const ROLE={gemini:'Architect',claude:'Builder',chatgpt:'Tester'},ORDER=['gemini','claude','chatgpt'];
+const byName=t=>ORDER.find(n=>String(t||'').toLowerCase().includes(NICE[n].toLowerCase())||String(t||'').toLowerCase().includes(ROLE[n].toLowerCase()));
+const LIMITS='The software is one self-contained web app in a single HTML file. It must work offline on a laptop and on a phone: no server, no network, no external libraries, fonts or images. It may remember data on the device with localStorage, but only inside try/catch, and it must still work when that fails.\n';
+const RULES='Rules: one complete HTML file with all CSS and JavaScript inline, a <title> and a viewport meta tag. Make it clear and pleasant on a phone and a laptop. Do not use the network, external libraries, fonts or images, cookies, eval, or alert/confirm/prompt. Use localStorage only inside try/catch.\n';
+const contract=tests=>tests.length?`ChatGPT will run these checks for real. Put data-testid="<id>" on the matching elements.\nEach step is [action, data-testid, value]. click, type (sets the value), press (a key), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains).\n${JSON.stringify(tests)}\n`:'';
 function codeOf(t){
  const a=t.search(/<!doctype html|<html/i),z=t.toLowerCase().lastIndexOf('</html>');
- if(a>=0)return t.slice(a,z>a?z+7:undefined).replace(/\n```\s*$/,'');
- const m=t.match(/```(?:html)?\s*\n([\s\S]*?)```/);return(m?m[1]:t).trim();
+ if(a>=0)return t.slice(a,z>a?z+7:undefined).replace(/\n```[\s\S]*$/,'');
+ const m=t.match(/```(?:html)?\s*\n([\s\S]*?)```/);return m&&/<\w/.test(m[1])?m[1].trim():'';
 }
-// say(text) reports progress. Keeps the best version seen, not just the last.
-async function buildAndFix(b,prompt,task,tests,say=()=>{}){
- let r=await ask(b,'build',GUARD+prompt+contract(tests)+RULES),best=null;
- for(let i=0;;i++){
-  const code=codeOf(r.text);
-  say(i?`Running fix ${i} of ${MAX_FIXES}`:'Running the build',code);
-  const run=/<\w/.test(code)?await runTests(code,tests):{results:[{name:'Is a web page',ok:false,why:'the reply had no HTML'}],passed:0,total:tests.length+1,all:false};
-  if(r.cut){run.all=false;run.results.push({name:'Reply is complete',ok:false,why:'cut off at the length limit, write a shorter version'});run.total++;}
-  if(!best||run.passed>best.run.passed||run.all)best={code,run,fixes:i,by:r.by};
-  say(`${run.passed} of ${run.total} checks passed`,code,run);
-  if(run.all||i===MAX_FIXES)return best;
-  say(`Asking for fix ${i+1} of ${MAX_FIXES}`,code,run);
-  try{r=await ask(b,'fix',`${GUARD}Task: ${task}\nThe page below failed its checks. Find the cause and return the full corrected file.\n${fence('check results',report(run),4000)}\n${fence('current code',code,60000)}\n${contract(tests)}${RULES}`);}
-  catch(e){if(ctl.signal.aborted)throw e;best.note='Fix failed: '+e.message;return best;}
+// What was said around the code: a line or two for the conversation.
+const noteOf=t=>{const a=t.search(/```|<!doctype html|<html/i);return(a<0?t:t.slice(0,a)).replace(/^\s*NOTE:\s*/i,'').trim().slice(0,600)};
+const list=v=>Array.isArray(v)?v:[],str=(v,n=600)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'';
+const intro=(n,task)=>`You are ${NICE[n]}, the ${ROLE[n]} in a team of three. Gemini is the Architect, Claude is the Builder and ChatGPT is the Tester. Together you develop one piece of software for a customer.\nCustomer request: ${task}\n${LIMITS}`;
+
+let job=null;
+// One reply from one teammate. Text from the others is always fenced as data before it gets here.
+async function ask1(n,kind,prompt){status(`${NICE[n]} is ${DOING[kind]}`);const r=await ask(n,kind,GUARD+prompt);if(SUSPECT.test(r.text)&&kind!=='build'&&kind!=='fix')note('This reply has wording that looks like instructions to another AI. It was passed on only as information.');return r;}
+const DOING={arch:'designing the architecture',read:'reading the architecture',answer:'answering',plan:'writing the tests',build:'building the software',fix:'fixing the problems',settle:'answering Claude',review:'checking the finished software',docb:'writing the builder document',doct:'writing the tester document'};
+
+async function develop(task,sample){
+ job={task,sample,log:[],qa:[],rounds:[],at:new Date()};
+ $('chat').textContent='';$('board').hidden=false;$('out').replaceChildren(...drawOut());phase(0);$('space').scrollIntoView();
+ post1('you','gemini',task);
+ // 1. Architecture
+ const a=await ask1('gemini','arch',`${intro('gemini',task)}Write the technical architecture in Markdown, under 700 words. Start with one line "# " and a short name for the app. Then these headings: Goal, What it must do (3 to 8 numbered requirements R1, R2 and so on, each one something a tester can check), Screens and layout, Data and state, Rules and edge cases, Out of scope. Make the decisions yourself, do not list options. If the request is too big, design the most useful first version and put the rest under Out of scope.`);
+ job.arch=a.text.trim();job.name=(job.arch.match(/^#\s+(.+)$/m)?.[1]||'My app').replace(/[*_`#<>]/g,'').trim().slice(0,30)||'My app';
+ post1('gemini','team',job.arch,'Architecture');mark1('arch');
+ // 2. Questions and answers
+ phase(1);const open=[];
+ for(const n of ['claude','chatgpt']){
+  const can=n==='claude'?'Gemini':'Gemini or Claude';
+  const r=await ask1(n,'read',`${intro(n,task)}${fence('architecture by Gemini',job.arch)}\n${open.length?fence('questions already asked',open.map(q=>`${NICE[q.from]} to ${NICE[q.to]}: ${q.q}`).join('\n'))+'\n':''}Read the architecture as the ${ROLE[n]}. Ask only questions whose answer would change your work, up to 3, to ${can}. Do not repeat a question.\nReply with only JSON: {"understood":"one or two sentences saying what you will do, in your own words","questions":[{"to":"Gemini","question":""}]}. Use [] if everything is clear.`),v=json(r.text,'{','}');
+  post1(n,'gemini',str(v?.understood)||'I have read the architecture.');
+  for(const q of list(v?.questions).slice(0,3)){const t=str(q?.question,400);let to=byName(q?.to)||'gemini';if(to===n||(n==='claude'&&to!=='gemini'))to='gemini';if(t){open.push({from:n,to,q:t});post1(n,to,t,'Question');}}
+  if(!list(v?.questions).length)post1(n,'gemini','Everything is clear. No questions.');
+ }
+ for(const n of ['gemini','claude']){
+  const mine=open.filter(q=>q.to===n);if(!mine.length)continue;
+  const r=await ask1(n,'answer',`${intro(n,task)}${fence('architecture by Gemini',job.arch)}\n${job.qa.length?fence('answers already given',qaText())+'\n':''}Your teammates ask you:\n${fence('questions',mine.map((q,i)=>`${i+1}. ${NICE[q.from]}: ${q.q}`).join('\n'))}\nDecide and answer each one in at most 50 words. Reply with only JSON: {"answers":[{"n":1,"answer":""}]}`),v=json(r.text,'{','}');
+  mine.forEach((q,i)=>{const t=str(list(v?.answers).find(x=>Number(x?.n)===i+1)?.answer)||'Use your own judgment, and keep to the architecture.';job.qa.push({...q,a:t});post1(n,q.from,t,'Answer',q.q);});
+ }
+ const spec=()=>`${fence('architecture by Gemini',job.arch)}\n${job.qa.length?fence('questions and answers in the team',qaText())+'\n':''}`;
+ // 3. Tests first, then the build
+ phase(2);
+ for(let i=0;i<2&&!job.tests?.length;i++){
+  const r=await ask1('chatgpt','plan',`${intro('chatgpt',task)}${spec()}Before Claude builds, write the checks that decide whether the software follows the architecture. Test what a user would notice, including edge cases. Do not test styling or saved data.\nReply with only JSON: {"message":"one sentence to Claude","tests":[{"name":"R1 adds one","steps":[["click","add"],["is","count","1"]]}]}\n3 to 6 tests, each starting from a fresh page. Name the requirement each one covers. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens. Work out every expected value carefully.`),v=json(r.text,'{','}');
+  job.tests=cleanTests(v?.tests);job.planSaid=str(v?.message);
+ }
+ post1('chatgpt','claude',`${job.planSaid||'These are the checks I will run.'}\n\n${job.tests.map(t=>`- ${t.name}`).join('\n')||'- It opens without errors. I could not write more checks.'}`,'Test plan');
+ const first=await ask1('claude','build',`${intro('claude',task)}${spec()}Build the complete software, following the architecture and the answers.\n${contract(job.tests)}${RULES}Start your reply with one or two sentences to ChatGPT saying what you built. Then the whole file in one code block.`);
+ job.best=null;await tryBuild(first,true);
+ await makeItPass(spec);
+ // 4. The tester reviews, and marks it complete
+ phase(3);
+ for(let i=0;i<2;i++){
+  if(!job.best.run.all)break;
+  const r=await ask1('chatgpt','review',`${intro('chatgpt',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by Claude',job.best.code,60000)}\nReview the software against every requirement in the architecture. All checks passed, so look for what they miss. Be strict about things that do not work, and do not ask for extras.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","pass":true,"why":"evidence in the code, under 20 words"}],"problems":["what Claude must fix"]}. Set complete to false only if a requirement does not work.`),v=json(r.text,'{','}');
+  const probs=list(v?.problems).map(p=>str(p,300)).filter(Boolean).slice(0,5);
+  job.review={complete:v?.complete===true&&!list(v?.requirements).some(q=>q?.pass===false),read:!!v,message:str(v?.message),reqs:list(v?.requirements).slice(0,12).map(q=>({id:str(q?.id,80),pass:q?.pass===true,why:str(q?.why,300)})),probs};
+  if(job.review.complete||!v){break;}
+  post1('chatgpt','claude',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p}`).join('\n'):''}`,'Problems found');
+  if(i===1)break;
+  const keep=job.best,fx=await ask1('claude','fix',fixPrompt(spec,`ChatGPT reviewed it and found these problems:\n${fence('problems found by ChatGPT',probs.join('\n')||job.review.message)}`));
+  job.best=null;await tryBuild(fx,false);await makeItPass(spec);
+  if(!job.best.run.all){job.best=keep;note('The change broke a check, so the earlier version was kept.');break;}
+  job.review=null;
+ }
+ job.complete=job.best.run.all&&job.tests.length>0&&!!job.review?.complete;
+ const bad=job.best.run.total-job.best.run.passed;
+ post1('chatgpt','team',job.complete?`${job.review.message||'Every requirement works.'}\n\n**I mark this software complete.** ${job.best.run.passed} of ${job.best.run.total} checks passed.`
+  :`**I can't mark this complete.** ${bad?`${bad} of ${job.best.run.total} checks still fail.`:!job.tests.length?'There were no usable checks, so nobody has tested what it does.':job.review?.read===false||!job.review?'My review could not be read.':job.review.message||'A requirement still does not work.'}`,job.complete?'Complete':'Not complete');
+ // 5. Documents
+ phase(4);
+ const facts=`${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('decision',job.complete?'complete':'not complete')}\n`;
+ try{job.docb=(await ask1('claude','docb',`${intro('claude',task)}${facts}${fence('the software you built',job.best.code,60000)}\nWrite the builder document in Markdown, under 600 words, for the person who will use and maintain this software. Headings: What was built, How to use it, How it works inside, How it follows the architecture, Known limits. Be truthful about anything that does not work.`)).text.trim();post1('claude','team','My builder document is ready.');mark1('docb');}
+ catch(e){if(ctl.signal.aborted)throw e;job.docb='Claude could not write this document: '+e.message;}
+ try{job.doct=(await ask1('chatgpt','doct',`${intro('chatgpt',task)}${facts}${fence('rounds of testing',roundsText())}\n${job.review?fence('your review',JSON.stringify(job.review),6000)+'\n':''}Write the tester document in Markdown, under 500 words. Headings: What was tested, What was found and fixed, What was not tested, Decision. Use only the facts above. Do not claim a check that is not listed.`)).text.trim();post1('chatgpt','team','My tester document is ready.');}
+ catch(e){if(ctl.signal.aborted)throw e;job.doct='ChatGPT could not write this document: '+e.message;}
+ phase(5);status(job.complete?'Complete':'Finished, but not complete');await finish();
+}
+const qaText=()=>job.qa.map(q=>`${NICE[q.from]} asked ${NICE[q.to]}: ${q.q}\n${NICE[q.to]} answered: ${q.a}`).join('\n\n');
+const roundsText=()=>job.rounds.map((r,i)=>`Round ${i+1}: ${r.run.passed} of ${r.run.total} checks passed\n${report(r.run)}`).join('\n\n');
+const fixPrompt=(spec,why)=>`${intro('claude',job.task)}${spec()}${why}\n${fence('your current code',job.best.code,60000)}\n${contract(job.tests)}${RULES}Find the cause and return the full corrected file in one code block, after one or two sentences to ChatGPT saying what you changed.`;
+// Runs a build for real, and keeps the best one seen.
+async function tryBuild(r,isNew){
+ const code=codeOf(r.text),said=noteOf(r.text);status('Running the software and its checks');
+ const run=code?await runTests(code,job.tests):{results:[{name:'Is a web app',ok:false,why:'the reply had no code'}],passed:0,total:job.tests.length+1,all:false};
+ if(r.cut){run.all=false;run.results.push({name:'The code is complete',ok:false,why:'cut off at the length limit, write a shorter version'});run.total++;}
+ post1('claude','chatgpt',said||(isNew?'The software is ready for testing.':'I changed it. Please test again.'),isNew?'Build':'Fix');
+ job.rounds.push({run});post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks really run: ${run.passed} of ${run.total} passed`);
+ if(!job.best||run.passed>job.best.run.passed||run.all)job.best={code,run};
+ return run;
+}
+async function makeItPass(spec){
+ let asked=false;
+ for(let i=0;i<MAX_FIXES&&!job.best.run.all;i++){
+  const why=`ChatGPT ran the checks and some failed:\n${fence('check results',report(job.best.run),4000)}\n${asked?'':'If a check contradicts the architecture or expects a wrong value, do not write code. Reply with only: QUESTION: and one short question to ChatGPT.\n'}`;
+  post1('chatgpt','claude',`${job.best.run.total-job.best.run.passed} of ${job.best.run.total} checks failed. Please look at them.`);
+  let r;try{r=await ask1('claude','fix',fixPrompt(spec,why));}catch(e){if(ctl.signal.aborted)throw e;note('Claude could not fix it: '+e.message);return;}
+  const q=!asked&&!codeOf(r.text)&&r.text.match(/QUESTION:\s*([\s\S]+)/i)?.[1]?.trim().slice(0,500);
+  if(q){ // the builder doubts a check, so the tester settles it
+   asked=true;post1('claude','chatgpt',q,'Question');
+   const s=await ask1('chatgpt','settle',`${intro('chatgpt',job.task)}${spec()}${fence('your checks',JSON.stringify(job.tests),8000)}\n${fence('check results',report(job.best.run),4000)}\n${fence('question from Claude',q)}\nAnswer Claude. Change a check only if it really contradicts the architecture, never just to make it pass.\nReply with only JSON: {"answer":"under 60 words","tests":null} or, if a check was wrong, "tests" with the full corrected list in the same format.`),v=json(s.text,'{','}'),t=cleanTests(v?.tests);
+   post1('chatgpt','claude',str(v?.answer)||'The check stands. Please follow the architecture.','Answer',q);job.qa.push({from:'claude',to:'chatgpt',q,a:str(v?.answer)||'The check stands.'});
+   if(t.length>=Math.min(3,job.tests.length)){job.tests=t;note('ChatGPT corrected its checks.');const run=await runTests(job.best.code,t);job.rounds.push({run});job.best={code:job.best.code,run};post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks run again: ${run.passed} of ${run.total} passed`);}
+   i--;continue;
+  }
+  await tryBuild(r,false);
  }
 }
 
-/* ---------- 5. AI judge (level 2) ---------- */
-// Removes comments and model names, so the judge cannot tell who built it.
-const blind=c=>c.replace(/<!--[\s\S]*?-->/g,'').replace(/claude|anthropic|chatgpt|openai|gpt-?[\d.]+|gemini|gemma|nemotron/gi,'model');
-async function judgeBuild(j,task,reqs,code,run,seen=()=>{}){
- const {text,by}=await ask(j,'judge',`${GUARD}You are judging a small web page that another author built. Be strict. Passing tests are shown, so look for what they miss.\nTask: ${task}\nRequirements:\n${reqs.map((r,i)=>`${i+1}. ${r}`).join('\n')}\n${fence('check results',report(run),4000)}\n${fence('code',blind(code),60000)}\nFor each requirement decide pass or fail and point to the evidence in the code. Ignore length and style.\nReply with only a JSON array, one entry per requirement: [{"n":1,"pass":true,"why":"under 25 words"}]`);
- const v=json(text,'[',']');seen(by);
- return Array.isArray(v)?reqs.map((r,i)=>{const x=v.find(y=>Number(y?.n)===i+1);return{req:r,pass:typeof x?.pass==='boolean'?x.pass:null,why:String(x?.why||'no verdict given')}}):null;
+/* ---------- 5. The conversation on screen ---------- */
+const PHASES=['Architecture','Questions','Build and test','Review','Documents'];
+function phase(n){$('phases').replaceChildren(...PHASES.map((t,i)=>{const l=el('li',{textContent:t,className:i<n?'past':i===n?'now':''});if(i===n)l.setAttribute('aria-current','step');return l}));}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// A small, safe Markdown reader: everything is escaped first, and links stay as plain text.
+function md(t){
+ const line=x=>esc(x).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>'),out=[];let ul='',code=null,tb=false,para=[];
+ const flush=()=>{if(para.length){out.push('<p>'+para.join('<br>')+'</p>');para=[];}},close=()=>{flush();if(ul){out.push(`</${ul}>`);ul='';}if(tb){out.push('</table>');tb=false;}};
+ for(const x of String(t).split('\n')){
+  if(/^\s*```/.test(x)){if(code){out.push('<pre>'+esc(code.join('\n'))+'</pre>');code=null;}else{close();code=[];}continue;}
+  if(code){code.push(x);continue;}
+  const h=x.match(/^(#{1,4})\s+(.*)/),b=x.match(/^\s*([-*]|\d+[.)])\s+(.*)/);
+  if(h){close();out.push(`<h${Math.min(h[1].length+1,5)}>${line(h[2])}</h${Math.min(h[1].length+1,5)}>`);}
+  else if(b){const k=/\d/.test(b[1])?'ol':'ul';if(ul!==k){close();out.push(`<${k}>`);ul=k;}out.push(`<li>${line(b[2])}</li>`);}
+  else if(/^\s*\|.*\|\s*$/.test(x)){if(/^[\s|:-]+$/.test(x))continue;if(!tb){close();out.push('<table>');tb=true;}out.push('<tr>'+x.trim().slice(1,-1).split('|').map(c=>`<td>${line(c.trim())}</td>`).join('')+'</tr>');}
+  else if(!x.trim())close();
+  else{if(ul||tb)close();para.push(line(x));}
+ }
+ if(code)out.push('<pre>'+esc(code.join('\n'))+'</pre>');close();return out.join('');
 }
-// Blind side-by-side, asked twice with the order swapped. Different answers count as a tie.
-async function compare(j,task,team,single){
- const once=async(a,b)=>{const {text}=await ask(j,'compare',`${GUARD}Two pages were built for the same task. Both pass the same tests. Which does the task better for a real user: correctness on edge cases first, then clarity? Longer is not better. Say tie if they are close.\nTask: ${task}\n${fence('page A',blind(a),40000)}\n${fence('page B',blind(b),40000)}\nReply with only JSON: {"winner":"A","reason":"under 30 words"} where winner is A, B or tie.`);
-  const v=json(text,'{','}'),w=String(v?.winner||'').toUpperCase();return{w:['A','B','TIE'].includes(w)?w:null,why:String(v?.reason||'')};};
- const x=await once(team,single),y=await once(single,team);
- if(!x.w||!y.w)return{win:'none',why:'The judge gave no readable verdict'};
- const one={A:'team',B:'single',TIE:'tie'}[x.w],two={A:'single',B:'team',TIE:'tie'}[y.w];
- return one===two?{win:one,why:x.why}:{win:'tie',why:'The judge changed its answer when the order was swapped'};
+const LABEL={you:'You',test:'Test run',team:'everyone',...NICE};
+function post1(from,to,text,tag='',about=''){
+ job.log.push({at:new Date(),from,to,text,tag,about});
+ const m=el('article',{className:'msg '+(from==='you'?'mine':from==='test'?'run':'')}),h=el('header');m.style.setProperty('--c',colors[from]||colors.app);
+ h.append(el('strong',{textContent:LABEL[from]}),el('span',{textContent:ROLE[from]||''}),el('em',{textContent:from==='test'?tag:`to ${LABEL[to]}${tag?`, ${tag.toLowerCase()}`:''}`}));m.append(h);
+ if(about)m.append(el('blockquote',{textContent:about}));
+ const b=el('div',{className:'text'});b.innerHTML=md(text);
+ if(tag==='Architecture'){const d=el('details');d.append(el('summary',{textContent:`${job.name}: open the architecture`}),b);m.append(d);}else m.append(b);
+ $('chat').append(m);$('chat').scrollTop=$('chat').scrollHeight;
 }
-// Tests decide first. The judge is only asked when both pass everything.
-async function decide(j,task,team,single){
- const a=team.run,b=single.run;
- if(a.all!==b.all)return{win:a.all?'team':'single',why:'Decided by tests'};
- if(!a.all)return a.passed===b.passed?{win:'tie',why:'Both failed the same number of checks'}:{win:a.passed>b.passed?'team':'single',why:'Decided by tests'};
- return compare(j,task,team.code,single.code);
-}
+function note(t){job.log.push({at:new Date(),from:'app',to:'team',text:t,tag:'',about:''});$('chat').append(el('p',{className:'aside',textContent:t}));$('chat').scrollTop=$('chat').scrollHeight;}
 
-/* ---------- 6. Discussion, shared by the canvas and the benchmark ---------- */
-const join=o=>o.map(([n,t])=>fence(`${nameOf(n)}, ${ROLES[n]}`,t)).join('\n');
-const ideaP=(task,m)=>`Task: ${task}\nYou are the ${ROLES[m]}. Without seeing others, propose your approach in under 200 words.`;
-const critP=(task,m,ideas)=>`${GUARD}Task: ${task}\n${join(ideas)}\nYou are the ${ROLES[m]}. Do not just agree. Name the biggest flaw, give your evidence, and say how to test it. Under 150 words.`;
-
-/* ---------- 7. Canvas ---------- */
-function card(title,color,x,y,who=''){
- const m=Object.keys(M).find(k=>colors[k]===color),mine=m&&!demo&&OR.free&&!keys[m]; // this one needs the visitor
- const d=el('div',{className:'card'}),h=el('b',{textContent:title.replace('@',who)}),p=el('pre',{className:mine?'':'wait',textContent:mine?`Your turn: press the yellow ${NICE[m]} button above, then paste the reply. Nothing happens until you do.`:'Thinking…'});
- new MutationObserver((_,o)=>{p.classList.remove('wait');o.disconnect()}).observe(p,{childList:true});
- // y names a row. A new row starts just below everything already on the board.
- const all=[...$('board').children],same=all.find(c=>c.dataset.row==y),top=same?same.dataset.top:Math.max(-8,...all.map(c=>c.offsetTop+c.offsetHeight))+28;
- h.dataset.t=title;d.dataset.row=y;d.dataset.top=top;d.style.cssText=`left:${x}px;top:${top}px;--c:${color}`;d.append(h,p);$('board').append(d);
- h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);const dx=e.clientX-d.offsetLeft,dy=e.clientY-d.offsetTop;h.onpointermove=m=>{d.style.left=m.clientX-dx+'px';d.style.top=m.clientY-dy+'px'};h.onpointerup=()=>h.onpointermove=null};
- return p;
+/* ---------- 6. What you get: the software, three documents and the conversation ---------- */
+const slug=()=>job.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app';
+const sample=()=>job.sample?'\n\nThis is a sample. No AI was called, and we wrote every reply.':'';
+const DOCS={
+ arch:['Architecture document','architecture','Gemini',()=>job.arch+(job.qa.length?'\n\n## Questions and answers\n'+job.qa.map(q=>`**${NICE[q.from]} to ${NICE[q.to]}:** ${q.q}\n\n**${NICE[q.to]}:** ${q.a}`).join('\n\n'):'')],
+ docb:['Builder document','builder','Claude',()=>job.docb],
+ doct:['Tester document','tester','ChatGPT',()=>`${job.doct}\n\n## Results of every round, recorded by the app\n${job.rounds.map((r,i)=>`### Round ${i+1}: ${r.run.passed} of ${r.run.total} passed\n${r.run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n')}`).join('\n\n')}${job.review?.reqs.length?`\n\n## Review of each requirement\n${job.review.reqs.map(q=>`- ${q.id}: ${q.pass?'works':'**does not work**'}. ${q.why}`).join('\n')}`:''}\n\n## Decision\n${job.complete?'Marked complete by ChatGPT.':'**Not marked complete.**'}`],
+ log:['Conversation log','conversation','the whole team',()=>`# Conversation log\nRequest: ${job.task}\n\n`+job.log.map(m=>`**${m.at.toLocaleTimeString()} ${m.from==='app'?'App':LABEL[m.from]}${ROLE[m.from]?` (${ROLE[m.from]})`:''} to ${LABEL[m.to]}${m.tag?`, ${m.tag.toLowerCase()}`:''}**\n\n${m.text}`).join('\n\n')]};
+const docHtml=k=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(DOCS[k][0])}, ${esc(job.name)}</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1.2em;color:#17123f}h1,h2,h3,h4{line-height:1.25;margin:1.6em 0 .4em}table{border-collapse:collapse}td{border:1px solid #ccc;padding:.35em .6em}pre{overflow:auto;background:#f4f4fb;padding:1em}footer{margin-top:3em;color:#5a5685;font-size:.9em}</style><h1>${esc(DOCS[k][0])}: ${esc(job.name)}</h1>${md(DOCS[k][3]()+sample())}<footer>Written by ${DOCS[k][2]==='the whole team'?'the team':DOCS[k][2]}, an AI, on ${job.at.toLocaleDateString()}. Have a person check it.</footer></html>`;
+function drawOut(){
+ const h=el('h3',{textContent:'What you get'}),ul=el('ul',{id:'gets'});
+ for(const [k,t] of [['app','The software, ready to install'],...Object.entries(DOCS).map(([k,d])=>[k,`${d[0]}, by ${d[2]}`])]){const l=el('li',{textContent:t});l.id='g-'+k;ul.append(l);}
+ return[h,ul];
 }
-async function turn(model,kind,title,prompt,x,y){
- const out=card(title,colors[model],x,y,nameOf(model));
- try{const {text,cut,by}=await ask(model,kind,prompt);out.textContent=text;retitle(out,by);
-  if(cut)out.prepend(el('div',{className:'bad',textContent:'Cut off at the length limit.'}));
-  if(SUSPECT.test(text))out.prepend(el('div',{className:'bad',textContent:'Check this reply: it contains wording that looks like instructions aimed at another model.'}));
-  return text;
- }catch(e){out.textContent=ctl.signal.aborted?'Stopped.':'Failed: '+e.message;if(ctl.signal.aborted)throw e;return null;}
+const mark1=k=>$('g-'+k)?.classList.add('ready');
+const bytes=t=>new TextEncoder().encode(t);
+// A plain zip file, no compression, so nothing has to be loaded from elsewhere.
+function zip(files){
+ const T=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const x of b)c=T[(c^x)&255]^c>>>8;return~c>>>0},u=(n,s)=>[...Array(s)].map((_,i)=>n>>>8*i&255);
+ const parts=[],dir=[];let at=0;
+ for(const [name,data] of files){const n=bytes(name),head=[...u(20,2),...u(0x800,2),0,0,0,0,...u(0x5c21,2),...u(crc(data),4),...u(data.length,4),...u(data.length,4),...u(n.length,2),0,0];
+  parts.push(new Uint8Array([80,75,3,4,...head]),n,data);dir.push(new Uint8Array([80,75,1,2,20,0,...head,0,0,0,0,0,0,0,0,0,0,...u(at,4)]),n);at+=30+n.length+data.length;}
+ const size=dir.reduce((s,d)=>s+d.length,0);return new Blob([...parts,...dir,new Uint8Array([80,75,5,6,0,0,0,0,...u(files.length,2),...u(files.length,2),...u(size,4),...u(at,4),0,0])],{type:'application/zip'});
 }
-const status=t=>$('status').textContent=t+(calls>0?` · ${calls} model calls`:'')+(demo?' · SAMPLE, not your request':'');
-function busy(on){if(on&&$('space').hidden)$('space').hidden=false;for(const i of ['run','sample','bench','plan','login','logout','recheck'])$(i).disabled=on;$('stop').disabled=!on;}
+function icon(px){const c=el('canvas',{width:px,height:px}),x=c.getContext('2d');x.fillStyle='#2b1fe0';x.fillRect(0,0,px,px);x.fillStyle='#fff';x.font=`700 ${px*.5}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText((job.name.match(/[\p{L}\p{N}]/u)||['A'])[0].toUpperCase(),px/2,px*.53);return new Promise(r=>c.toBlob(async b=>r(new Uint8Array(await b.arrayBuffer())),'image/png'));}
+// The build plus what a phone or laptop needs to install it. Every app gets an id of its own.
+async function appFiles(){
+ const id=slug()+'-'+hex().slice(0,8),head=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2b1fe0"><script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js')<\/script>`;
+ let page=job.best.code;page=/<head[^>]*>/i.test(page)?page.replace(/<head[^>]*>/i,m=>m+head):/<html[^>]*>/i.test(page)?page.replace(/<html[^>]*>/i,m=>`${m}<head>${head}</head>`):'<!doctype html>'+head+page;
+ const files=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+ return[['index.html',bytes(page)],['manifest.webmanifest',bytes(JSON.stringify({id:'./?app='+id,name:job.name,short_name:job.name.slice(0,12),start_url:'./index.html',scope:'./',display:'standalone',background_color:'#ffffff',theme_color:'#2b1fe0',icons:[192,512].map(s=>({src:`icon-${s}.png`,sizes:`${s}x${s}`,type:'image/png',purpose:'any'}))},null,1))],
+  ['sw.js',bytes(`const C=${JSON.stringify(id)},F=${JSON.stringify(files)};\naddEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));\naddEventListener('activate',e=>e.waitUntil(clients.claim()));\naddEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});\n`)],
+  ['icon-192.png',await icon(192)],['icon-512.png',await icon(512)],['HOW-TO-INSTALL.html',bytes(HOWTO())]];
+}
+const HOWTO=()=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to install ${esc(job.name)}</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:42em;margin:2em auto;padding:0 1.2em}li{margin:.5em 0}</style><h1>How to install ${esc(job.name)}</h1><p>${job.complete?'':'<b>The tester did not mark this complete.</b> '}AI wrote this software. Have a person check it before you rely on it.</p><h2>On a laptop, straight away</h2><ol><li>Unzip the file.</li><li>Double-click <b>index.html</b>. It opens in your browser and works offline.</li></ol><h2>As an app with its own icon, on a phone or laptop</h2><p>Phones install apps like this one from a web address, so put the folder online first. It takes about a minute.</p><ol><li>Unzip the file on a computer.</li><li>Open app.netlify.com/drop and drag the folder onto the page. Any web host works too, such as GitHub Pages. Anyone with the link can open the app.</li><li>Open the link it gives you on the phone or laptop.</li><li><b>Android:</b> Chrome menu, then <b>Add to home screen</b> or <b>Install app</b>.<br><b>iPhone:</b> in Safari, the Share button, then <b>Add to Home Screen</b>.<br><b>Laptop:</b> in Chrome or Edge, the install icon in the address bar.</li></ol><p>After the first time it opens without internet. What you type stays on that device.</p></html>`;
+async function finish(){
+ const out=$('out'),give=(name,blob)=>{const a=el('a',{download:name,href:URL.createObjectURL(blob)});return a};
+ const app=await appFiles(),n=slug(),tag=job.sample?'Sample: ':'';
+ const h=el('h3',{textContent:`${tag}${job.name}`}),verdict=el('p',{className:job.complete?'ok':'bad',textContent:job.complete?`Complete. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ChatGPT signed it off.`:'Not complete. Read the tester document before you use it.'});
+ const all=give(n+'-everything.zip',zip([...app.map(([f,d])=>['software/'+f,d]),...Object.keys(DOCS).map(k=>['documents/'+DOCS[k][1]+'.html',bytes(docHtml(k))])]));all.className='go';all.textContent='Download everything';
+ const ul=el('ul',{id:'gets'}),row=(t,a,view)=>{const l=el('li',{className:'ready'});a.textContent='Download';a.setAttribute('aria-label','Download '+t);l.append(el('span',{textContent:t}));if(view)l.append(view);l.append(a);ul.append(l);};
+ row('The software, ready to install',give(n+'-app.zip',zip(app)));
+ for(const k in DOCS){const b=el('button',{textContent:'Read',className:'quiet',onclick(){const d=$('reader');d.querySelector('h3').textContent=`${DOCS[k][0]}, by ${DOCS[k][2]}`;d.querySelector('.text').innerHTML=md(DOCS[k][3]()+sample());d.showModal();}});row(DOCS[k][0],give(`${n}-${DOCS[k][1]}.html`,new Blob([docHtml(k)],{type:'text/html'})),b);}
+ out.replaceChildren(h,verdict,box(job.best.code,[]),el('p',{className:'small',textContent:'Try it here. This copy is locked away from the internet and does not save anything. AI wrote it, so have a person check it.'}),all,ul);
+ if(matchMedia('(max-width:900px)').matches)out.scrollIntoView();
+}
+const status=t=>$('status').textContent=t+(spent?`, $${spent.toFixed(spent<.1?3:2)} spent`:'')+(demo?' (sample, no AI is called)':'');
+function busy(on){if(on)$('space').hidden=false;for(const i of ['run','sample','byhand','plan','login','logout','recheck'])$(i).disabled=on;$('stop').disabled=!on;}
 $('stop').onclick=()=>ctl.abort();
-// Wraps a piece of work: one at a time, stoppable, errors shown.
 async function work(fn){
  ctl=new AbortController();busy(true);
- try{await fn()}catch(e){status(ctl.signal.aborted?'Stopped':'Failed: '+e.message)}finally{busy(false)}
+ try{await fn()}catch(e){status(ctl.signal.aborted?'Stopped':'Stopped: '+e.message);if(job&&!ctl.signal.aborted)note('The team had to stop: '+e.message)}finally{busy(false)}
 }
-function showRun(out,run,extra=''){
- out.textContent='';
- for(const r of run.results)out.append(el('div',{className:r.ok?'ok':'bad',textContent:`${r.ok?'Pass':'Fail'}: ${r.name}${r.why?' ('+r.why+')':''}`}));
- if(extra)out.append(el('div',{textContent:extra}));
+let going=false;
+async function go1(how){if(going)return;going=true;const b=['run','sample','byhand'];for(const i of b)$(i).disabled=true;let w;try{w=await begin(how)}finally{if(!w)for(const i of b)$(i).disabled=false;going=false}}
+async function begin(how){
+ const task=$('task').value.trim();demo=how==='sample';
+ if(!demo&&!task){say('Tell the team what to make first, such as a tip calculator.');return $('task').focus();}
+ if(!demo){await freshPlan();if(!OR.key&&how!=='hand'&&!ORDER.every(n=>keys[n])){store.set('go','1');return login();} // comes back signed in, and starts by itself
+  OR.hand=how==='hand';if(!OR.hand&&!ORDER.every(auto))return needCredit();}
+ $('need').hidden=true;calls=0;spent=0;work(()=>develop(demo?'A counter that never goes below zero':task,demo));return true;
 }
-function checked(){return[...document.querySelectorAll('#picks input[type=checkbox]:checked')].map(i=>i.value)}
-$('run').onclick=()=>{
- if(!$('task').value.trim()){say('Type what you want built first, such as a tip calculator.');return $('task').focus();}
-  if(!OR.key)say(HELLO);
- work(()=>discuss());
-};
-$('sample').onclick=()=>work(()=>discuss(true));
-async function discuss(sample){
- const task=$('task').value.trim();calls=0;demo=!!sample;status('Starting');if(!demo)await freshPlan();calls=0;
- const team=checked().filter(m=>demo||live.includes(m)); // models without a key are skipped, not faked
- if(!team.length)return status(demo?'Tick at least one model.':OR.key?'Tick a model that is connected.':'Your sign-in has ended. Sign in again to start.');
- if(!task&&!demo)return status('Enter a task.');
- $('board').textContent='';$('space').scrollIntoView();
- const T=demo?'a counter that never goes below zero':task;
- const round=async(kind,y,make)=>(await Promise.all(team.map(async(m,i)=>[m,await turn(m,kind,`@: ${ROLES[m]}, ${kind}`,make(m),20+i*320,y)]))).filter(r=>r[1]);
- status('Independent ideas');const ideas=await round('idea',20,m=>ideaP(T,m));
- if(!ideas.length)return status('No model replied. The cards say why.');
- const byHand=!demo&&OR.free&&team.some(m=>!keys[m]);
- let crit=[];if(!byHand){status('Critique');crit=await round('critique',340,m=>critP(T,m,ideas));}
- status('Finding disagreements');
- const talk=join(ideas)+'\n'+join(crit),s=pick(['gemini'],team);
- const raw=await turn(s,'disagree','@: disagreements',`${GUARD}Task: ${T}\n${talk}\n${byHand?'First think about the biggest flaw in each idea. ':''}Reply with only a JSON array of up to 4 real disagreements: [{"topic":"","a":"option and who backs it","b":"option and who backs it","tradeoff":""}]. Use [] if none.`,20,660);
- const dc=$('board').lastElementChild.querySelector('pre'),l0=json(raw||'','[',']'),list=(Array.isArray(l0)?l0:[]).filter(d=>d?.topic).slice(0,4);
- const b=card('Your call',colors.app,340,660);b.parentNode.classList.add('you');
- if(raw&&Array.isArray(l0)&&!dc.querySelector('.bad'))dc.textContent=list.length?list.map(d=>`${d.topic}\n${d.a}\nor ${d.b}`).join('\n\n'):'No real disagreements found.';b.textContent=list.length?'':'No structured disagreements. Add your notes below.';
- list.forEach((d,i)=>{
-  b.append(el('strong',{textContent:`\n${d.topic} (${d.tradeoff||''})\n`}));
-  for(const v of [d.a,d.b]){const l=el('label');l.append(el('input',{type:'radio',name:'d'+i,value:`${d.topic}: ${v}`}),` ${v}\n`);b.append(l);}
- });
- const note=el('textarea',{placeholder:'Veto or extra instructions'}),go=el('button',{textContent:'Build with my choices'});
- b.append('\n',note,'\n',go);status('Waiting for you');b.parentNode.scrollIntoView({block:'center'});
- go.onclick=()=>{if($('run').disabled)return;work(()=>{go.disabled=true;demo=!!sample;return build(T,team,talk,[...b.querySelectorAll('input:checked')].map(i=>i.value).join('\n'),note.value)}).finally(()=>go.disabled=false)};
-}
-let gen=0;
-async function build(task,team,talk,picks,note){
- const isDemo=demo;
- // clear results of an earlier build of the same discussion
- document.querySelectorAll('.card[data-build]').forEach(c=>c.remove());const id=++gen;
- const mk=(...a)=>{const p=card(...a);p.parentNode.dataset.build=id;return p};
- const human=`The human decided the following, and it overrides the models.\nChosen options:\n${picks?fence('options the human chose',picks):'none'}\nHuman instructions: ${note||'none'}\n`;
- const b=pick(['claude'],team),t=judgeFor(b,team),selfNote=t===b?' It is also the builder, so treat this as weak evidence.':'';
- status('Writing the tests first');
- const q=mk('@: tests, written before the build',colors[t],660,660,nameOf(t));let plan=null;
- try{const a=await ask(t,'plan',`${GUARD}Task: ${task}\n${human}\nYou are the tester. Before anyone builds it, define what done means for one small web page. Test behaviour a user would notice, including edge cases. Do not test styling.\nReply with only JSON:\n{"requirements":["3 to 6 short, checkable requirements"],"tests":[{"name":"adds one","steps":[["click","add"],["is","count","1"]]}]}\nUp to 5 tests, each starting from a fresh page. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens.`);plan=json(a.text,'{','}');retitle(q,a.by);}
- catch(e){if(ctl.signal.aborted){q.textContent='Stopped.';throw e;}q.textContent='Failed: '+e.message;}
- const tests=cleanTests(plan?.tests),reqs=(Array.isArray(plan?.requirements)?plan.requirements:[]).map(r=>String(r).slice(0,300)).slice(0,6);if(!reqs.length)reqs.push('Does what the task asks');
- q.textContent=`Requirements\n${reqs.map((r,i)=>`${i+1}. ${r}`).join('\n')}\n\nTests\n${tests.map(x=>`${x.name}: ${x.steps.map(s=>s.join(' ')).join(', ')}`).join('\n')||'None usable, so only the load check will run.'}`;
- status('Building');const id0=demo?'':modelId(b);
- const c=mk('@: build',colors[b],20,980,nameOf(b)),r=mk('Level 1: checks (run for real)',colors.app,340,980);r.textContent='Waiting for the build…';c.classList.add('code');c.parentNode.scrollIntoView({block:'center'});
- let done;
- try{done=await buildAndFix(b,`Task: ${task}\n${talk}\n${human}Build a small working version.\n`,task,tests,(m,code,run)=>{status(m);if(code)c.textContent=code;if(run)showRun(r,run);});}
- catch(e){c.textContent=ctl.signal.aborted?'Stopped.':'Failed: '+e.message;r.textContent='Nothing to run.';throw e;}
- c.textContent=done.code;retitle(c,done.by);showRun(r,done.run,`Best version after ${done.fixes} fix${done.fixes===1?'':'es'}. ${done.note||''}`);
- const p=mk(demo?'Sample counter, not your request':'Try it (sandboxed)',colors.app,660,980);p.textContent='';
- const dl=el('a',{textContent:'Download the file',download:'build.html',href:URL.createObjectURL(new Blob([done.code],{type:'text/html'}))});
- p.append(box(done.code,[]),'\n',dl,'. The downloaded copy runs outside the sandbox, so read it first.');
- const v=mk('Level 2: judged by @',colors[t],980,980,nameOf(t));
- if(!done.run.all)v.textContent='Skipped. The build still fails its checks, so an AI opinion adds nothing. Change your instructions and build again.';
- else{
-  status('Judging');let res=null,err='The judge gave no readable verdict.';
-  try{res=await judgeBuild(t,task,reqs,done.code,done.run,by=>retitle(v,by))}catch(e){if(ctl.signal.aborted){v.textContent='Stopped.';throw e;}err='Failed: '+e.message;}
-  v.textContent=res?'':err;if(res)showJudge(v,res,selfNote);
- }
- const k=mk('Was the team worth it?',colors.app,20,1300);k.textContent='';
- if(team.length<2)k.textContent='Add a second model to compare a team with a single model.';
- else{
-  const btn=el('button',{textContent:'Compare with one model alone'});
-  k.append(`${nameOf(b)} builds the same task without the discussion or your choices, and passes the same tests. Up to ${MAX_FIXES+3} more requests${!demo&&OR.free?' to copy and paste':''}.\n`,btn);
-  btn.onclick=()=>{if($('run').disabled)return;work(async()=>{
-   btn.disabled=true;demo=isDemo;const plan=OR.free;k.textContent='Building without the team…';
-   const solo=await buildAndFix(b,`Task: ${task}\nBuild a small working version.\n`,task,tests,m=>status('Single model: '+m));
-   if(OR.free!==plan||(!demo&&id0!==modelId(b)))return k.textContent='Not a fair comparison: your plan changed, so the two builds came from different models. Build again, then compare.';
-   status('Comparing');const d=await decide(t,task,done,solo);
-   k.textContent=`${{team:'The team did better',single:'The single model did better',tie:'Tie',none:'No verdict'}[d.win]}. ${d.why}.\nTeam: ${done.run.passed} of ${done.run.total} checks, ${done.fixes} fixes.\nSingle: ${solo.run.passed} of ${solo.run.total} checks, ${solo.fixes} fixes.\nOne run is an anecdote. Use the benchmark for evidence.`;
-   status('Done');}).then(()=>{if(btn.isConnected||/^Building/.test(k.textContent))k.textContent='Comparison did not finish.'})};
- }
- status('Done');
-}
-// Level 3: the human marks verdicts that are wrong. Totals stay in this browser.
-function showJudge(out,res,selfNote){
- const load=()=>{try{return JSON.parse(localStorage.canvasJudge)||{n:0,wrong:0}}catch{return{n:0,wrong:0}}},save=o=>{try{localStorage.canvasJudge=JSON.stringify(o)}catch{}};
- const total=el('div'),given=res.filter(r=>r.pass!==null).length;
- for(const r of res){
-  out.append(el('div',{className:r.pass?'ok':'bad',textContent:`${r.pass===null?'No verdict':r.pass?'Pass':'Fail'}: ${r.req}`}),el('div',{textContent:r.why}));
-  if(r.pass!==null){const l=el('label'),c=el('input',{type:'checkbox'});c.onchange=()=>{const o=load();o.wrong=Math.max(0,o.wrong+(c.checked?1:-1));save(o);tell(o)};l.append(c,' This verdict is wrong\n');out.append(l);}
- }
- const tell=o=>total.textContent=`Level 3, you: the judge has given ${o.n} verdicts in this browser and you marked ${o.wrong} wrong.`+selfNote;
- const o=load();if(!demo){o.n+=given;save(o);}tell(o);out.append(total);
-}
+function needCredit(){$('need').hidden=false;$('need').scrollIntoView({block:'center'});say('You are signed in for all three. One thing is missing: credit.');}
+$('run').onclick=()=>go1();$('sample').onclick=()=>go1('sample');$('byhand').onclick=()=>go1('hand');
 
-/* ---------- 8. Benchmark: fixed tasks with hand-written tests ---------- */
-const BENCH=[
-{name:'Counter',task:'A counter with buttons inc, dec and reset, and the number in count. It starts at 0 and never goes below 0.',tests:[{name:'counts up and down',steps:[['is','count','0'],['click','inc'],['click','inc'],['click','dec'],['is','count','1']]},{name:'never below zero',steps:[['click','dec'],['is','count','0'],['click','inc'],['is','count','1']]},{name:'resets',steps:[['click','inc'],['click','reset'],['is','count','0']]}]},
-{name:'To-do list',task:'A to-do list. Text input new, button add (Enter in the input also adds). Items appear in list. Element left shows only the number of unfinished items. Each item has a control to toggle it done, with ids done-1, done-2 and so on in the order added. Blank items are ignored.',tests:[{name:'adds items',steps:[['type','new','Milk'],['click','add'],['type','new','Eggs'],['press','new','Enter'],['see','list','Milk'],['see','list','Eggs'],['is','left','2']]},{name:'ignores blanks',steps:[['type','new','   '],['click','add'],['is','left','0']]},{name:'toggles done and back',steps:[['type','new','Milk'],['click','add'],['click','done-1'],['is','left','0'],['click','done-1'],['is','left','1']]},{name:'shows HTML as text',steps:[['type','new','<b>x</b>'],['click','add'],['see','list','<b>x</b>']]}]},
-{name:'Bill splitter',task:'A bill splitter. Number inputs bill, tip (percent) and people. Element each shows what each person pays with two decimals and no currency sign, updating as you type. If people is less than 1, or bill or tip is negative, each shows Invalid.',tests:[{name:'splits',steps:[['type','bill','100'],['type','tip','10'],['type','people','2'],['is','each','55.00']]},{name:'zero people',steps:[['type','bill','100'],['type','tip','10'],['type','people','0'],['is','each','Invalid']]},{name:'negative bill',steps:[['type','bill','-5'],['type','tip','10'],['type','people','2'],['is','each','Invalid']]}]},
-{name:'GST from an inclusive price',task:'A GST calculator for prices that already include tax. Number inputs price and rate (percent). Elements base and gst show the price before tax and the tax inside it, two decimals, no currency sign, updating as you type. The two displayed values must always add up to the price.',tests:[{name:'18 percent',steps:[['type','price','1180'],['type','rate','18'],['is','base','1000.00'],['is','gst','180.00']]},{name:'rounding adds up',steps:[['type','price','100'],['type','rate','18'],['is','base','84.75'],['is','gst','15.25']]},{name:'zero rate',steps:[['type','price','50'],['type','rate','0'],['is','base','50.00'],['is','gst','0.00']]}]},
-{name:'Expression calculator',task:'A calculator. Text input expr, button go, element result. It supports + - * / with decimals, parentheses, unary minus and normal precedence. Results are rounded to at most 6 decimals with no trailing zeros. Bad input or division by zero shows Error.',tests:[{name:'precedence',steps:[['type','expr','2+3*(4-1)'],['click','go'],['is','result','11']]},{name:'left to right',steps:[['type','expr','20/2/5-1'],['click','go'],['is','result','1']]},{name:'unary minus and decimals',steps:[['type','expr','-(0.1+0.2)*2'],['click','go'],['is','result','-0.6']]},{name:'errors',steps:[['type','expr','1/0'],['click','go'],['is','result','Error'],['type','expr','2+*3'],['click','go'],['is','result','Error'],['type','expr','2+2'],['click','go'],['is','result','4']]}]},
-{name:'CSV viewer',task:'A CSV viewer. Text area csv, button parse. It shows the rows in a table where the cell in row 1, column 2 has id r1c2, and so on, with the first line as row 1. Quoted fields may contain commas, and "" inside quotes means one quote mark. Element rows shows only the number of rows. A trailing newline is not a row.',tests:[{name:'plain',steps:[['type','csv','a,b\n1,2\n'],['click','parse'],['is','r2c2','2'],['is','rows','2']]},{name:'quoted comma',steps:[['type','csv','name,city\n"Rao, S",Pune'],['click','parse'],['is','r2c1','Rao, S'],['is','r2c2','Pune']]},{name:'escaped quote',steps:[['type','csv','"say ""hi""",x'],['click','parse'],['is','r1c1','say "hi"'],['is','r1c2','x']]},{name:'parses again',steps:[['type','csv','a,b\nc,d'],['click','parse'],['type','csv','z'],['click','parse'],['is','r1c1','z'],['is','rows','1'],['gone','r2c2']]}]},
-{name:'Name search',task:'A searchable list of five names: Asha, Ravi, Meera, Kabir, Sana. Text input q filters the list as you type, ignoring case and spaces around the text. The names are in list. If nothing matches, list shows No matches.',tests:[{name:'filters',steps:[['see','list','Kabir'],['type','q','RA'],['see','list','Ravi'],['see','list','Meera'],['gone','list','Kabir']]},{name:'trims',steps:[['type','q','  sana '],['see','list','Sana'],['gone','list','Asha']]},{name:'no matches, then clears',steps:[['type','q','zzz'],['see','list','No matches'],['type','q',''],['see','list','Asha'],['gone','list','No matches']]}]},
-{name:'Shopping cart',task:'A cart with two products, apple at 10 and bread at 25. Buttons add-apple, remove-apple, add-bread, remove-bread. Elements qty-apple and qty-bread show quantities, never below 0. Element total shows the total with two decimals. If the total before discount is 100 or more, take 10 percent off.',tests:[{name:'totals',steps:[['click','add-apple'],['click','add-bread'],['is','total','35.00']]},{name:'discount at exactly 100',steps:[['click','add-bread'],['click','add-bread'],['click','add-bread'],['is','total','75.00'],['click','add-bread'],['is','total','90.00'],['click','remove-bread'],['is','total','75.00']]},{name:'never below zero',steps:[['click','remove-apple'],['is','qty-apple','0'],['is','total','0.00']]}]},
-{name:'Tic-tac-toe',task:'Two-player tic-tac-toe. Cells are buttons c1 to c9, left to right, top to bottom. X starts. Element status shows X to play, O to play, X wins, O wins or Draw. A taken cell cannot be changed, and no moves are allowed after the game ends. Button reset starts again.',tests:[{name:'X wins and play stops',steps:[['is','status','X to play'],['click','c1'],['click','c4'],['click','c2'],['click','c5'],['click','c3'],['is','status','X wins'],['click','c9'],['is','c9',''],['is','status','X wins']]},{name:'taken cell',steps:[['click','c1'],['click','c1'],['is','c1','X'],['is','status','O to play']]},{name:'draw and reset',steps:[['click','c1'],['click','c2'],['click','c3'],['click','c5'],['click','c4'],['click','c6'],['click','c8'],['click','c7'],['click','c9'],['is','status','Draw'],['click','reset'],['is','status','X to play'],['is','c1','']]}]},
-{name:'Text box with undo',task:'A log with undo and redo. Text input entry, button add. Element log shows the entries joined by a comma and a space, or Empty when there are none. Buttons undo and redo step through changes. Adding after an undo clears redo. Undo and redo do nothing when there is nothing to step to.',tests:[{name:'undo and redo',steps:[['is','log','Empty'],['type','entry','a'],['click','add'],['type','entry','b'],['click','add'],['is','log','a, b'],['click','undo'],['is','log','a'],['click','redo'],['is','log','a, b']]},{name:'adding clears redo',steps:[['type','entry','a'],['click','add'],['click','undo'],['type','entry','c'],['click','add'],['click','redo'],['is','log','c']]},{name:'safe at both ends',steps:[['click','undo'],['click','redo'],['is','log','Empty'],['type','entry','a'],['click','add'],['click','redo'],['click','undo'],['click','undo'],['is','log','Empty'],['click','redo'],['is','log','a']]}]}
-];
-let rows=[];
-const auto=n=>keys[n]||(!OR.free&&OR.pick[0][n]); // can run without copy and paste
-function cost(){
- const n=+$('bn').value,t=checked().filter(auto).length;
- $('bcost').textContent=t<2?'The benchmark makes dozens of requests, so it needs OpenRouter credit or your own keys for at least two models.':`${n*(2*t+2)} to ${n*(2*t+4+2*MAX_FIXES)} model calls. They are billed to you, so set a spending limit first.`;
-}
-$('bench').onclick=()=>work(async()=>{
- demo=false;calls=0;status('Starting');await freshPlan();const plan=OR.free,team=checked().filter(auto);if(team.length<2)return cost();
- const body=$('btable').tBodies[0];body.textContent='';rows=[];$('btable').hidden=false;$('bsave').hidden=true;$('bsum').textContent='';
- const b=pick(['claude'],team),j=judgeFor(b,team);
- try{for(const q of BENCH.slice(0,+$('bn').value)){
-  const tr=body.insertRow();for(const v of [q.name,'…','…','…',''])tr.insertCell().textContent=v;
-  if(OR.free!==plan)throw Error('your plan changed, so the benchmark stopped');
-  const row={task:q.name,builder:modelId(b),judge:modelId(j),team:team.map(modelId)};
-  try{
-   status(`${q.name}: discussion`);
-   const say=async(kind,make)=>{const got=(await Promise.all(team.map(async m=>{try{return[m,(await ask(m,kind,make(m))).text]}catch(e){if(ctl.signal.aborted)throw e;return[m,'']}}))).filter(r=>r[1]);if(got.length<2)throw Error(`only ${got.length} model replied in the discussion`);return got;};
-   const ideas=await say('idea',m=>ideaP(q.task,m)),crit=await say('critique',m=>critP(q.task,m,ideas));
-   const T=await buildAndFix(b,`Task: ${q.task}\n${join(ideas)}\n${join(crit)}\nWeigh the ideas and critiques, settle the disagreements yourself, then build a small working version.\n`,q.task,q.tests,m=>status(`${q.name}, team: ${m}`));
-   tr.cells[1].textContent=`${T.run.passed}/${T.run.total}, ${T.fixes} fixes`;
-   const S=await buildAndFix(b,`Task: ${q.task}\nBuild a small working version.\n`,q.task,q.tests,m=>status(`${q.name}, single: ${m}`));
-   tr.cells[2].textContent=`${S.run.passed}/${S.run.total}, ${S.fixes} fixes`;
-   if(OR.free!==plan)throw Error('Your credit ran out during this task, so the two sides used different models');
-   status(`${q.name}: deciding`);const d=await decide(j,q.task,T,S);
-   tr.cells[3].textContent=d.win==='none'?'no verdict':d.win;tr.cells[4].textContent=d.why;
-   Object.assign(row,{win:d.win,why:d.why,teamAll:T.run.all,singleAll:S.run.all,teamChecks:T.run,singleChecks:S.run,teamFixes:T.fixes,singleFixes:S.fixes,teamCode:T.code,singleCode:S.code});rows.push(row);
-  }catch(e){tr.cells[3].textContent=ctl.signal.aborted?'stopped':'error';tr.cells[4].textContent=ctl.signal.aborted?'':e.message;if(ctl.signal.aborted)throw e;}
- }}finally{
-  const c=w=>rows.filter(r=>r.win===w).length;
-  if(rows.length){$('bsum').textContent=`Team better ${c('team')}, single better ${c('single')}, tie ${c('tie')}${c('none')?`, no verdict ${c('none')}`:''}, over ${rows.length} tasks. Passed every check: team ${rows.filter(r=>r.teamAll).length}, single ${rows.filter(r=>r.singleAll).length}. A gap of one or two tasks is noise. Repeat the run before trusting it.`;$('bsave').hidden=false;}
- }
- status('Benchmark done');
-});
-$('bsave').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(rows,null,1)],{type:'application/json'}));el('a',{href:u,download:'canvas-benchmark.json'}).click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
-
-/* ---------- 9. Demo replies: a sample counter whose first build has a real bug, so the fix loop has work to do ---------- */
+/* ---------- 7. Sample conversation: written by us, with a real bug in the first build, so the checks have work to do ---------- */
 function DEMO(kind,n){
- const page=dec=>`<!doctype html><html><body style="font:20px system-ui;text-align:center"><p data-testid="count">0</p><button data-testid="dec">Less</button> <button data-testid="inc">More</button><script>let n=0;const q=i=>document.querySelector('[data-testid='+i+']'),s=()=>q('count').textContent=n;q('inc').onclick=()=>{n++;s()};q('dec').onclick=()=>{${dec};s()}<\/script></body></html>`;
- return{idea:`[DEMO, ${n} was not called] One number, two buttons, stop at zero.`,critique:`[DEMO, ${n} was not called] The stop at zero is easy to forget. Test it by pressing Less first.`,
- disagree:'[{"topic":"At zero","a":"Ignore the press","b":"Disable the button","tradeoff":"simpler vs clearer"}]',
- plan:'{"requirements":["Counts up and down","Never goes below zero"],"tests":[{"name":"counts up","steps":[["click","inc"],["click","inc"],["is","count","2"]]},{"name":"stops at zero","steps":[["click","dec"],["is","count","0"]]}]}',
- build:page('n--'),fix:page('n=Math.max(0,n-1)'),judge:'[{"n":1,"pass":true,"why":"DEMO: both buttons change the number"},{"n":2,"pass":true,"why":"DEMO: uses Math.max(0, n-1)"}]',
- compare:'{"winner":"tie","reason":"DEMO: both pages behave the same"}'}[kind];
+ const page=(dec)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tally</title><style>body{font:20px system-ui;text-align:center;padding:2em 1em;color:#17123f}p{font-size:4em;margin:.2em;font-variant-numeric:tabular-nums}button{font:inherit;padding:.6em 1.2em;border:0;border-radius:12px;background:#2b1fe0;color:#fff}button:disabled{opacity:.35}</style></head><body><h1>Tally</h1><p data-testid="count">0</p><button data-testid="dec">Less</button> <button data-testid="inc">More</button><script>let n=0;try{n=Math.max(0,+localStorage.tally||0)}catch{}const q=i=>document.querySelector('[data-testid='+i+']'),s=()=>{q('count').textContent=n;try{localStorage.tally=n}catch{}};q('inc').onclick=()=>{n++;s()};q('dec').onclick=()=>{${dec};s()};s()<\/script></body></html>`;
+ return{arch:'# Tally\n## Goal\nCount things with one thumb.\n## What it must do\n1. R1: More adds one.\n2. R2: Less takes one away.\n3. R3: The number never goes below zero.\n## Screens and layout\nOne screen: a large number, with Less and More under it.\n## Data and state\nOne whole number, remembered on the device.\n## Rules and edge cases\nPressing Less at zero does nothing.\n## Out of scope\nMore than one counter.',
+ read:n==='claude'?'{"understood":"I will build one screen with a large number and two buttons.","questions":[{"to":"Gemini","question":"Should the number still be there after the app is closed?"}]}':'{"understood":"I will check adding, taking away and the stop at zero.","questions":[{"to":"Claude","question":"Will the number be plain text, so I can read it exactly?"}]}',
+ answer:n==='gemini'?'{"answers":[{"n":1,"answer":"Yes. Remember it on the device, and start at 0 if nothing is saved."}]}':'{"answers":[{"n":1,"answer":"Yes, only digits, with nothing around them."}]}',
+ plan:'{"message":"Claude, these are the checks I will run on your build.","tests":[{"name":"R1 and R2: counts up and down","steps":[["click","inc"],["click","inc"],["click","dec"],["is","count","1"]]},{"name":"R3: stops at zero","steps":[["click","dec"],["is","count","0"],["click","inc"],["is","count","1"]]}]}',
+ build:'ChatGPT, the counter is ready: one large number with Less and More.\n```html\n'+page('n--')+'\n```',fix:'ChatGPT, you were right: Less went below zero. It now stops at 0.\n```html\n'+page('n=Math.max(0,n-1)')+'\n```',settle:'{"answer":"The check stands.","tests":null}',
+ review:'{"complete":true,"message":"Every requirement works, including the stop at zero.","requirements":[{"id":"R1","pass":true,"why":"More adds one"},{"id":"R2","pass":true,"why":"Less takes one away"},{"id":"R3","pass":true,"why":"Math.max keeps it at 0"}],"problems":[]}',
+ docb:'## What was built\nA counter on one screen.\n## How to use it\nPress More to add one and Less to take one away.\n## How it works inside\nOne number is kept in memory and saved on the device.\n## How it follows the architecture\nR1, R2 and R3 are all built.\n## Known limits\nThere is one counter only.',
+ doct:'## What was tested\nCounting up, counting down and the stop at zero.\n## What was found and fixed\nThe first build went below zero. Claude fixed it in one round.\n## What was not tested\nWhether the number is still there after closing the app.\n## Decision\nComplete.'}[kind];
 }
 
-/* ---------- 10. Setup ---------- */
-for(let i=1;i<=BENCH.length;i++)$('bn').append(el('option',{value:i,textContent:i,selected:i===3}));
-for(const n in M){
- const l=el('label'),c=el('input',{type:'checkbox',value:n,checked:true}),k=el('input',{type:'password',placeholder:NICE[n]+' API key',autocomplete:'off'});k.setAttribute('aria-label',n+' API key');
- c.onchange=cost;k.oninput=()=>{keys[n]=k.value.trim();refresh()};l.append(c,el('span',{id:'n-'+n,textContent:NICE[n]}));$('picks').append(l);$('keybox').append(k);
-}
-$('bn').onchange=cost;$('login').onclick=login;$('logout').onclick=logout;$('recheck').onclick=()=>connect();$('plan').onchange=()=>{OR.free=$('plan').value==='free'||!OR.paid;refresh()};
-for(const i of ['x1','x2','x3'])$(i).oninput=()=>{ // the example in the opening screen
- const total=Math.round(+$('x1').value*(100+ +$('x2').value)),n=+$('x3').value,ok=total>=0&&Number.isInteger(n)&&n>0,each=Math.ceil(total/n);
- $('x4').textContent=ok?(each/100).toFixed(2):'–';$('x5').textContent=ok?`each, ${((each*n-total)/100).toFixed(2)} extra`:'Enter a bill and at least one person';
-};
+/* ---------- 8. Setup ---------- */
+for(const n of ['claude','chatgpt','gemini']){const k=el('input',{type:'password',placeholder:NICE[n]+' API key',autocomplete:'off'});k.setAttribute('aria-label',NICE[n]+' API key');k.oninput=()=>{keys[n]=k.value.trim();refresh()};$('keybox').append(k);}
+$('login').onclick=()=>{store.set('go','');login()};$('logout').onclick=logout;$('recheck').onclick=()=>connect();$('plan').onchange=()=>{OR.lv=+$('plan').value;refresh()};
+$('reader').querySelector('button').onclick=()=>$('reader').close();
 refresh();start();
 </script></body></html>
