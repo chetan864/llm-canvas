@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-canvas"
+version = "0.1.0"
+description = "Three AI models argue over a small web tool, a person decides, and the build is tested before anyone sees it. Run it as an API inside your own systems."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Chetan Kakkireni" }]
+dependencies = ["playwright>=1.45"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://chetan864.github.io/llm-canvas/"
+Source = "https://github.com/chetan864/llm-canvas"
+
+[project.scripts]
+model-canvas = "model_canvas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+model_canvas = ["harness.js"]

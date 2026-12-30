@@ -1,0 +1,85 @@
+"""`model-canvas api`: the whole flow as an HTTP API you run yourself."""
+from __future__ import annotations
+
+import threading
+
+from . import __version__, runner
+from .apihost import ApiError, Route, add_arguments, need, serve
+from .engine import RunError, Runs
+from .models import Demo, ModelError, OpenRouter, teams
+
+PORT = 8709
+
+
+def routes(runs):
+    browsers = threading.BoundedSemaphore(2)
+
+    def text(body, name, most, needed=False):
+        v = need(body, name, str, "some text") if needed else body.get(name, "")
+        if not isinstance(v, str) or len(v) > most:
+            raise ApiError(400, "'%s' must be text of at most %d characters" % (name, most))
+        return v.strip()
+
+    def start(body, q):
+        limit, models = body.get("limit_usd", .5), body.get("models")
+        if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not .05 <= limit <= 50:
+            raise ApiError(400, "'limit_usd' must be a number from 0.05 to 50")
+        if models is not None and not isinstance(models, dict):
+            raise ApiError(400, "'models' must look like {\"builder\": \"a model id\"}")
+        if not text(body, "task", 4000, True):
+            raise ApiError(400, "'task' is needed: what to build")
+        return runs.start(text(body, "task", 4000, True), str(body.get("team", "popular")), models, limit, body.get("skip_decision") is True).view()
+
+    def decide(body, q):
+        choices = body.get("choices", [])
+        if not isinstance(choices, list) or not all(isinstance(c, dict) for c in choices):
+            raise ApiError(400, "'choices' must be a list")
+        return runs.decide(need(body, "run", str, "the run's id"), choices, text(body, "note", 4000), text(body, "decided_by", 200)).view()
+
+    def result(body, q):
+        run = runs.get(q.get("run"))
+        n = q.get("version", str(len(run.versions)))
+        v = next((v for v in run.versions if str(v["version"]) == n), None)
+        if v is None:
+            raise ApiError(404, "that version isn't there yet. The run's state is %s" % run.state)
+        return dict(v, run=run.id, decision=run.decision, spent_usd=round(run.spent, 4))
+
+    def check(body, q):
+        html = need(body, "html", str, "a complete HTML page")
+        tests = runner.clean_tests(body.get("tests"))
+        if len(html) > 500000:
+            raise ApiError(413, "'html' may be at most 500,000 characters")
+        if len(tests) != len(body.get("tests") or []):
+            raise ApiError(400, "up to 6 tests, each with up to 15 steps like [\"click\", \"a-data-testid\"]. Actions: " + ", ".join(runner.OPS))
+        if not browsers.acquire(timeout=60):
+            raise ApiError(503, "busy, try again in a moment")
+        try:
+            return runs.check(html, tests)
+        finally:
+            browsers.release()
+
+    def show_teams(body, q):
+        cat = runs.llm.catalog()
+        ready = {"demo": {m.split("/")[1]: m for m in cat}} if runs.llm.demo else teams(cat)
+        return {"teams": ready, "models": sorted(({"id": m["id"], "name": m["name"], "usd_per_million_output_tokens": m["out"]} for m in cat.values()), key=lambda m: m["id"])}
+
+    return [
+        Route("POST", "/v1/runs", "Start a run. The models discuss, then wait for a person", start, {"task": "A counter that never goes below zero", "team": "popular", "limit_usd": 0.5}),
+        Route("GET", "/v1/run", "How a run is doing: ideas, disagreements, cost and versions", lambda b, q: runs.get(q.get("run")).view(), query={"run": "the run's id"}),
+        Route("POST", "/v1/decision", "A person settles the disagreements, and the build starts", decide,
+              {"run": "RUN-ID", "choices": [{"topic": "At zero", "choice": "a"}], "note": "Make the number large", "decided_by": "asha@example.com"}),
+        Route("GET", "/v1/result", "One finished version: the page, its checks and the second opinion", result, query={"run": "the run's id", "version": "a number (default: the latest)"}),
+        Route("POST", "/v1/changes", "Ask for a change. It becomes the next tested version", lambda b, q: runs.change(need(b, "run", str, "the run's id"), text(b, "request", 4000, True)).view(),
+              {"run": "RUN-ID", "request": "Make the buttons bigger"}),
+        Route("POST", "/v1/stop", "Stop a run", lambda b, q: runs.stop(need(b, "run", str, "the run's id")).view(), {"run": "RUN-ID"}),
+        Route("POST", "/v1/check", "Test a page you already have. Calls no AI model", check,
+              {"html": "<p data-testid=hi>Hello</p>", "tests": [{"name": "says hello", "steps": [["see", "hi", "Hello"]]}]}),
+        Route("GET", "/v1/teams", "The ready-made teams and every model you can pick", show_teams),
+    ]
+
+
+def setup(sub):
+    p = sub.add_parser("api", help="run an HTTP API on this computer, so your own systems can use Model canvas")
+    add_arguments(p, PORT)
+    p.add_argument("--demo", action="store_true", help="sample replies: no key, no cost. The checks still really run")
+    p.set_defaults(fn=lambda a: serve("model-canvas", __version__, routes(Runs(Demo() if a.demo else OpenRouter())), a, (RunError, ModelError, runner.RunnerError)))

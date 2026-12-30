@@ -33,28 +33,22 @@ Ten fixed tasks with hand-written tests, the chosen team against a single model:
 
 The benchmark team has no human in it, so it measures the discussion, not your decisions. The team also uses more calls than the single model, so compare cost as well as quality.
 
-## API
-Run the same steps inside your own systems. The API runs on your computer or server, with your own AI key.
+## API and command line
+Run the same flow inside your own systems. It runs on your computer or server, with your own OpenRouter key.
 
 ```
 pip install "git+https://github.com/chetan864/llm-canvas"
-modelcanvas api --demo
+python -m playwright install chromium
+model-canvas api --demo                      # sample replies: no key, no cost
+model-canvas build "a bill splitter" --demo  # the same, in the terminal
 ```
 
-`--demo` needs no key: the AI replies are samples, and the tests really run. For real models, set `OPENROUTER_API_KEY` and leave out `--demo`. It needs Python 3.9 or newer, and Chrome, Edge or Chromium.
+Setup, every call, safety and a runbook: https://chetan864.github.io/llm-canvas/api.html
 
-| Call | What it does |
-|---|---|
-| `POST /v1/discuss` | Three models suggest and challenge ideas |
-| `POST /v1/build` | Send a person's choices, get back a tested tool |
-| `POST /v1/change` | Ask for the next version |
-| `GET /v1/run` | Everything about one run, with its history |
-| `POST /v1/check` | Run your own tests on any page. No AI, no AI key |
-| `GET /v1/teams` | The ready-made teams |
+Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sandbox code, and a test checks that the two stay the same.
 
-Step-by-step guide, keys, security questions and runbook: [api.html](https://chetan864.github.io/llm-canvas/api.html).
-
-To work on it: `pip install pytest`, then `PYTHONPATH=src python -m pytest`. One test checks that the site and the API still share the same rules, so change both together.
+## Plans
+Everything here is free. Pro and Enterprise are planned and not on sale yet: https://chetan864.github.io/llm-canvas/#plans
 
 ## Safety
 - Builds run in a sandboxed frame that cannot read your sign-in or keys, this page or browser storage, or send network requests. If a build tries to leave its page, Chrome may open a bare connection to that site before the request is blocked.
