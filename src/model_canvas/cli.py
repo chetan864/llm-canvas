@@ -5,7 +5,7 @@ import argparse
 import sys
 import time
 
-from . import __version__, server
+from . import __version__, links, server
 from .engine import RunError, Runs
 from .models import Demo, ModelError, OpenRouter
 
@@ -46,6 +46,14 @@ def build(a):
     return 0 if v["works"] else 1
 
 
+def test_links(a):
+    try:
+        return links.test(a.file)
+    except links.LinkError as e:
+        print("model-canvas: %s" % e, file=sys.stderr)
+        return 4
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="model-canvas", description="AI models argue, you decide, and the build is tested.")
     p.add_argument("--version", action="version", version=__version__)
@@ -59,5 +67,8 @@ def main(argv=None):
     b.add_argument("--skip-decision", action="store_true", help="for scripts: let the builder settle the disagreements")
     b.add_argument("--demo", action="store_true", help="sample replies: no key, no cost")
     b.set_defaults(fn=build)
+    t = sub.add_parser("test-links", help="send a test message to every place in a links file")
+    t.add_argument("file")
+    t.set_defaults(fn=test_links)
     a = p.parse_args(argv)
     return a.fn(a)

@@ -9,6 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from . import runner
+from .links import Links
 from .models import ROLES, ModelError, company, teams
 
 DUTY = {"builder": "builder", "reviewer": "reviewer and tester", "architect": "systems architect and synthesizer"}
@@ -50,7 +51,8 @@ def code_of(text):
 
 
 class Run:
-    def __init__(self, llm, task, team, limit, auto=False, check=runner.run_tests):
+    def __init__(self, llm, task, team, limit, auto=False, check=runner.run_tests, tell=lambda event, run: None):
+        self.tell = tell
         self.llm, self.task, self.team, self.limit, self.auto, self.check = llm, task, team, limit, auto, check
         self.id, self.state, self.step, self.error = secrets.token_urlsafe(16), "working", "waiting for a free slot", ""
         self.ideas, self.critiques, self.splits, self.versions, self.decision = [], [], [], [], None
@@ -140,6 +142,7 @@ class Run:
             self.build()
         else:
             self.state, self.step = "waiting_for_decision", "a person needs to decide"
+            self.tell("decision.needed", self)
 
     def human(self, change=None):
         d = self.decision
@@ -182,6 +185,7 @@ class Run:
                 note = "No second opinion: %s." % e
         self.versions.append(self.version(best, tests, reqs, opinion, j, change, note))
         self.state, self.step = "done", "done"
+        self.tell("tool.ready", self)
 
     def fix_until_it_works(self, b, prompt, about, tests):
         text, cut = self.ask(b, "build", prompt)
@@ -251,8 +255,9 @@ class Run:
 class Runs:
     """Every run this API has, in memory. They go when it stops, or after a day."""
 
-    def __init__(self, llm, check=runner.run_tests):
+    def __init__(self, llm, check=runner.run_tests, links=None):
         self.llm, self.check, self.runs, self.lock, self.pool = llm, check, {}, threading.Lock(), ThreadPoolExecutor(AT_ONCE)
+        self.links = links or Links()
 
     def get(self, i):
         with self.lock:
@@ -274,6 +279,8 @@ class Runs:
                 known = isinstance(e, (RunError, ModelError, runner.RunnerError))
                 run.error = "stopped by the caller" if stopped else str(e) if known else "something went wrong inside model-canvas (%s)" % type(e).__name__
                 run.state, run.step = "stopped" if stopped else "failed", "ended early"
+                if not stopped:
+                    self.links.tell("run.failed", run)
         self.pool.submit(stage)
 
     def start(self, task, team="popular", models=None, limit=.5, auto=False):
@@ -296,7 +303,7 @@ class Runs:
                     raise RunError("OpenRouter has no text model called %s" % str(m)[:80])
             if not chosen:
                 raise RunError("the team has no models")
-        run = Run(self.llm, task, chosen, limit, auto, self.check)
+        run = Run(self.llm, task, chosen, limit, auto, self.check, self.links.tell)
         with self.lock:
             now = time.time()
             for i in [i for i, r in self.runs.items() if r.state != "working" and now - r.touched > HOURS * 3600]:

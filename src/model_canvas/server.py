@@ -1,11 +1,13 @@
 """`model-canvas api`: the whole flow as an HTTP API you run yourself."""
 from __future__ import annotations
 
+import sys
 import threading
 
 from . import __version__, runner
 from .apihost import ApiError, Route, add_arguments, need, serve
 from .engine import RunError, Runs
+from .links import LinkError, Links, read
 from .models import Demo, ModelError, OpenRouter, teams
 
 PORT = 8709
@@ -74,6 +76,7 @@ def routes(runs):
         Route("POST", "/v1/stop", "Stop a run", lambda b, q: runs.stop(need(b, "run", str, "the run's id")).view(), {"run": "RUN-ID"}),
         Route("POST", "/v1/check", "Test a page you already have. Calls no AI model", check,
               {"html": "<p data-testid=hi>Hello</p>", "tests": [{"name": "says hello", "steps": [["see", "hi", "Hello"]]}]}),
+        Route("GET", "/v1/links", "Where messages go, and whether the last one arrived", lambda b, q: runs.links.show()),
         Route("GET", "/v1/teams", "The ready-made teams and every model you can pick", show_teams),
     ]
 
@@ -82,4 +85,14 @@ def setup(sub):
     p = sub.add_parser("api", help="run an HTTP API on this computer, so your own systems can use Model canvas")
     add_arguments(p, PORT)
     p.add_argument("--demo", action="store_true", help="sample replies: no key, no cost. The checks still really run")
-    p.set_defaults(fn=lambda a: serve("model-canvas", __version__, routes(Runs(Demo() if a.demo else OpenRouter())), a, (RunError, ModelError, runner.RunnerError)))
+    p.add_argument("--links", metavar="FILE", help="where to send messages: webhooks, Slack, Teams, Google Chat and email")
+    p.set_defaults(fn=start_api)
+
+
+def start_api(a):
+    try:
+        links = Links(read(a.links) if a.links else ())
+    except LinkError as e:
+        print("model-canvas: %s" % e, file=sys.stderr)
+        return 4
+    return serve("model-canvas", __version__, routes(Runs(Demo() if a.demo else OpenRouter(), links=links)), a, (RunError, ModelError, runner.RunnerError))

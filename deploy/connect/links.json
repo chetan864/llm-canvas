@@ -1,0 +1,10 @@
+{
+  "links": [
+    {"name": "our cloud", "type": "webhook", "url": "https://YOUR-FUNCTION-ADDRESS", "secret_env": "CANVAS_SECRET"},
+    {"name": "team chat", "type": "slack", "url_env": "SLACK_WEBHOOK_URL", "events": ["decision.needed", "tool.ready"], "details": true},
+    {"name": "teams", "type": "teams", "url_env": "TEAMS_WEBHOOK_URL"},
+    {"name": "google chat", "type": "google-chat", "url_env": "GOOGLE_CHAT_WEBHOOK_URL"},
+    {"name": "team lead", "type": "email", "to": ["lead@example.com"], "from": "canvas@example.com", "host": "smtp.example.com", "user": "canvas@example.com",
+     "password_env": "SMTP_PASSWORD", "events": ["decision.needed"], "open_url": "https://tools.example.com/runs/{run}"}
+  ]
+}

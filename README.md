@@ -43,6 +43,8 @@ model-canvas api --demo                      # sample replies: no key, no cost
 model-canvas build "a bill splitter" --demo  # the same, in the terminal
 ```
 
+It can also tell Slack, Teams, Google Chat, email or your AWS, Azure or Google Cloud function when a person is needed or a tool is ready: [deploy/connect](deploy/connect).
+
 Setup, every call, safety and a runbook: https://chetan864.github.io/llm-canvas/api.html
 
 Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sandbox code, and a test checks that the two stay the same.
