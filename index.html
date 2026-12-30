@@ -226,7 +226,7 @@ function choose(list){
  const nice=m=>m?String(m.name||m.id).replace(/^[^:]+:\s*/,'').replace(/\s*\(free\)/i,''):'';
  const all=list.filter(m=>typeof m?.id==='string'&&text(m)).sort((a,b)=>(b.created||0)-(a.created||0));
  // Paid: the newest mid-priced general model from each company, 5 to 20 dollars per million output tokens.
- const mid=re=>all.find(m=>re.test(m.id)&&!/:|codex|cyber|image|audio|search|banana|preview/.test(m.id)&&price(m)>=5&&price(m)<=20);
+ const mid=re=>all.find(m=>re.test(m.id)&&!/:|codex|cyber|image|audio|search|banana|preview|chat-latest|^openai.*-pro$/.test(m.id)&&price(m)>=5&&price(m)<=20);
  const paid={claude:mid(/^anthropic\/claude-sonnet/)||mid(/^anthropic\/claude/),chatgpt:mid(/^openai\/gpt/),gemini:mid(/^google\/gemini/)};
  // Free: three different models, preferring ones suited to the role.
  const free=all.filter(m=>/^[^~].*:free$/.test(m.id)&&!/toolcall|guard|safety|decider|nano|omni|-vl|embed|lfm/.test(m.id)),used=[];
