@@ -132,8 +132,7 @@ def test_teams_match_the_website():
         ("nvidia/nemotron-3-ultra:free", 5, 0, True), ("google/gemma-4-31b-it:free", 5, 0, True)]])
     t = models.teams(cat)
     assert list(t["popular"].values()) == ["anthropic/claude-sonnet-5.6", "openai/gpt-6.2-sol", "google/gemini-helium"]
-    assert list(t["open"].values()) == ["deepseek/deepseek-v4-pro-0813", "z-ai/glm-5.4", "qwen/qwen3.8-27b"]
-    assert list(t["free"].values()) == ["z-ai/glm-5.3:free", "nvidia/nemotron-3-ultra:free", "google/gemma-4-31b-it:free"]
+    assert list(t) == ["popular"]                              # only Claude, GPT and Gemini, never a stand-in
 
 
 def test_the_website_and_the_api_use_the_same_sandbox_code():
@@ -245,12 +244,15 @@ def test_openrouter_errors_and_retries(monkeypatch):
 THREE = {"builder": "anthropic/m", "reviewer": "openai/m", "architect": "google/m"}
 
 
-@pytest.mark.parametrize("credit,plan,models,want", [(True, "auto", None, "paid"), (False, "auto", None, "free"), (True, "free", None, "free"), (True, "auto", ["claude", "gemini"], "two")])
+@pytest.mark.parametrize("credit,plan,models,want", [(True, "auto", None, "paid"), (False, "auto", None, "no"), (True, "free", None, "no"), (True, "auto", ["claude", "gemini"], "two")])
 def test_the_plan_and_the_three_names_work_like_the_website(monkeypatch, credit, plan, models, want):
     r = runs_with(Fake(credit=credit), monkeypatch)
-    monkeypatch.setattr("model_canvas.engine.teams", lambda cat: {"popular": THREE, "free": {k: "openai/m" for k in THREE}})
+    if want == "no":                                           # nobody else ever stands in
+        with pytest.raises(RunError, match="no credit|must be"):
+            r.start("x", plan, models)
+        return
     team = r.start("x", plan, models).team
-    assert team == {"paid": THREE, "free": {k: "openai/m" for k in THREE}, "two": {"builder": "anthropic/m", "architect": "google/m"}}[want]
+    assert team == {"paid": THREE, "two": {"builder": "anthropic/m", "architect": "google/m"}}[want]
     for bad in (["claude", "grok"], []):
         with pytest.raises(RunError):
             r.start("x", plan, bad)

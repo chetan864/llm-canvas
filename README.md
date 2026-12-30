@@ -1,5 +1,5 @@
 # Model canvas
-Claude, ChatGPT and Gemini argue over how to build a small web page. You settle their disagreements. The page then runs the build, has errors fixed, and a second model judges the result.
+Claude, ChatGPT and Gemini argue over how to build a small web page. It uses only those three, and works with your free accounts. You settle their disagreements. The page then runs the build, has errors fixed, and a second model judges the result.
 
 Website: https://chetan864.github.io/llm-canvas/
 
@@ -10,6 +10,15 @@ Website: https://chetan864.github.io/llm-canvas/
 4. **Build and fix.** The page runs in a sandbox. Failures go back for up to 3 fixes.
 5. **Judge.** If every check passes, a second model judges it against the requirements. You can mark a verdict wrong.
 6. **Was the team worth it?** One model builds the same thing alone, and the tests decide which is better.
+
+## Free, or automatic
+| | How it runs | What you need |
+|---|---|---|
+| Free | You copy each prompt into your own Claude, ChatGPT or Gemini and paste the reply back, about 7 times | Free accounts on their websites |
+| Gemini by itself | Gemini's steps run without copying | A free key from Google AI Studio |
+| Automatic | Everything runs by itself | Credit on OpenRouter, or your own keys |
+
+By hand, Gemini does the critique and finds the disagreements in one step, to save you copying.
 
 **Watch a sample run** shows the flow with replies we wrote. It always builds the same counter and never answers your request.
 
@@ -51,18 +60,15 @@ Everything here is free. Pro and Enterprise add a history, a monthly budget, app
 3. Your site: https://<username>.github.io/<repo>/
 
 ## Sign-in
-Visitors click **Sign in with Google (via OpenRouter)**, choose Google on OpenRouter's page, and come back with all three slots connected. There is nothing for you to set up: no Google client ID, no server, no secret.
+**Make it automatic** signs a visitor in at OpenRouter, for example with Google. There is nothing for you to set up: no Google client ID, no server, no secret.
 
-| Visitor's OpenRouter account | Models used |
+| Visitor | What happens |
 |---|---|
-| Never added credit | Three free stand-in models, shown by their real names. Not Claude, ChatGPT or Gemini |
-| Has credit | Claude, ChatGPT and Gemini, paid from the visitor's credit |
-| Credit runs out | Back to the free models, even in the middle of a run |
-| Adds credit again | Back to the paid models at the next run |
+| Not signed in, or no credit | Copy and paste with their free accounts |
+| Has credit | Claude, GPT and Gemini run by themselves, paid from the credit |
+| Credit runs out | Back to copy and paste, even in the middle of a run |
 
-"Free models only" in the menu never spends credit. Model versions are read from OpenRouter's live list at sign-in.
-
-A visitor's existing Claude, ChatGPT Plus or Gemini subscription is not used. A Google login does not give an app access to those plans.
+Claude and ChatGPT are free to people on their own websites, but not to apps. That is why the free way needs copying.
 
 ## Keys
 The sign-in key stays in the visitor's browser tab and is sent only to OpenRouter. Visitors can enter their own Anthropic, OpenAI or Google key instead, which is used for that company's models. Never commit a key.

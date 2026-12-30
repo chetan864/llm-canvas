@@ -34,7 +34,7 @@ def routes(runs, caller=lambda: ""):
             raise ApiError(400, "'limit_usd' must be a number from 0.05 to 50")
         if models is not None and not isinstance(models, (dict, list)):
             raise ApiError(400, "'models' must be a list of names: claude, chatgpt, gemini")
-        plan = str(body.get("plan", body.get("team", "auto")))
+        plan = str(body.get("team", "auto"))
         if not text(body, "task", 4000, True):
             raise ApiError(400, "'task' is needed: what to build")
         return runs.start(text(body, "task", 4000, True), plan, models, limit, body.get("skip_decision") is True, by=named(text(body, "started_by", 200))).view()
@@ -70,11 +70,11 @@ def routes(runs, caller=lambda: ""):
 
     def show_teams(body, q):
         cat = runs.llm.catalog()
-        ready = {"demo": {m.split("/")[1]: m for m in cat}} if runs.llm.demo else runs.llm.teams() if hasattr(runs.llm, "teams") else {"paid" if k == "popular" else k: v for k, v in teams(cat).items() if k != "open"}
-        return {"plans": ready, "names": NAMES, "models": sorted(({"id": m["id"], "name": m["name"], "usd_per_million_output_tokens": m["out"]} for m in cat.values()), key=lambda m: m["id"])}
+        ready = {"demo": {m.split("/")[1]: m for m in cat}} if runs.llm.demo else runs.llm.teams() if hasattr(runs.llm, "teams") else {"now": teams(cat)["popular"]}
+        return {"slots": ready, "names": NAMES, "models": sorted(({"id": m["id"], "name": m["name"], "usd_per_million_output_tokens": m["out"]} for m in cat.values()), key=lambda m: m["id"])}
 
     return [
-        Route("POST", "/v1/runs", "Start a run. The models discuss, then wait for a person", start, {"task": "A counter that never goes below zero", "models": ["claude", "chatgpt", "gemini"], "plan": "auto", "limit_usd": 0.5}),
+        Route("POST", "/v1/runs", "Start a run. The models discuss, then wait for a person", start, {"task": "A counter that never goes below zero", "models": ["claude", "chatgpt", "gemini"], "limit_usd": 0.5}),
         Route("GET", "/v1/run", "How a run is doing: ideas, disagreements, cost and versions", lambda b, q: runs.get(q.get("run")).view(), query={"run": "the run's id"}),
         Route("POST", "/v1/decision", "A person settles the disagreements, and the build starts", decide,
               {"run": "RUN-ID", "choices": [{"topic": "At zero", "choice": "a"}], "note": "Make the number large", "decided_by": "asha@example.com"}),
@@ -87,7 +87,7 @@ def routes(runs, caller=lambda: ""):
         Route("POST", "/v1/check", "Test a page you already have. Calls no AI model", check,
               {"html": "<p data-testid=hi>Hello</p>", "tests": [{"name": "says hello", "steps": [["see", "hi", "Hello"]]}]}),
         Route("GET", "/v1/links", "Where messages go, and whether the last one arrived", lambda b, q: runs.links.show()),
-        Route("GET", "/v1/models", "Which model fills each slot today, paid and free", show_teams),
+        Route("GET", "/v1/models", "Which model fills each slot today", show_teams),
     ]
 
 

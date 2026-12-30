@@ -47,7 +47,7 @@ def catalog(listing):
 
 
 def teams(cat):
-    """The three ready-made teams, chosen by the same rules as the website."""
+    """Claude, GPT and Gemini today, chosen by the same rules as the website."""
     every = sorted(cat.values(), key=lambda m: -m["created"])
 
     def family(m):
@@ -64,20 +64,7 @@ def teams(cat):
     def mid(c, word=""):
         return next((m["id"] for m in of(c) if word in m["id"] and 5 <= m["out"] <= 20), None)
 
-    def top(c):
-        few = [m for m in of(c) if m["open"] and m["out"] <= 5][:6]
-        return max(few, key=lambda m: m["out"])["id"] if few else None
-
-    free, used = [m["id"] for m in every if m["free"] and m["general"]], []
-
-    def take(*words):
-        got = next((i for w in (*words, "") for i in free if re.search(w, i) and i not in used), None)
-        used.append(got)
-        return got
-
-    return {"popular": dict(zip(ROLES, (mid("anthropic", "sonnet") or mid("anthropic"), mid("openai", "gpt"), mid("google", "gemini")))),
-            "open": dict(zip(ROLES, (top("deepseek"), top("z-ai"), top("qwen")))),
-            "free": dict(zip(ROLES, (take("glm", "intellect", "particle"), take("^openai", "nemotron.*ultra", "^nvidia"), take("^google.*31b", "^google", "flint"))))}
+    return {"popular": dict(zip(ROLES, (mid("anthropic", "sonnet") or mid("anthropic"), mid("openai", "gpt"), mid("google", "gemini"))))}
 
 
 class OpenRouter:
@@ -154,7 +141,7 @@ class OpenRouter:
                         raise ModelError("stopped")
                     time.sleep(.25)
                 continue
-            raise ModelError({401: "OpenRouter doesn't accept this key", 402: "your OpenRouter credit is used up. Add credit, or send \"plan\": \"free\""}.get(
+            raise ModelError({401: "OpenRouter doesn't accept this key", 402: "your OpenRouter credit is used up. Add credit"}.get(
                 code, str((err or {}).get("message") or "HTTP %s" % code)[:300]))
 
 

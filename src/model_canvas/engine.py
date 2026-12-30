@@ -380,12 +380,14 @@ class Runs:
             chosen = {r: "demo/" + r for r in ROLES}
         else:
             if team == "auto" and not hasattr(self.llm, "teams"):
-                team = "popular" if self.llm.has_credit() else "free"
+                if not self.llm.has_credit():
+                    raise RunError("your OpenRouter account has no credit, and Claude and ChatGPT have no free access for programs. Add credit, use --demo, or use the website with your free accounts")
+                team = "popular"
             elif team == "auto":
                 team = "popular"
             ready = self.llm.teams() if hasattr(self.llm, "teams") else teams(cat)
             if team not in ready:
-                raise RunError("'plan' or 'team' must be one of: auto, " + ", ".join(ready))
+                raise RunError("'team' must be one of: auto, " + ", ".join(ready))
             chosen = {r: m for r, m in ready[team].items() if m}
             if isinstance(models, list):                       # by name, like the tick boxes on the website
                 if not models or any(m not in SLOTS for m in models):
