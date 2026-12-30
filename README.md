@@ -1,37 +1,19 @@
 # Model canvas
-Three AI models, from companies you choose, design a small web page together. You settle their disagreements. The page then runs the build, has errors fixed, and checks whether the result is any good.
+Claude, ChatGPT and Gemini argue over how to build a small web page. You settle their disagreements. The page then runs the build, has errors fixed, and a second model judges the result.
 
-## Choose the team
-| Team | Builder | Reviewer | Architect |
-|---|---|---|---|
-| Popular (default) | Claude | GPT | Gemini |
-| Open models | DeepSeek | GLM (Z.ai) | Qwen (Alibaba) |
-| My own | any | any | any |
-
-Any model can take any role. Picking a model that another role already has swaps the two.
-
-Each menu lists up to four models per company, with prices, from OpenRouter's live list: Anthropic, OpenAI, Google, Alibaba, DeepSeek, Z.ai, Moonshot, Mistral and Meta. Click **Change** beside the team to open the menus. **Show every model** adds the rest. New versions appear without editing the code. The rules that choose the defaults are in `choose()` in index.html.
-
-Prices are US dollars per million output tokens, before OpenRouter's fee and taxes. On the free plan, paid models are locked and free models fill the roles. The page warns when the builder and the judge come from the same company.
+Website: https://chetan864.github.io/llm-canvas/
 
 ## What happens in a run
-1. **Ideas.** Each connected model suggests an approach, then challenges the others.
+1. **Ideas and critique.** Each ticked model suggests an approach, then points out flaws in the others.
 2. **Your call.** You pick a side where they disagree, or overrule them.
-3. **Result.** A model that is not the builder writes the tests first. The builder writes the page. It runs in a sandbox, and failures go back for up to 3 fixes. If every check passes, a different model gives a second opinion.
+3. **Tests first.** A model that is not the builder writes the tests before anything is built.
+4. **Build and fix.** The page runs in a sandbox. Failures go back for up to 3 fixes.
+5. **Judge.** If every check passes, a second model judges it against the requirements. You can mark a verdict wrong.
+6. **Was the team worth it?** One model builds the same thing alone, and the tests decide which is better.
 
-The result starts with one plain answer and what to do next. Tests, checks, code and opinions are under "How it was checked".
+**Watch a sample run** shows the flow with replies we wrote. It always builds the same counter and never answers your request.
 
-**Ask for a change** makes the next version from your feedback. It keeps the tests that still apply, adds one for the change, and runs the checks again. Earlier versions stay available until you start a new discussion or reload the page.
-
-With three models, version 1 is 10 model calls and each later version is 3, plus up to 3 for fixes. With one model, the builder also writes the tests and judges, so treat its verdict as weak evidence.
-
-## Spending limit
-A run stops before it passes the limit under "Plan and spending", $0.50 unless changed. The limit covers the discussion and every version that follows. Before each paid call the page works out the most it could cost, and shortens or refuses it. It uses OpenRouter's list prices, so amounts are close estimates, and a stopped request may still be billed. Also set a limit with OpenRouter or your provider.
-
-## Benchmark (under Advanced)
-Ten fixed tasks with hand-written tests, the chosen team against a single model: either its own builder, or Claude. The cost of each side is shown when OpenRouter reports it. Tests decide first. A blind judge is asked only when both sides pass everything, in both orders, and a changed answer counts as a tie. With three models, each task is 8 to 16 calls.
-
-The benchmark team has no human in it, so it measures the discussion, not your decisions. The team also uses more calls than the single model, so compare cost as well as quality.
+The website has no spending limit of its own, so set one on OpenRouter before you add credit. The API has a limit on every run.
 
 ## API and command line
 Run the same flow inside your own systems. It runs on your computer or server, with your own OpenRouter key.
@@ -56,7 +38,7 @@ Setup, every call, safety and a runbook: https://chetan864.github.io/llm-canvas/
 Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sandbox code, and a test checks that the two stay the same.
 
 ## Plans
-Everything here is free. Pro and Enterprise are planned and not on sale yet: https://chetan864.github.io/llm-canvas/api.html#plans
+Everything here is free. Pro and Enterprise add a history, a monthly budget, approvals and company sign-in. They open soon: https://chetan864.github.io/llm-canvas/#plans
 
 ## Safety
 - Builds run in a sandboxed frame that cannot read your sign-in or keys, this page or browser storage, or send network requests. If a build tries to leave its page, Chrome may open a bare connection to that site before the request is blocked.
@@ -74,7 +56,7 @@ Visitors click **Sign in with Google (via OpenRouter)**, choose Google on OpenRo
 | Visitor's OpenRouter account | Models used |
 |---|---|
 | Never added credit | Three free stand-in models, shown by their real names. Not Claude, ChatGPT or Gemini |
-| Has credit | The chosen team, paid from the visitor's credit |
+| Has credit | Claude, ChatGPT and Gemini, paid from the visitor's credit |
 | Credit runs out | Back to the free models, even in the middle of a run |
 | Adds credit again | Back to the paid models at the next run |
 

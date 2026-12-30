@@ -14,7 +14,7 @@ def build(a):
     """Discuss, ask the person at the keyboard, build, and save the page."""
     runs, last = Runs(Demo() if a.demo else OpenRouter()), ""
     try:
-        run = runs.start(a.task, a.team, None, a.limit, a.skip_decision)
+        run = runs.start(a.task, a.plan, None, a.limit, a.skip_decision)
         while True:
             if run.step != last:
                 last = run.step
@@ -61,7 +61,7 @@ def main(argv=None):
     server.setup(sub)
     b = sub.add_parser("build", help="build one small tool from the command line")
     b.add_argument("task")
-    b.add_argument("--team", default="popular", choices=["popular", "open", "free"])
+    b.add_argument("--plan", default="auto", choices=["auto", "free"], help="auto uses your credit, then free models (default)")
     b.add_argument("--limit", type=float, default=.5, metavar="USD", help="stop before spending more than this (default 0.50)")
     b.add_argument("--out", default="tool.html", metavar="FILE")
     b.add_argument("--skip-decision", action="store_true", help="for scripts: let the builder settle the disagreements")

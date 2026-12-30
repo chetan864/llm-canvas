@@ -11,6 +11,7 @@ import urllib.request
 
 API = "https://openrouter.ai/api/v1/"
 ROLES = ("builder", "reviewer", "architect")
+NAMES = {"claude": "builder", "chatgpt": "reviewer", "gemini": "architect"}          # the same three slots as the website
 SKIP = re.compile(r"codex|cyber|image|audio|search|banana|preview|guard|safety|embed|toolcall|decider|omni|lfm|nano|ocr|vision|-vl|\dv\b|\dv-|math|translate"
                   r"|moderat|distill|deep-research|legal|pixtral|mythos|chat-latest|^openai.*-pro$")
 
@@ -86,9 +87,9 @@ class OpenRouter:
     def __init__(self, key=None):
         self.key, self.cat, self.at, self.lock = key or os.environ.get("OPENROUTER_API_KEY", ""), {}, 0, threading.Lock()
 
-    def _open(self, path, body=None):
+    def _open(self, path, body=None, key=False):
         head = {"Content-Type": "application/json", "User-Agent": "model-canvas"}
-        if body is not None:
+        if body is not None or key:
             head["Authorization"] = "Bearer " + self.key
         req = urllib.request.Request(API + path, json.dumps(body).encode() if body is not None else None, head)
         try:
@@ -110,6 +111,19 @@ class OpenRouter:
                     raise ModelError("OpenRouter's model list can't be read (HTTP %s)" % code)
                 self.cat, self.at = catalog(data.get("data") or []), time.time()
             return self.cat
+
+    def has_credit(self):
+        """Whether this key can use paid models now. The same rule as the website."""
+        if not self.key:
+            raise ModelError("set OPENROUTER_API_KEY to your OpenRouter key, or start with --demo")
+        code, j, _ = self._open("key", key=True)
+        if code == 401:
+            raise ModelError("OpenRouter doesn't accept this key")
+        if code != 200:
+            raise ModelError("your OpenRouter plan can't be checked (HTTP %s)" % code)
+        k = j.get("data") or {}
+        left = k.get("limit_remaining")
+        return not k.get("is_free_tier") and not (isinstance(left, (int, float)) and left <= 0)
 
     def ask(self, kind, model, prompt, most, stop=lambda: False):
         if not self.key:
@@ -140,7 +154,7 @@ class OpenRouter:
                         raise ModelError("stopped")
                     time.sleep(.25)
                 continue
-            raise ModelError({401: "OpenRouter doesn't accept this key", 402: "your OpenRouter credit is used up. Add credit, or use the free team"}.get(
+            raise ModelError({401: "OpenRouter doesn't accept this key", 402: "your OpenRouter credit is used up. Add credit, or send \"plan\": \"free\""}.get(
                 code, str((err or {}).get("message") or "HTTP %s" % code)[:300]))
 
 
@@ -162,4 +176,5 @@ class Demo:
                 "plan": '{"requirements":["Counts up and down","Never goes below zero"],"tests":[{"name":"counts up","steps":[["click","inc"],["click","inc"],'
                         '["is","count","2"]]},{"name":"stops at zero","steps":[["click","dec"],["is","count","0"]]}]}',
                 "build": page("n--"), "fix": page("n=Math.max(0,n-1)"),
+                "compare": '{"winner":"tie","reason":"DEMO: both pages behave the same"}',
                 "judge": '[{"n":1,"pass":true,"why":"DEMO: both buttons change the number"},{"n":2,"pass":true,"why":"DEMO: uses Math.max"}]'}[kind], False, 0.0

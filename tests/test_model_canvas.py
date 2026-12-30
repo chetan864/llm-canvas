@@ -223,7 +223,7 @@ def test_mistakes_get_a_clear_answer(call, path, body, want):
 def test_every_documented_example_works(call):
     code, r = call("POST", "/v1/check", {"html": "<p data-testid=hi>Hello</p>", "tests": [{"name": "says hello", "steps": [["see", "hi", "Hello"]]}]})
     assert code == 200 and r["all"]
-    assert call("GET", "/v1/teams")[0] == 200
+    assert call("GET", "/v1/models")[0] == 200
 
 
 def test_no_key_says_what_to_do(monkeypatch):
@@ -240,3 +240,55 @@ def test_openrouter_errors_and_retries(monkeypatch):
     replies[:] = [(402, {"error": {"message": "x"}}, {})]
     with pytest.raises(models.ModelError, match="credit"):
         o.ask("idea", "m", "p", 100)
+
+
+THREE = {"builder": "anthropic/m", "reviewer": "openai/m", "architect": "google/m"}
+
+
+@pytest.mark.parametrize("credit,plan,models,want", [(True, "auto", None, "paid"), (False, "auto", None, "free"), (True, "free", None, "free"), (True, "auto", ["claude", "gemini"], "two")])
+def test_the_plan_and_the_three_names_work_like_the_website(monkeypatch, credit, plan, models, want):
+    r = runs_with(Fake(credit=credit), monkeypatch)
+    monkeypatch.setattr("model_canvas.engine.teams", lambda cat: {"popular": THREE, "free": {k: "openai/m" for k in THREE}})
+    team = r.start("x", plan, models).team
+    assert team == {"paid": THREE, "free": {k: "openai/m" for k in THREE}, "two": {"builder": "anthropic/m", "architect": "google/m"}}[want]
+    for bad in (["claude", "grok"], []):
+        with pytest.raises(RunError):
+            r.start("x", plan, bad)
+
+
+def finished(fake, monkeypatch):
+    r = runs_with(fake, monkeypatch)
+    run = wait(r.start("x"), "waiting_for_decision")
+    r.decide(run.id, [], "", "ann")
+    return r, wait(run, "done")
+
+
+@pytest.mark.parametrize("says,better", [
+    (lambda p: '{"winner":"tie","reason":"same"}', "tie"), (lambda p: '{"winner":"A","reason":"first"}', "tie"),
+    (lambda p: '{"winner":"%s","reason":"big"}' % ("A" if p.index("TEAM") < p.index("SOLO") else "B"), "team"), (lambda p: "no idea", "no verdict")])
+def test_team_against_one_model_is_asked_twice_with_the_order_swapped(monkeypatch, says, better):
+    f = Fake(compare=says, build=lambda p: GOOD.replace("<body>", "<body><i>%s</i>" % ("TEAM" if "human" in p else "SOLO")))
+    r, run = finished(f, monkeypatch)
+    f.sent.clear()
+    r.compare(run.id)
+    until = wait(run, "done")
+    assert until.comparison["better"] == better and [k for k, *_ in f.sent] == ["build", "compare", "compare"] and f.sent[1][1] == "openai/m"
+    assert "TEAM" in run.versions[0]["html"] and len(run.versions) == 1
+
+
+def test_tests_decide_first_and_a_failed_comparison_keeps_the_tool(monkeypatch):
+    f = Fake(fix="BROKEN <p>", build=lambda p: GOOD if "human" in p else "BROKEN <p>")
+    r, run = finished(f, monkeypatch)
+    r.compare(run.id)
+    assert wait(run, "done").comparison["better"] == "team" and "compare" not in [k for k, *_ in f.sent]
+    f.says["build"] = models.ModelError("it broke")
+    r.compare(run.id)
+    wait(run, "done")
+    assert "it broke" in run.error and run.versions[0]["works"] and r.compare(run.id)
+
+
+def test_credit_is_read_like_the_website(monkeypatch):
+    o = models.OpenRouter("k")
+    for data, want in (({"is_free_tier": True}, False), ({"is_free_tier": False}, True), ({"is_free_tier": False, "limit_remaining": 0}, False), ({"is_free_tier": False, "limit_remaining": 2}, True)):
+        monkeypatch.setattr(o, "_open", lambda path, body=None, key=False: (200, {"data": data}, {}))
+        assert o.has_credit() is want

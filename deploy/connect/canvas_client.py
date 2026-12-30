@@ -18,8 +18,8 @@ def call(path, body=None):
         return json.load(r)
 
 
-def start(task, limit_usd=0.5, team="popular"):
-    return call("/v1/runs", {"task": task, "limit_usd": limit_usd, "team": team})["run"]
+def start(task, limit_usd=0.5, plan="auto"):
+    return call("/v1/runs", {"task": task, "limit_usd": limit_usd, "plan": plan})["run"]
 
 
 def decide(run, choices=(), note="", decided_by=""):

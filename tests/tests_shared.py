@@ -25,6 +25,9 @@ class Fake:
     def catalog(self):
         return self.cat
 
+    def has_credit(self):
+        return self.says.get("credit", True)
+
     def ask(self, kind, model, prompt, most, stop=lambda: False):
         self.sent.append((kind, model, prompt, most))
         got = self.says.get(kind)

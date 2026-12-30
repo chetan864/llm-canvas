@@ -39,7 +39,7 @@ def read(path):
             raise SlackError('%s: "%s" must be a list of Slack ids, such as "%s0123ABCD"' % (path, k, letters[0]))
     if not c.get("channels"):
         raise SlackError('%s: list at least one channel id in "channels"' % path)
-    c.setdefault("team", "popular")
+    c.setdefault("team", "auto")
     c.setdefault("command", "/canvas")
     for k, usual in (("limit_usd", .25), ("daily_limit_usd", 5)):
         v = c.setdefault(k, usual)

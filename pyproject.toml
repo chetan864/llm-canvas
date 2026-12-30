@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-canvas"
-version = "0.3.1"
+version = "0.4.0"
 description = "Three AI models argue over a small web tool, a person decides, and the build is tested before anyone sees it. Run it as an API inside your own systems."
 readme = "README.md"
 license = "MIT"

@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import runner
 from .links import EVENTS, Links
-from .models import ROLES, ModelError, company, teams
+from .models import NAMES as SLOTS, ROLES, ModelError, company, teams
 
 DUTY = {"builder": "builder", "reviewer": "reviewer and tester", "architect": "systems architect and synthesizer"}
 MAX_FIXES, KEPT, HOURS, AT_ONCE = 3, 200, 24, 3
@@ -56,12 +56,13 @@ class Run:
         self.tell = tell
         self.llm, self.task, self.team, self.limit, self.auto, self.check = llm, task, team, limit, auto, check
         self.id, self.state, self.step, self.error = secrets.token_urlsafe(16), "working", "waiting for a free slot", ""
-        self.ideas, self.critiques, self.splits, self.versions, self.decision = [], [], [], [], None
+        self.ideas, self.critiques, self.splits, self.versions, self.decision, self.comparison = [], [], [], [], None, None
         self.spent = self.held = 0.0
         self.calls, self.touched, self.stopping, self.lock = 0, time.time(), False, threading.Lock()
         self.started_by, self.started_at, self.talk, self.where = "", time.time(), "", {}
+        self.comparing = False
 
-    KEEP = ("id", "task", "team", "limit", "auto", "state", "step", "error", "ideas", "critiques", "splits", "versions", "decision", "spent", "calls", "started_by", "started_at",
+    KEEP = ("id", "task", "team", "limit", "auto", "state", "step", "error", "ideas", "critiques", "splits", "versions", "decision", "comparison", "spent", "calls", "started_by", "started_at",
             "talk", "where")
 
     def dump(self):
@@ -245,6 +246,41 @@ class Run:
             out.append({"requirement": r, "pass": x.get("pass") if isinstance(x.get("pass"), bool) else None, "why": str(x.get("why") or "no verdict given")[:300]})
         return out
 
+    # ---- was the team worth it? The builder works alone, against the same tests
+    def blind(self, html):
+        return NAMES.sub("model", re.sub(r"<!--[\s\S]*?-->", "", html))[:40000]
+
+    def one_look(self, j, a, b):
+        raw = self.ask(j, "compare", GUARD + "Two pages were built for the same task. Both pass the same tests. Which does the task better for a real user: correctness on edge cases first, then "
+                       "clarity? Longer is not better. Say tie if they are close.\nTask: %s\n%s\n%s\nReply with only JSON: {\"winner\":\"A\",\"reason\":\"under 30 words\"} where winner is A, B or tie." % (
+                           self.task, fence("page A", self.blind(a), 40000), fence("page B", self.blind(b), 40000)))[0]
+        got = pick_json(raw, "{", "}")
+        got = got if isinstance(got, dict) else {}
+        return str(got.get("winner") or "").upper(), str(got.get("reason") or "")[:300]
+
+    def compare(self):
+        v, b, j = self.versions[-1], self.builder(), self.judge()
+        t = "Task: %s\n" % self.task
+        self.step = "building with one model alone"
+        solo = self.fix_until_it_works(b, GUARD + t + "Build a small working version.\n" + runner.contract(v["tests"]) + RULES, t, v["tests"])
+        x, y, why = v["checks"], solo["run"], "decided by tests"
+        if x["all"] != y["all"] or not x["all"] and x["passed"] != y["passed"]:
+            win = "team" if x["passed"] > y["passed"] or x["all"] else "single"
+        elif not x["all"]:
+            win, why = "tie", "both failed the same number of checks"
+        else:
+            self.step = "comparing"
+            (one, why), (two, _) = self.one_look(j, v["html"], solo["html"]), self.one_look(j, solo["html"], v["html"])       # asked twice, with the order swapped
+            first, second = {"A": "team", "B": "single", "TIE": "tie"}.get(one), {"A": "single", "B": "team", "TIE": "tie"}.get(two)
+            if not first or not second:
+                win, why = "no verdict", "the judge gave no readable verdict"
+            else:
+                win, why = (first, why) if first == second else ("tie", "the judge changed its answer when the order was swapped")
+        self.comparison = {"version": v["version"], "better": win, "why": why, "team": "%d of %d checks, %d fixes" % (x["passed"], x["total"], v["fixes"]),
+                           "single": "%d of %d checks, %d fixes" % (y["passed"], y["total"], solo["fixes"]), "single_model": self.name(b), "note": "One run is an anecdote, not evidence"}
+        self.state, self.step = "done", "done"
+        self.tell("team.compared", self)
+
     def version(self, best, tests, reqs, opinion, j, change, note):
         run, wrong, bad = best["run"], [o for o in opinion or [] if o["pass"] is False], best["run"]["total"] - best["run"]["passed"]
         who = self.name(j)
@@ -266,7 +302,7 @@ class Run:
     def view(self):
         out = {"run": self.id, "state": self.state, "step": self.step, "team": {r: {"model": m, "name": self.name(r)} for r, m in self.team.items()},
                "spent_usd": round(self.spent, 4), "limit_usd": self.limit, "calls": self.calls, "ideas": self.ideas, "critiques": self.critiques, "disagreements": self.splits,
-               "decision": self.decision, "started_by": self.started_by, "versions": [{k: v[k] for k in ("version", "works", "answer", "next", "note", "change")} for v in self.versions]}
+               "decision": self.decision, "comparison": self.comparison, "started_by": self.started_by, "versions": [{k: v[k] for k in ("version", "works", "answer", "next", "note", "change")} for v in self.versions]}
         if self.error:
             out["error"] = self.error
         if self.llm.demo:
@@ -323,26 +359,38 @@ class Runs:
                 if run.stopping:
                     raise Stopped
                 work()
+                run.comparing = False
             except Exception as e:  # noqa: BLE001
                 stopped = run.stopping or isinstance(e, Stopped)
                 known = isinstance(e, (RunError, ModelError, runner.RunnerError))
                 run.error = "stopped by the caller" if stopped else str(e) if known else "something went wrong inside model-canvas (%s)" % type(e).__name__
                 run.state, run.step = "stopped" if stopped else "failed", "ended early"
-                if not stopped:
+                if run.comparing:                              # the finished version is still good
+                    run.state, run.step, run.error = "done", "done", "the comparison didn't finish: " + run.error
+                    self.happened("team.compared", run)
+                elif not stopped:
                     self.happened("run.failed", run)
                 else:
                     self.happened("run.stopped", run)
         self.pool.submit(stage)
 
-    def start(self, task, team="popular", models=None, limit=.5, auto=False, by="", where=None):
+    def start(self, task, team="auto", models=None, limit=.5, auto=False, by="", where=None):
         cat = self.llm.catalog()
         if self.llm.demo:
             chosen = {r: "demo/" + r for r in ROLES}
         else:
+            if team == "auto" and not hasattr(self.llm, "teams"):
+                team = "popular" if self.llm.has_credit() else "free"
+            elif team == "auto":
+                team = "popular"
             ready = self.llm.teams() if hasattr(self.llm, "teams") else teams(cat)
             if team not in ready:
-                raise RunError("'team' must be one of: " + ", ".join(ready))
+                raise RunError("'plan' or 'team' must be one of: auto, " + ", ".join(ready))
             chosen = {r: m for r, m in ready[team].items() if m}
+            if isinstance(models, list):                       # by name, like the tick boxes on the website
+                if not models or any(m not in SLOTS for m in models):
+                    raise RunError("'models' may name: " + ", ".join(SLOTS))
+                chosen, models = {r: m for r, m in chosen.items() if r in [SLOTS[x] for x in models]}, None
             for r, m in (models or {}).items():
                 if r not in ROLES:
                     raise RunError("'models' may name these roles: " + ", ".join(ROLES))
@@ -407,6 +455,25 @@ class Runs:
             run.state, run.step, run.error = before
             raise
         self.go(run, lambda: run.build(request))
+        return run
+
+    def compare(self, i, by=""):
+        run = self.get(i)
+        if not run.versions:
+            raise RunError("this run has no version to compare yet")
+        if len(run.team) < 2:
+            raise RunError("this run used one model, so there is no team to compare")
+        before = run.state, run.step, run.error
+        self.move(run, ("done",), "only a finished run can be compared")
+        run.comparing = True
+        try:
+            self.admit(run)
+            self.asked("compare.asked", run, by)
+        except Exception:
+            run.comparing = False
+            run.state, run.step, run.error = before
+            raise
+        self.go(run, run.compare)
         return run
 
     def move(self, run, frm, why):

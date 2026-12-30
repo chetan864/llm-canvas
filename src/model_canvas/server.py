@@ -9,7 +9,7 @@ from . import __version__, runner
 from .apihost import TOKEN_ENV, ApiError, Route, add_arguments, need, serve
 from .engine import RunError, Runs
 from .links import LinkError, Links, read
-from .models import Demo, ModelError, OpenRouter, teams
+from .models import NAMES, Demo, ModelError, OpenRouter, teams
 
 PORT = 8709                                                 # only the usual one. Change it with --port or CANVAS_PORT
 
@@ -32,11 +32,12 @@ def routes(runs, caller=lambda: ""):
         limit, models = body.get("limit_usd", .5), body.get("models")
         if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not .05 <= limit <= 50:
             raise ApiError(400, "'limit_usd' must be a number from 0.05 to 50")
-        if models is not None and not isinstance(models, dict):
-            raise ApiError(400, "'models' must look like {\"builder\": \"a model id\"}")
+        if models is not None and not isinstance(models, (dict, list)):
+            raise ApiError(400, "'models' must be a list of names: claude, chatgpt, gemini")
+        plan = str(body.get("plan", body.get("team", "auto")))
         if not text(body, "task", 4000, True):
             raise ApiError(400, "'task' is needed: what to build")
-        return runs.start(text(body, "task", 4000, True), str(body.get("team", "popular")), models, limit, body.get("skip_decision") is True, by=named(text(body, "started_by", 200))).view()
+        return runs.start(text(body, "task", 4000, True), plan, models, limit, body.get("skip_decision") is True, by=named(text(body, "started_by", 200))).view()
 
     def decide(body, q):
         choices = body.get("choices", [])
@@ -69,22 +70,24 @@ def routes(runs, caller=lambda: ""):
 
     def show_teams(body, q):
         cat = runs.llm.catalog()
-        ready = {"demo": {m.split("/")[1]: m for m in cat}} if runs.llm.demo else runs.llm.teams() if hasattr(runs.llm, "teams") else teams(cat)
-        return {"teams": ready, "models": sorted(({"id": m["id"], "name": m["name"], "usd_per_million_output_tokens": m["out"]} for m in cat.values()), key=lambda m: m["id"])}
+        ready = {"demo": {m.split("/")[1]: m for m in cat}} if runs.llm.demo else runs.llm.teams() if hasattr(runs.llm, "teams") else {"paid" if k == "popular" else k: v for k, v in teams(cat).items() if k != "open"}
+        return {"plans": ready, "names": NAMES, "models": sorted(({"id": m["id"], "name": m["name"], "usd_per_million_output_tokens": m["out"]} for m in cat.values()), key=lambda m: m["id"])}
 
     return [
-        Route("POST", "/v1/runs", "Start a run. The models discuss, then wait for a person", start, {"task": "A counter that never goes below zero", "team": "popular", "limit_usd": 0.5}),
+        Route("POST", "/v1/runs", "Start a run. The models discuss, then wait for a person", start, {"task": "A counter that never goes below zero", "models": ["claude", "chatgpt", "gemini"], "plan": "auto", "limit_usd": 0.5}),
         Route("GET", "/v1/run", "How a run is doing: ideas, disagreements, cost and versions", lambda b, q: runs.get(q.get("run")).view(), query={"run": "the run's id"}),
         Route("POST", "/v1/decision", "A person settles the disagreements, and the build starts", decide,
               {"run": "RUN-ID", "choices": [{"topic": "At zero", "choice": "a"}], "note": "Make the number large", "decided_by": "asha@example.com"}),
         Route("GET", "/v1/result", "One finished version: the page, its checks and the second opinion", result, query={"run": "the run's id", "version": "a number (default: the latest)"}),
         Route("POST", "/v1/changes", "Ask for a change. It becomes the next tested version", lambda b, q: runs.change(need(b, "run", str, "the run's id"), text(b, "request", 4000, True), named(text(b, "asked_by", 200))).view(),
               {"run": "RUN-ID", "request": "Make the buttons bigger"}),
+        Route("POST", "/v1/compare", "Was the team worth it? One model builds the same thing alone", lambda b, q: runs.compare(need(b, "run", str, "the run's id"), named(text(b, "asked_by", 200))).view(),
+              {"run": "RUN-ID"}),
         Route("POST", "/v1/stop", "Stop a run", lambda b, q: runs.stop(need(b, "run", str, "the run's id")).view(), {"run": "RUN-ID"}),
         Route("POST", "/v1/check", "Test a page you already have. Calls no AI model", check,
               {"html": "<p data-testid=hi>Hello</p>", "tests": [{"name": "says hello", "steps": [["see", "hi", "Hello"]]}]}),
         Route("GET", "/v1/links", "Where messages go, and whether the last one arrived", lambda b, q: runs.links.show()),
-        Route("GET", "/v1/teams", "The ready-made teams and every model you can pick", show_teams),
+        Route("GET", "/v1/models", "Which model fills each slot today, paid and free", show_teams),
     ]
 
 
@@ -105,6 +108,8 @@ def start_api(a):
         print("model-canvas: %s" % e, file=sys.stderr)
         return 4
     runs = Runs(Demo() if a.demo else OpenRouter(), links=links)
+    if getattr(a, "join", None):
+        a.join(runs)
     if a.slack:
         from . import slack_app
         try:

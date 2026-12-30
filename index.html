@@ -20,8 +20,6 @@ select,input[type=password],textarea{background:var(--card);border:1px solid var
 
 /* Opening screen */
 .top{position:relative;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 78% -12%,#8f86ff 0,#5a4dff 26%,transparent 62%),linear-gradient(172deg,var(--blue) 30%,var(--deep));--link:#fff}
-#teamline{flex:1 1 240px;margin:0 8px;font-size:.95rem;line-height:1.4;color:#4d4977}#teamline b{color:#8a1c12;font-weight:600}#change{padding:0;color:#2b1fe0;background:none;font-weight:600;text-decoration:underline}#teambox{padding:8px 6px 0;border-top:1px solid #e4e2f8}#teambox .team{margin-left:6px}#acctbox{flex-basis:100%}#acctbox summary{cursor:pointer;font-weight:600}#acctbox>div{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:10px}.more>h2{font-size:2rem;letter-spacing:-.025em;padding:20px 0}
-.brand{white-space:nowrap}
 .top :focus-visible{outline-color:var(--you)}
 .top nav{display:flex;align-items:center;gap:20px;padding-top:20px;padding-bottom:20px}
 .brand{font-weight:700;font-size:1.3rem;letter-spacing:-.02em;margin-right:auto;display:flex;align-items:center;gap:10px}
@@ -34,10 +32,9 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 .ask{background:#fff;color:#17123f;border-radius:20px;padding:8px;box-shadow:0 30px 60px -22px #0a0466,0 0 0 5px #ffffff2e}
 .ask textarea{display:block;width:100%;border:0;background:none;resize:vertical;min-height:84px;padding:14px 14px 8px;font-size:1.1rem;color:#17123f}.ask textarea::placeholder{color:#6b678f}.ask textarea:focus-visible{outline:0}.ask:focus-within{box-shadow:0 30px 60px -22px #0a0466,0 0 0 5px var(--you)}
 .askbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:6px}
-.ask select{background-color:#efeefc;border:0;color:#17123f;padding:9px 11px;font-size:.95rem;max-width:100%;text-overflow:ellipsis}.ask option,.ask optgroup{background:#fff;color:#17123f}.team{font-weight:600}
-#picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 6px 6px}#picks label{font-size:.85rem;color:#4d4977}#picks select{display:block;width:100%;margin-top:3px}
-#teamnote{margin:2px 8px 4px;font-size:.85rem;line-height:1.45;color:#4d4977}#teamnote b{color:#8a1c12;font-weight:600}
-.quiet{background:none;color:#2b1fe0;padding:4px 8px 8px;font-size:.88rem;font-weight:500;text-decoration:underline}.ask :focus-visible{outline-color:#2b1fe0}.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+#picks{display:flex;flex-wrap:wrap;gap:6px}
+#picks label{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:#efeefc;font-size:.92rem;cursor:pointer}
+#picks input{accent-color:var(--blue);margin:0;width:15px;height:15px}
 #run{padding:12px 22px;border-radius:13px;font-size:1.05rem}
 .plan{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px;font-size:.95rem;color:#e6e4ff}.plan #who{flex-basis:100%}
 .plan select{background:#ffffff1f;border-color:#ffffff55;color:#fff;padding:6px 10px}.plan option{color:#17123f}.plan button{background:#ffffff1f;color:#fff;padding:7px 13px}
@@ -58,24 +55,16 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 /* Workspace */
 #space{scroll-margin-top:0;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:14px;padding:14px 20px}.bar h2{font-size:1.25rem;letter-spacing:-.02em}#status{margin-right:auto;color:var(--soft)}
-#stop,.stop{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
-#space .bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}#board>section{scroll-margin-top:84px}
-#board{padding:26px 20px 46px;background:radial-gradient(var(--line) 1.2px,transparent 1.3px) 0 0/22px 22px;border-top:1px solid var(--line)}
-#board>section{max-width:1200px;margin:0 auto 40px}#board>section:last-child{margin-bottom:0}#board h3{font-size:1.7rem;letter-spacing:-.025em;margin:0 0 14px}
-#steps{list-style:none;counter-reset:n;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;font-weight:600;color:var(--soft)}#steps li{counter-increment:n}#steps li::before{content:counter(n) " "}#steps li[aria-current]{color:var(--ink);box-shadow:0 3px 0 var(--you)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;align-items:start}
-.card{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--lift);font-size:15px;line-height:1.5}
-.card b{padding:13px 16px 6px;line-height:1.3;align-items:baseline}
-.card pre{margin:0;padding:0 16px 15px;max-height:270px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#stop{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+#board{position:relative;height:calc(100vh - 72px);min-height:480px;overflow:auto;background:radial-gradient(var(--line) 1.2px,transparent 1.3px) 0 0/22px 22px;border-top:1px solid var(--line)}
+.card{position:absolute;width:300px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--lift);font-size:14.5px;line-height:1.5}
+.card b{padding:12px 15px 6px;cursor:grab;touch-action:none;line-height:1.3;align-items:baseline}.card b:active{cursor:grabbing}
+.card pre{margin:0;padding:0 15px 14px;max-height:256px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 .card pre.code{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--soft)}
-.card.you{box-shadow:0 0 0 3px var(--you),var(--lift);max-width:640px}.card.you pre{white-space:normal;max-height:none}.card.you pre strong{display:block;margin-top:6px}
-.card pre label{display:block;margin:4px 0;color:var(--soft);cursor:pointer}.card.you pre label{color:inherit;padding:9px 12px;margin:6px 0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}.card.you pre label:has(:checked){box-shadow:inset 0 0 0 2px var(--you);background:color-mix(in srgb,var(--you) 18%,transparent)}
-.card input{accent-color:var(--link)}::placeholder{color:var(--soft);opacity:1}.card textarea{display:block;width:100%;min-height:62px;margin:8px 0 10px}
-.fold{margin-top:16px}.fold>summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--link)}.tag{font-size:.86rem;color:var(--soft);margin:0 0 12px}
-#result iframe{display:block;width:100%;height:min(460px,60vh);border:0;border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--lift);background:#fff;color-scheme:light}
-#verdict{font:600 1.3rem/1.35 "Funnel Display",sans-serif;letter-spacing:-.015em;margin:0 0 4px;max-width:52ch}#next{margin:0 0 16px;color:var(--soft);max-width:70ch}
-.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.acts a.get{background:var(--you);color:var(--navy);font-weight:600;border-radius:10px;padding:9px 16px;text-decoration:none}.plainb{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}.plainb[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--link)}
-.change{display:flex;gap:10px;align-items:end;flex-wrap:wrap;max-width:760px}.change label{flex:1 1 320px;font-weight:600}.change textarea{display:block;width:100%;margin-top:4px;min-height:58px;font-weight:400}
+.card.you{box-shadow:0 0 0 3px var(--you),var(--lift)}
+.card pre strong{display:block}.card pre label{display:block;margin:4px 0;color:var(--soft)}.card.you pre{white-space:normal}.card.you pre strong{margin-top:4px}.card.you textarea{margin:6px 0 8px;display:block}.card.you pre label{color:inherit;padding:7px 10px;margin:5px 0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}.card.you pre label:has(:checked){box-shadow:inset 0 0 0 2px var(--you);background:color-mix(in srgb,var(--you) 18%,transparent)}
+.card input{accent-color:var(--link)}::placeholder{color:var(--soft);opacity:1}.card textarea{width:100%;min-height:62px}
+.card iframe{margin-top:2px;width:100%;height:178px;border:0;border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#fff;color-scheme:light}
 .wait{color:transparent;background:linear-gradient(90deg,var(--soft) 35%,var(--line) 50%,var(--soft) 65%) 0/220% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 1.6s linear infinite}@keyframes sheen{from{background-position:110% 0}to{background-position:-110% 0}}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.card .ok,.card .bad{font-weight:600;margin-top:4px}
 
@@ -93,60 +82,54 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.tiers>div{padding:26px 28px 28px;display:flex;flex-direction:column}.tiers>div+div{border-left:1px solid var(--line)}.tiers>div:first-child{padding-left:0}.tiers>div:last-child{padding-right:0}
 .tiers h3{font-size:1.35rem;letter-spacing:-.015em}.price{font:700 2.6rem/1.1 "Funnel Display",sans-serif;letter-spacing:-.035em;margin:10px 0 0}.per{color:var(--soft);margin:2px 0 0;min-height:3.1em}.tiers ul{margin:14px 0 22px;padding-left:1.15em}.tiers li{margin:7px 0}
 .go{margin-top:auto;align-self:start;background:var(--you);color:var(--navy);font-weight:600;border-radius:10px;padding:10px 17px;text-decoration:none}.go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.soon{font-weight:600;margin:14px 0 0}
+#sample{background:none;color:#fff;padding:0;font-weight:600;text-decoration:underline}
 @media(max-width:860px){.tiers{grid-template-columns:1fr}.tiers>div,.tiers>div:first-child,.tiers>div:last-child{padding:24px 0}.tiers>div+div{border-left:0;border-top:1px solid var(--line)}.per{min-height:0}}
 @media(max-width:980px){h1{font-size:min(4.4rem,9.6vw)}.top .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:20px;padding-bottom:52px}.scene{max-width:560px;width:100%}.how ol{grid-template-columns:1fr 1fr}}
-
-@media(max-width:560px){#picks{grid-template-columns:minmax(0,1fr)}.wrap{padding-left:18px;padding-right:18px}nav{flex-wrap:wrap}nav a{order:3;font-size:.95rem}#login{font-size:.9rem;padding:9px 12px}.brand{font-size:1.1rem}#run{width:100%}.how ol{grid-template-columns:1fr;gap:26px}.how{padding-top:56px;padding-bottom:48px}.scene{height:600px;font-size:.88rem}.say{width:49%;padding:10px 12px}.s3{top:182px;left:0}.youpick{top:304px;left:22%}.toy{width:100%;bottom:34px;padding:16px}.cap{right:auto;left:0}.bar{flex-wrap:wrap}}
+@media(max-width:700px){#board{height:auto;min-height:0;padding:14px 14px 30px}.card{position:static;width:auto;margin-bottom:14px}.card b{touch-action:auto;cursor:default}}
+@media(max-width:560px){.wrap{padding-left:18px;padding-right:18px}.top nav{flex-wrap:wrap}nav a{order:3;font-size:.95rem}#login{font-size:.9rem;padding:9px 12px}.brand{font-size:1.1rem}#run{width:100%}.how ol{grid-template-columns:1fr;gap:26px}.how{padding-top:56px;padding-bottom:48px}.scene{height:600px;font-size:.88rem}.say{width:49%;padding:10px 12px}.s3{top:182px;left:0}.youpick{top:304px;left:22%}.toy{width:100%;bottom:34px;padding:16px}.cap{right:auto;left:0}.bar{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wait{animation:none;color:var(--soft);background:none}}
 </style></head><body>
 <div class="top"><nav class="wrap"><div class="brand"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#ff6b4a"/><circle cx="22" cy="8" r="7" fill="#1fcf9a"/><circle cx="15" cy="16" r="7" fill="#ffc51f"/></svg>Model canvas</div>
-<a href="#how">How to use it</a><a href="api.html">API and plans</a><button id="login">Sign in with Google (via OpenRouter)</button><button id="logout" hidden>Sign out</button></nav>
-<main class="hero wrap"><div><h1><span>Describe a small tool.</span><span>Get it built.</span><span>Get it tested.</span></h1>
-<p class="lead">A calculator, a checklist, a converter. Three AI models build it and check each other's work, and you settle what they disagree on.</p>
-<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="A bill splitter that adds the tip and rounds fairly"></textarea><div class="askbar"><p id="teamline"></p><button id="run">Sign in and start</button></div>
-<div id="teambox" hidden><label class="team">Team <select id="team"></select></label><div id="picks"></div><p id="teamnote" role="status"></p><button id="all" class="quiet" aria-pressed="false">Show every model</button></div></div>
-<div class="plan"><span id="who">Free, no card needed. You sign in once, with Google if you like, on OpenRouter, which runs the AI models. Leave out private or company data.</span><details id="acctbox" hidden><summary>Plan and spending</summary><div><label id="planl" hidden>Use <select id="plan"><option value="auto">my paid credit, then free</option><option value="free">free models only</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a><label>Stop a run at <select id="cap"><option value="0.25">$0.25</option><option value="0.5" selected>$0.50</option><option value="1">$1</option><option value="2">$2</option><option value="0">no limit</option></select></label></div></details></div></div>
+<a href="#how">How to use it</a><a href="api.html">API</a><a href="#plans">Plans</a><a href="https://github.com/chetan864/llm-canvas" rel="noopener">GitHub</a><button id="login">Sign in with Google (via OpenRouter)</button><button id="logout" hidden>Sign out</button></nav>
+<main class="hero wrap"><div><h1><span>Three AIs argue.</span><span>You decide.</span><span>Then it gets tested.</span></h1>
+<p class="lead">Describe a small web tool. The models challenge each other's ideas, you settle what they disagree on, and the page runs the build and sends failures back to be fixed.</p>
+<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="A bill splitter that adds the tip and rounds fairly"></textarea><div class="askbar"><span id="picks"></span><button id="run">Start discussion</button></div></div>
+<div class="plan"><span id="who">One sign-in, no card needed. You start on free models. Add credit to use Claude, ChatGPT and Gemini. Leave out private or company data.</span><button id="sample">Watch a sample run</button><label id="planl" hidden>Use <select id="plan"><option value="auto">my paid credit, then free</option><option value="free">free models only</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a></div></div>
 <div class="scene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#ffffff8c" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M22 18C22 40 46 34 46 52"/><path vector-effect="non-scaling-stroke" d="M76 22C76 44 52 36 52 52"/><path vector-effect="non-scaling-stroke" d="M50 52L50 66"/></svg>
 <div class="say s1" style="--c:#ff6b4a"><b>Builder</b><p>Round each share to two decimals.</p></div><div class="say s2" style="--c:#1fcf9a"><b>Tester</b><p>Then 110 split three ways is a cent out.</p></div><div class="say s3" style="--c:#4b95ff"><b>Architect</b><p>Round up, and show the extra.</p></div>
 <div class="youpick">You: round up, show the extra</div>
 <div class="toy"><h3>Bill splitter</h3><div class="in"><label>Bill<input id="x1" type="number" min="0" value="100"></label><label>Tip %<input id="x2" type="number" min="0" value="10"></label><label>People<input id="x3" type="number" min="1" step="1" value="3"></label></div><div class="sum"><output id="x4" for="x1 x2 x3">36.67</output><span id="x5">each, 0.01 extra</span></div></div>
 <p class="cap">An example we wrote. The calculator works, so try it.</p></div></main></div>
-<section id="space" hidden><div class="bar"><ol id="steps"><li>Ideas</li><li>Your call</li><li>Result</li></ol><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div><div id="board"></div></section>
+<section id="space" hidden><div class="bar"><h2>Discussion</h2><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div><div id="board"></div></section>
 <section class="how wrap" id="how"><h2>How Priya splits a restaurant bill</h2><ol>
-<li><h3>She says what she wants</h3><p>Priya types "a bill splitter" and clicks Sign in and start.</p></li>
-<li><h3>She signs in, once</h3><p>She picks her Google account on the OpenRouter page and comes back. Her request starts by itself, on three free models.</p></li>
+<li><h3>She says what she wants</h3><p>Priya types "a bill splitter" and clicks Start discussion.</p></li>
+<li><h3>She signs in, once</h3><p>She picks her Google account on the OpenRouter page and comes back. Three free models start on her request: each suggests an approach, then points out flaws in the others.</p></li>
 <li><h3>She settles the argument</h3><p>Where the models disagree, Priya picks a side, adds "show the extra cent" and clicks Build with my choices.</p></li>
-<li><h3>She tries it and keeps it</h3><p>The page runs the tool, gets errors fixed and shows whether it passed. Priya tries it, asks for bigger buttons, gets version 2 and downloads it.</p></li></ol>
-<p class="note">The free models are stand-ins, and the page shows their real names. If Priya adds credit on OpenRouter, the page uses Claude, GPT and Gemini, or any model she picks under Change, then goes back to free models when the credit runs out.</p></section>
-<section class="more wrap" id="advanced" hidden><h2>Advanced</h2><details class="panel"><summary>Benchmark: is a team better than one model?</summary><div>
-<p>Runs fixed tasks twice: once with the team you picked, once with a single model working alone. Both get the same tests and the same number of fixes. Tests decide first. If both pass everything, a model that did not build either compares them blind, in both orders.</p>
-<p class="row"><label>Tasks <select id="bn"></select></label> <label>Compare with <select id="bv"><option value="same">the team's own builder, alone</option><option value="strong">Claude, alone</option></select></label> <label>Stop at <select id="bcap"><option value="1">$1</option><option value="2" selected>$2</option><option value="5">$5</option><option value="0">no limit</option></select></label> <button id="bench">Run benchmark</button> <button id="bstop" class="stop" hidden>Stop</button> <button id="bsave" hidden>Download results</button></p>
-<p id="bcost"></p><p id="bstat" role="status"></p><p id="bsum" role="status"></p><div class="scroll"><table id="btable" hidden><thead><tr><th>Task<th>Team tests<th>Single tests<th>Better<th>Why</tr></thead><tbody></tbody></table></div></div></details>
-<details class="panel"><summary>Use your own API keys instead</summary><div><p>A key you enter here is used for that company's models in your team, instead of the sign-in. It stays in this tab, goes only to that provider, and the provider bills you.</p><div id="keybox"></div></div></details>
+<li><h3>She tries it and keeps it</h3><p>The page tests the tool, gets errors fixed and has a second model judge it. Priya tries it, corrects the judge if it is wrong, and downloads the file.</p></li></ol>
+<p class="note">The free models are stand-ins, and the page shows their real names. If Priya adds credit on OpenRouter, the page uses Claude, ChatGPT and Gemini, then goes back to free models when the credit runs out. To look around first, click Watch a sample run. It always builds the same counter, with replies we wrote.</p></section>
+<section class="plans wrap" id="plans"><h2>Start free. Pay when you need a record.</h2>
+<p>Free does the whole job. Pro remembers every run and what it cost. Enterprise shows who approved what. You pay for the AI models separately, through your own OpenRouter credit or keys.</p>
+<div class="tiers">
+<div><h3>Free</h3><p class="price">$0</p><p class="per">₹0. Open source, MIT licence</p><ul><li>This website, with Claude, ChatGPT and Gemini or free stand-ins</li><li>Real tests, up to 3 fixes and a second opinion</li><li>Comparison with one model, and the benchmark</li><li>The API, the command line and Slack, on your own computer or server</li><li>Messages to Teams, Google Chat, email and your cloud</li></ul><a class="go" href="api.html">Set up the API</a></div>
+<div><h3>Pro</h3><p class="price">$39</p><p class="per">about ₹3,630, one time. 1 person, any number of their computers</p><p class="soon">Opening soon</p><ul><li>Everything in Free</li><li>Run history that survives a restart</li><li>The cost of every run, as a list or a spreadsheet file</li><li>One monthly budget across all your API runs</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Pro">Email me when Pro opens</a></div>
+<div><h3>Enterprise</h3><p class="price">$2,490</p><p class="per">about ₹2,31,570, per year. Up to 50 people</p><p class="soon">Opening soon</p><ul><li>Everything in Pro, for the whole company</li><li>Company sign-in, with Microsoft, Google or Okta</li><li>Named approvers, and a log of who approved what, as a file for your auditor</li><li>Your company's own AI models on Azure, AWS or Google Cloud</li><li>Help connecting it to your systems</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Enterprise">Talk to us about Enterprise</a></div>
+</div>
+<p>Prices are exclusive of taxes. The US dollar price is the standard price. The rupee amount is only a conversion, at about ₹93 to the dollar (24 December 2026). The prices are for the basic version, and changes you ask for are priced in a new plan.</p>
+<p>Need it to read from or write to your own database or system, or to handle large amounts of data? <a href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20custom%20work">Ask us and we can add it</a>.</p></section>
+<section class="more wrap"><details class="panel"><summary>Benchmark: is a team better than one model?</summary><div>
+<p>Runs fixed tasks twice: once after a team discussion, once with the builder working alone. Both get the same tests and the same number of fixes. Tests decide first. If both pass everything, a model that did not build either compares them blind, in both orders.</p>
+<p><label>Tasks <select id="bn"></select></label> <button id="bench">Run benchmark</button> <button id="bsave" hidden>Download results</button></p>
+<p id="bcost"></p><p id="bsum" role="status"></p><div class="scroll"><table id="btable" hidden><thead><tr><th>Task<th>Team tests<th>Single tests<th>Better<th>Why</tr></thead><tbody></tbody></table></div></div></details>
+<details class="panel"><summary>Use your own API keys instead</summary><div><p>A key you enter here is used instead of the sign-in for that model. It stays in this tab, goes only to that provider, and the provider bills you.</p><div id="keybox"></div></div></details>
 </section>
-<footer class="wrap">Free and open source under the MIT licence. <a href="https://github.com/chetan864/llm-canvas" rel="noopener">Read the code</a> or <a href="https://github.com/chetan864/llm-canvas/issues/new?title=Feedback&amp;body=What%20I%20tried%3A%0A%0AWhat%20happened%3A%0A%0AWhat%20would%20make%20it%20better%3A%0A%0A(This%20page%20is%20public.%20Please%20leave%20out%20private%20details.)" target="_blank" rel="noopener">send feedback</a>. <a href="#advanced">Advanced settings</a>.<br>This whole app is for sale, to anyone who wants to own it. <a href="mailto:chetan.vs9202@gmail.com?subject=Buying%20Model%20canvas">Write to us</a>.</footer>
+<footer class="wrap">Free and open source under the MIT licence. <a href="https://github.com/chetan864/llm-canvas" rel="noopener">Read the code</a> or <a href="https://github.com/chetan864/llm-canvas/issues/new?title=Feedback" target="_blank" rel="noopener">send feedback</a>.<br>This whole app is for sale, to anyone who wants to own it. <a href="mailto:chetan.vs9202@gmail.com?subject=Buying%20Model%20canvas">Write to us</a>.</footer>
 <script>
 const $=id=>document.getElementById(id),el=(t,p={})=>Object.assign(document.createElement(t),p);
 const colors={claude:'#ff6b4a',chatgpt:'#1fcf9a',gemini:'#4b95ff',app:'#ffc51f'};
-const keys={}; // your own keys, by company: claude is Anthropic, chatgpt is OpenAI, gemini is Google
-// The three roles. The names on the left are only labels in this code: any model can fill any role.
+const M={claude:'claude-sonnet-5-6',chatgpt:'gpt-6.1-sol',gemini:'gemini-4-argon'},keys={};
 const ROLES={claude:'builder',chatgpt:'reviewer and tester',gemini:'systems architect and synthesizer'};
 const MAX_FIXES=3;
-let live=[],calls=0,ctl=new AbortController();
-
-/* ---------- 0. Cost guard ---------- */
-// Before each paid call, work out the most it could cost and shorten or refuse it so the run stays under the visitor's limit.
-// Prices come from OpenRouter's list, so with your own API keys the amounts are estimates.
-let reserved=0,limitHit='';
-const rate=id=>{const m=CAT[id];return m?.free?{i:0,o:0}:{i:(m?.inPrice||(m?.price||40)/3)/1e6,o:(m?.price||40)/1e6}};
-function guard(id,kind,prompt,max){
- const limit=+$(benching?'bcap':'cap').value,p=rate(id);if(!limit||!p.o)return{max,hold:0};
- const input=prompt.length/3*p.i,left=limit-spent-reserved-input,talk=/idea|critique|disagree/.test(kind);
- const n=Math.floor(Math.min(max,left/p.o,talk?limit/4/p.o:max));
- if(n<(/build|fix/.test(kind)?3000:1000)){limitHit=`stopped before passing your $${limit.toFixed(2)} limit. Raise it under ${benching?'"Stop at"':'"Plan and spending"'} to go on`;throw Error(limitHit);}
- const hold=input+n*p.o;reserved+=hold;return{max:n,hold};
-}
-const pay=(id,given,inTok,outTok)=>{const p=rate(id);spent+=typeof given==='number'?given:(inTok||0)*p.i+(outTok||0)*p.o;};
+let live=[],demo=false,calls=0,ctl=new AbortController();
 
 /* ---------- 1. Calling the models ---------- */
 async function post(url,headers,body){
@@ -156,40 +139,32 @@ async function post(url,headers,body){
 // Returns {text, cut}. cut is true when the provider stopped at the length limit.
 async function ask(n,kind,prompt){
  ctl.signal.throwIfAborted();
+ if(demo)return{text:DEMO(kind,n),cut:false};
  calls++;
- const id=modelId(n),key=keyFor(id);if(!key)return askOR(n,kind,prompt);
- const maker=company(id),model=id.replace(/^.*\//,'').replace(/\./g,maker==='anthropic'?'-':'.'),g=guard(id,kind,prompt,kind==='build'||kind==='fix'?16000:8000),max=g.max,messages=[{role:'user',content:prompt}];
+ if(!keys[n])return askOR(n,kind,prompt);
+ const key=keys[n],model=M[n],max=kind==='build'||kind==='fix'?16000:8000,messages=[{role:'user',content:prompt}];
  let text,cut;
- try{
- if(maker==='anthropic'){const j=await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model,max_tokens:max,messages});
-  text=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');cut=j.stop_reason==='max_tokens';pay(id,null,j.usage?.input_tokens,j.usage?.output_tokens);}
- else if(maker==='openai'){const j=await post('https://api.openai.com/v1/chat/completions',{authorization:'Bearer '+key},{model,max_completion_tokens:max,messages});
-  text=j.choices?.[0]?.message?.content||'';cut=j.choices?.[0]?.finish_reason==='length';pay(id,null,j.usage?.prompt_tokens,j.usage?.completion_tokens);}
+ if(n==='claude'){const j=await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model,max_tokens:max,messages});
+  text=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');cut=j.stop_reason==='max_tokens';}
+ else if(n==='chatgpt'){const j=await post('https://api.openai.com/v1/chat/completions',{authorization:'Bearer '+key},{model,max_completion_tokens:max,messages});
+  text=j.choices?.[0]?.message?.content||'';cut=j.choices?.[0]?.finish_reason==='length';}
  else{const j=await post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{'x-goog-api-key':key},{contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:max}});
-  text=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');cut=j.candidates?.[0]?.finishReason==='MAX_TOKENS';const u=j.usageMetadata||{};pay(id,null,u.promptTokenCount,(u.candidatesTokenCount||0)+(u.thoughtsTokenCount||0));}
- }finally{reserved-=g.hold}
+  text=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');cut=j.candidates?.[0]?.finishReason==='MAX_TOKENS';}
  if(!text.trim())throw Error(cut?'hit the length limit before answering':'sent an empty reply');
  return{text,cut};
 }
-const NICE={claude:'Claude',chatgpt:'ChatGPT',gemini:'Gemini'},SLOTS=Object.keys(ROLES);
-const planNo=()=>OR.key&&OR.free?1:0; // 0: paid models, 1: free models
-const modelId=n=>n==='solo'?OR.solo:OR.pick[planNo()][n];
-const company=id=>String(id||'').replace(/^~/,'').split('/')[0].replace('meta-llama','meta');
-const keyFor=id=>!id||/:|gpt-oss|gemma/.test(id)?'':keys[{anthropic:'claude',openai:'chatgpt',google:'gemini'}[company(id)]]||'';
-const isFree=id=>/:free$|^openrouter\/free$/.test(id||'');
-// The name of the model really used, so a free stand-in is never shown as Claude, GPT or Gemini.
-const nameFor=id=>CAT[id]?.name||String(id||'No model').replace(/^.*\//,''),nameOf=n=>nameFor(modelId(n));
+// The name of the model really used, so a free stand-in is never shown as Claude, ChatGPT or Gemini.
+const NICE={claude:'Claude',chatgpt:'ChatGPT',gemini:'Gemini'},realName=n=>keys[n]?NICE[n]:OR.free?OR.names[1][n]:OR.names[0][n],nameOf=n=>demo?NICE[n]:realName(n);
 // Corrects a card's title if a different model ended up answering, for example after credit ran out.
 const retitle=(out,by)=>{const h=out.previousSibling;if(by&&h)h.textContent=h.dataset.t.replace('@',by)};
+const modelId=n=>keys[n]?M[n]:OR.free?OR.pick[1][n]:OR.pick[0][n];
 const pick=(want,team)=>[...want,...team].find(m=>team.includes(m));
-// The judge did not build it, and comes from a different company when the team has one.
-const judgeFor=(b,team)=>{const c=['chatgpt','gemini','claude'].filter(m=>m!==b&&team.includes(m));return c.find(m=>company(modelId(m))!==company(modelId(b)))||c[0]||b};
+const judgeFor=(b,team)=>pick(['chatgpt','gemini','claude'].filter(m=>m!==b&&team.includes(m)),team);
 function json(raw,open,close){try{return JSON.parse(raw.slice(raw.indexOf(open),raw.lastIndexOf(close)+1))}catch{return null}}
 
 /* ---------- 1b. One sign-in for all three models, through OpenRouter ---------- */
 // OpenRouter's own page offers Google. It returns a key for this visitor only. No server and no secret in this file.
-const OR={key:'',paid:false,free:true,left:null,ready:false,def:{},team:['popular','free'],pick:[{},{}],solo:null,spare:'openrouter/free',note:''};
-let CAT={},running=false,showAll=false,spent=0;
+const OR={key:'',paid:false,free:true,left:null,pick:[{},{}],names:[{},{}],spare:null,note:''};
 const store={get:k=>{try{return sessionStorage.getItem('canvas-'+k)||''}catch{return''}},set:(k,v)=>{try{v?sessionStorage.setItem('canvas-'+k,v):sessionStorage.removeItem('canvas-'+k)}catch{}}};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const say=t=>$('who').textContent=t;
@@ -218,22 +193,19 @@ async function start(){
  if(store.get('key')){OR.key=store.get('key');await connect();if(code&&go&&live.length&&$('task').value.trim())$('run').click();}
 }
 async function orGet(path){
- const r=await fetch('https://openrouter.ai/api/v1/'+path,OR.key&&path!=='models'?{headers:{authorization:'Bearer '+OR.key}}:{}),j=await r.json().catch(()=>({}));
+ const r=await fetch('https://openrouter.ai/api/v1/'+path,{headers:{authorization:'Bearer '+OR.key}}),j=await r.json().catch(()=>({}));
  if(!r.ok)throw Object.assign(Error(j.error?.message||'HTTP '+r.status),{status:r.status});return j.data;
 }
-// Today's model list is public, so the menus work before sign-in and pick up new versions without editing this file.
-async function loadModels(){
- try{choose(await orGet('models'));OR.ready=true;}catch{if(!OR.ready)choose([]);}
-}
+// Reads the plan and today's model list, so new model versions are picked up without editing this file.
 async function connect(){
  say('Checking your plan…');OR.note='';
  try{
-  const [k]=await Promise.all([orGet('key'),OR.ready?0:loadModels()]);
+  const [k,list]=await Promise.all([orGet('key'),orGet('models')]);
   if(!OR.key)return;
-  setPlan(k);
+  setPlan(k);choose(list);
  }catch(e){
   if(e.status===401){logout();return say('Your sign-in has ended. Please sign in again.');}
-  refresh();return say('Signed in, but the plan could not be checked: '+e.message);
+  OR.pick=[{},{}];refresh();return say('Signed in, but the plan could not be checked: '+e.message);
  }
  refresh();
 }
@@ -245,112 +217,53 @@ function setPlan(k){
 // Called when a run starts. If credit was added since the last run, this moves back to the paid models.
 async function freshPlan(){
  if(!OR.key)return;OR.note='';
- if(!OR.ready)return connect();
+ if(!OR.pick[1].claude)return connect();
  try{setPlan(await orGet('key'))}catch(e){if(e.status===401){logout();say('Your sign-in has ended. Please sign in again.')}}
  refresh();
 }
-const MAKERS={anthropic:'Anthropic',openai:'OpenAI',google:'Google',qwen:'Alibaba (Qwen)',deepseek:'DeepSeek','z-ai':'Z.ai (GLM)',moonshotai:'Moonshot (Kimi)',mistralai:'Mistral',meta:'Meta'},BIG=['anthropic','openai','google'];
-const NOT_GENERAL=/codex|cyber|image|audio|search|banana|preview|guard|safety|embed|toolcall|decider|omni|lfm|nano|ocr|vision|-vl|\dv\b|\dv-|math|translate|moderat|distill|deep-research|legal|pixtral|mythos|chat-latest|^openai.*-pro$/; // specialised, or not open to everyone
 function choose(list){
- const add=(id,name,price,x={})=>CAT[id]={id,name,price,free:isFree(id),open:true,created:0,...x};
- CAT={};add('openrouter/free','Any free model (free)',0);
- for(const m of list){
-  if(typeof m?.id!=='string'||/^~|^openrouter\/|:(?!free$)/.test(m.id)||(m.architecture?.output_modalities||['text']).join()!=='text'||(m.context_length||0)<32000)continue;
-  const price=+m.pricing?.completion*1e6,free=isFree(m.id);if(!(price>0)&&!free)continue;
-  add(m.id,String(m.name||m.id).replace(/^[^:]+:\s*/,'').replace(/\s*\(free\)/i,'')+(free?' (free)':''),free?0:price,{inPrice:free?0:+m.pricing?.prompt*1e6||0,open:m.is_open_weight===true,created:m.created||0,general:!NOT_GENERAL.test(m.id)});
+ const text=m=>(m.architecture?.output_modalities||['text']).join()==='text'&&(m.context_length||0)>=32000,price=m=>+m.pricing?.completion*1e6;
+ const nice=m=>m?String(m.name||m.id).replace(/^[^:]+:\s*/,'').replace(/\s*\(free\)/i,''):'';
+ const all=list.filter(m=>typeof m?.id==='string'&&text(m)).sort((a,b)=>(b.created||0)-(a.created||0));
+ // Paid: the newest mid-priced general model from each company, 5 to 20 dollars per million output tokens.
+ const mid=re=>all.find(m=>re.test(m.id)&&!/:|codex|cyber|image|audio|search|banana|preview/.test(m.id)&&price(m)>=5&&price(m)<=20);
+ const paid={claude:mid(/^anthropic\/claude-sonnet/)||mid(/^anthropic\/claude/),chatgpt:mid(/^openai\/gpt/),gemini:mid(/^google\/gemini/)};
+ // Free: three different models, preferring ones suited to the role.
+ const free=all.filter(m=>/^[^~].*:free$/.test(m.id)&&!/toolcall|guard|safety|decider|nano|omni|-vl|embed|lfm/.test(m.id)),used=[];
+ const take=(...res)=>{const m=[...res,/./].map(re=>free.find(m=>re.test(m.id)&&!used.includes(m))).find(Boolean);if(m)used.push(m);return m;};
+ const fr={claude:take(/glm/,/intellect/,/particle/),chatgpt:take(/^openai/,/nemotron.*ultra/,/^nvidia/),gemini:take(/^google.*31b/,/^google/,/flint/)};
+ OR.spare=take()?.id||'openrouter/free';
+ for(const n in M){
+  OR.pick[0][n]=paid[n]?.id;OR.names[0][n]=nice(paid[n]);
+  OR.pick[1][n]=fr[n]?.id||'openrouter/free';OR.names[1][n]=(nice(fr[n])||'Any free model')+' (free)';
  }
- // If the list could not be loaded, the three defaults still work with your own keys.
- if(!list.length){add('anthropic/claude-sonnet-5.6','Claude',10,{open:false,general:true});add('openai/gpt-6.1-sol','ChatGPT',12,{open:false,general:true});add('google/gemini-4-argon','Gemini',10,{open:false,general:true});}
- const all=Object.values(CAT).sort((a,b)=>b.created-a.created),family=m=>m.id.replace(/[\d.]+/g,'').replace(/-+/g,'-').replace(/-$/,'');
- // General models from one company, newest first, without versions that a newer one has replaced.
- const from=c=>all.filter(m=>!m.free&&m.general&&company(m.id)===c).filter((m,i,l)=>l.findIndex(x=>family(x)===family(m))===i);
- // Popular team: the newest mid-priced model from each company, 5 to 20 dollars per million output tokens.
- const mid=(c,re=/./)=>from(c).find(m=>re.test(m.id)&&m.price>=5&&m.price<=20);
- // Open team: the strongest recent open model from each company, going by price, up to 5 dollars.
- const top=c=>from(c).filter(m=>m.open&&m.price<=5).slice(0,6).sort((a,b)=>b.price-a.price)[0];
- const popular={claude:(mid('anthropic',/sonnet/)||mid('anthropic'))?.id,chatgpt:mid('openai',/gpt/)?.id,gemini:mid('google',/gemini/)?.id};
- const openTeam={claude:top('deepseek')?.id,chatgpt:top('z-ai')?.id,gemini:top('qwen')?.id};
- // Free team: three different models, preferring ones suited to the role.
- const free=all.filter(m=>m.free&&m.general),used=[],take=(...res)=>{const m=[...res,/./].map(re=>free.find(m=>re.test(m.id)&&!used.includes(m))).find(Boolean);if(m)used.push(m);return m?.id||'openrouter/free';};
- const freeTeam={claude:take(/glm/,/intellect/,/particle/),chatgpt:take(/^openai/,/nemotron.*ultra/,/^nvidia/),gemini:take(/^google.*31b/,/^google/,/flint/)};
- OR.spare=take();OR.def={popular,open:openTeam,free:freeTeam};
- // Up to four per company: the default, the most expensive, the cheapest, then the newest.
- for(const c in MAKERS){const f=from(c).slice(0,10),p=[...f].sort((a,b)=>b.price-a.price);for(const m of [f.find(m=>[...Object.values(popular),...Object.values(openTeam)].includes(m.id)),p[0],p.at(-1),...f])if(m&&f.filter(x=>x.short).length<4)m.short=true;}
- let saved={};try{saved=JSON.parse(store.get('team'))||{}}catch{}
- for(const i of [0,1]){const t=saved.team?.[i]||OR.team[i];
-  if(t==='own'&&saved.pick?.[i]){OR.team[i]='own';OR.pick[i]=Object.fromEntries(SLOTS.map(n=>{const id=saved.pick[i][n];return[n,id===''?'':CAT[id]?id:(i?freeTeam:popular)[n]]}));}
-  else useTeam(i,OR.def[t]?t:['popular','free'][i]);}
 }
-function useTeam(i,t){OR.team[i]=t;if(t!=='own')OR.pick[i]={...OR.def[t]};}
-const remember=()=>store.set('team',JSON.stringify({team:OR.team,pick:OR.pick}));
-const money=p=>'$'+(p>=10?Math.round(p):p>=1?+p.toFixed(1):+p.toFixed(2));
-// Draws the team menu and one model menu per role.
-function drawTeam(){
- const i=planNo(),onFree=i===1,can=m=>m.free?!!OR.key||!onFree:!onFree||!!keyFor(m.id);
- $('team').replaceChildren(...(onFree?[['free','Free models']]:[['popular','Popular'],['open','Open models']]).concat([['own','My own']]).map(([v,t])=>el('option',{value:v,textContent:t,selected:OR.team[i]===v})));
- $('team').disabled=$('all').disabled=running;$('all').setAttribute('aria-pressed',showAll);$('all').textContent=showAll?'Show fewer models':'Show every model';
- const items=Object.values(CAT),sort=l=>l.sort((a,b)=>b.price-a.price||a.name.localeCompare(b.name));
- $('picks').replaceChildren(...SLOTS.map((n,k)=>{
-  const now=OR.pick[i][n]||'',sel=el('select',{id:'pick-'+n,disabled:running});
-  const opt=m=>el('option',{value:m.id,selected:m.id===now,disabled:!can(m)&&m.id!==now,textContent:m.name+(m.free?'':`, ${money(m.price)}`)+(!m.free&&!m.open&&!BIG.includes(company(m.id))?', closed':'')+(can(m)?'':', needs credit')});
-  const group=(label,l)=>{if(l.length){const g=el('optgroup',{label});g.append(...l.map(opt));sel.append(g);}};
-  if(onFree)group('Free',sort(items.filter(m=>m.free&&(showAll||m.general||m.id===now))));
-  for(const c in MAKERS)group(MAKERS[c],sort(items.filter(m=>!m.free&&company(m.id)===c&&(showAll||m.short||m.id===now||!list0()))));
-  const rest=items.filter(m=>!m.free&&!MAKERS[company(m.id)]&&(showAll||m.id===now));group('Other companies',sort(rest));
-  if(!onFree)group('Free',sort(items.filter(m=>m.free&&(showAll||m.general||m.id===now))));
-  sel.append(el('option',{value:'',textContent:'Nobody, skip this role',selected:!now}));
-  sel.title=sel.selectedOptions[0]?.textContent||'';
-  sel.onchange=()=>{
-   // If another role already has this model, the two roles trade places.
-   const id=sel.value,other=now&&id&&id!=='openrouter/free'?SLOTS.find(x=>x!==n&&OR.pick[i][x]===id):null;
-   if(other){OR.pick[i][other]=now;swapped=`Swapped: ${nameFor(id)} is now the ${JOB[n]}, and ${nameFor(now)} is the ${JOB[other]}. `;}
-   OR.pick[i][n]=id;OR.team[i]='own';remember();refresh();$('pick-'+n).focus();
-  };
-  const l=el('label',{textContent:['Builder','Reviewer','Architect'][k]});l.append(sel);return l;
- }));
- const t=SLOTS.filter(n=>OR.pick[i][n]),b=pick(['claude'],t),j=b&&judgeFor(b,t),note=$('teamnote');note.textContent='';if(swapped)note.append(el('strong',{textContent:swapped}));swapped='';
- if(!t.length)note.append(el('b',{textContent:'Pick at least one model. '}));
- else if(t.length<2)note.append(el('b',{textContent:'With one model there is no argument, and it judges its own work. '}));
- else if(company(OR.pick[i][b])===company(OR.pick[i][j])&&OR.pick[i][b]!=='openrouter/free')note.append(el('b',{textContent:`The builder and the judge both come from ${MAKERS[company(OR.pick[i][b])]||company(OR.pick[i][b])}, so the verdict may be biased. `}));
- const line=$('teamline'),warn=note.querySelector('b')?.cloneNode(true),verbs=['builds','reviews','plans'];
- line.textContent=!OR.key&&!live.length?'Three AI models will work on it. ':t.length?SLOTS.map((n,k)=>OR.pick[i][n]?`${nameFor(OR.pick[i][n])} ${verbs[k]}`:'').filter(Boolean).join(', ')+'. ':'';if(warn)line.append(warn,' ');
- line.append(el('button',{id:'change',textContent:$('teambox').hidden?'Change':'Hide',disabled:running,onclick(){$('teambox').hidden=!$('teambox').hidden;drawTeam();$('change').focus();}}));
- note.append((onFree?'':'Prices are US dollars per million output tokens, before fees and taxes. ')+'Models may run on servers in other countries, so leave out private or company data.');
-}
-const list0=()=>OR.ready,JOB={claude:'builder',chatgpt:'reviewer',gemini:'architect'};let swapped='';
 function refresh(){
- if(!OR.def.popular)choose([]);
- const on=!!OR.key;live=SLOTS.filter(n=>{const id=modelId(n);return id&&(keyFor(id)||on)});
- drawTeam();
- $('login').hidden=on;$('run').textContent=on||live.length?'Start':'Sign in and start';for(const i of ['planl','recheck','topup','logout'])$(i).hidden=!on;
- $('acctbox').hidden=!on&&!Object.values(keys).some(Boolean);
- if(on)say(OR.note||(OR.free?`Free plan${OR.left===null?'':`, ${OR.left} requests left today`}. Free models stand in for Claude, GPT and Gemini. Leave out private data.`:'Paid plan, using your OpenRouter credit. Leave out private data.'));
+ const on=!!OR.key;live=Object.keys(M).filter(n=>keys[n]||(on&&OR.pick[OR.free?1:0][n]));
+ for(const n in M)$('n-'+n).textContent=keys[n]?NICE[n]+' (your key)':live.includes(n)?realName(n):NICE[n];
+ $('login').hidden=on;$('sample').hidden=on;for(const i of ['planl','recheck','topup','logout'])$(i).hidden=!on;
+ if(on)say(OR.note||(OR.free?`Free plan${OR.left===null?'':`, ${OR.left} free requests left today`}. These are stand-ins, not Claude, ChatGPT or Gemini.`:'Paid plan, using your OpenRouter credit. Set a spending limit there first.'));
  cost();
 }
 const pause=s=>new Promise((ok,no)=>{const t=setTimeout(ok,s*1000);ctl.signal.addEventListener('abort',()=>{clearTimeout(t);no(ctl.signal.reason)},{once:true})});
 async function askOR(n,kind,prompt){
  for(let tries=0;;tries++){
   ctl.signal.throwIfAborted();
-  const model=modelId(n),free=isFree(model);if(!model)throw Error('no model is available for this role');
-  if(keyFor(model)){calls--;return ask(n,kind,prompt);} // after a plan switch, this role may use your own key
-  const g=guard(model,kind,prompt,kind==='build'||kind==='fix'?16000:8000),body={model,max_tokens:g.max,messages:[{role:'user',content:prompt}]};
-  if(free&&OR.spare!==model&&SLOTS.every(x=>modelId(x)!==OR.spare))body.models=[model,OR.spare]; // both free, so this can never spend credit
-  let r,j;try{
-  r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+OR.key},body:JSON.stringify(body)});
-  j=await r.json().catch(()=>({}));if(r.ok&&!j.error)pay(model,j.usage?.cost,j.usage?.prompt_tokens??prompt.length/4,j.usage?.completion_tokens??(j.choices?.[0]?.message?.content||'').length/3);
-  }finally{reserved-=g.hold}
-  const err=j.error||j.choices?.[0]?.error,code=r.ok?+err?.code||(err?500:0):r.status,src=err?.metadata?.limit_source,msg=err?.message||'HTTP '+r.status;
+  const free=OR.free,model=OR.pick[free?1:0][n];if(!model)throw Error('no suitable model found for this slot');
+  const body={model,max_tokens:kind==='build'||kind==='fix'?16000:8000,messages:[{role:'user',content:prompt}]};
+  if(free&&OR.spare!==model)body.models=[model,OR.spare]; // both free, so this can never spend credit
+  const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+OR.key},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({})),err=j.error||j.choices?.[0]?.error,code=r.ok?+err?.code||(err?500:0):r.status,src=err?.metadata?.limit_source,msg=err?.message||'HTTP '+r.status;
   if(!code){
    if(free&&OR.left)OR.left--;
    const c=j.choices?.[0],text=c?.message?.content||'',cut=c?.finish_reason==='length';
    if(!text.trim())throw Error(cut?'hit the length limit before answering':'sent an empty reply');
-   const base=model.replace(/:free$/,''),by=free&&base!=='openrouter/free'&&(!j.model||j.model.startsWith(base))||!free?nameFor(model):String(j.model||'another model').replace(/:free$/,'')+' (free)';
+   const base=model.replace(/:free$/,''),by=free&&base!=='openrouter/free'&&(!j.model||j.model.startsWith(base))||!free?OR.names[free?1:0][n]:String(j.model||'another model').replace(/:free$/,'')+' (free)';
    return{text,cut,by};
   }
   const wait=Math.min(+r.headers.get('retry-after')||5*(tries+1),30);
   if(code===402&&src==='openrouter_in_flight_budget'&&tries<3){await pause(wait);continue;}
   if(!free&&(code===402||(code===403&&/limit|budget/i.test(msg)))){ // credit used up: carry on with the free models
-   if(n==='solo')throw Error('your credit ran out');
    if(!OR.free){OR.free=true;OR.note='Your credit ran out, so the page switched to the free plan. Add credit to switch back.';refresh();}
    continue;
   }
@@ -469,7 +382,7 @@ async function buildAndFix(b,prompt,task,tests,say=()=>{}){
 
 /* ---------- 5. AI judge (level 2) ---------- */
 // Removes comments and model names, so the judge cannot tell who built it.
-const blind=c=>c.replace(/<!--[\s\S]*?-->/g,'').replace(/claude|anthropic|chatgpt|openai|gpt-?[\d.]+|gemini|gemma|nemotron|qwen|alibaba|deepseek|\bglm\b|z\.ai|kimi|moonshot|mistral|llama/gi,'model');
+const blind=c=>c.replace(/<!--[\s\S]*?-->/g,'').replace(/claude|anthropic|chatgpt|openai|gpt-?[\d.]+|gemini|gemma|nemotron/gi,'model');
 async function judgeBuild(j,task,reqs,code,run,seen=()=>{}){
  const {text,by}=await ask(j,'judge',`${GUARD}You are judging a small web page that another author built. Be strict. Passing tests are shown, so look for what they miss.\nTask: ${task}\nRequirements:\n${reqs.map((r,i)=>`${i+1}. ${r}`).join('\n')}\n${fence('check results',report(run),4000)}\n${fence('code',blind(code),60000)}\nFor each requirement decide pass or fail and point to the evidence in the code. Ignore length and style.\nReply with only a JSON array, one entry per requirement: [{"n":1,"pass":true,"why":"under 25 words"}]`);
  const v=json(text,'[',']');seen(by);
@@ -498,29 +411,29 @@ const ideaP=(task,m)=>`Task: ${task}\nYou are the ${ROLES[m]}. Without seeing ot
 const critP=(task,m,ideas)=>`${GUARD}Task: ${task}\n${join(ideas)}\nYou are the ${ROLES[m]}. Do not just agree. Name the biggest flaw, give your evidence, and say how to test it. Under 150 words.`;
 
 /* ---------- 7. Canvas ---------- */
-// The board has three steps. Each card goes into one named place.
-const STEPS=`<section id="ideas"><h3>Ideas</h3><p class="tag">AI suggestions, not verified.</p><div class="cards" id="in-ideas"></div><details class="fold"><summary>How they challenged each other</summary><div class="cards" id="in-crit"></div></details></section><section id="call" hidden><h3>Your call</h3><div id="in-call"></div></section><section id="result" hidden><h3>Result</h3><p id="verdict" role="status"></p><p id="next"></p><div id="show"></div></section>`;
-function step(n){[...$('steps').children].forEach((l,i)=>i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current'));}
-function card(title,color,into,who=''){
+function card(title,color,x,y,who=''){
  const d=el('div',{className:'card'}),h=el('b',{textContent:title.replace('@',who)}),p=el('pre',{className:'wait',textContent:'Thinking…'});
  new MutationObserver((_,o)=>{p.classList.remove('wait');o.disconnect()}).observe(p,{childList:true});
- h.dataset.t=title;d.style.cssText=`--c:${color}`;d.append(h,p);(typeof into==='string'?$(into):into).append(d);return p;
+ // y names a row. A new row starts just below everything already on the board.
+ const all=[...$('board').children],same=all.find(c=>c.dataset.row==y),top=same?same.dataset.top:Math.max(-8,...all.map(c=>c.offsetTop+c.offsetHeight))+28;
+ h.dataset.t=title;d.dataset.row=y;d.dataset.top=top;d.style.cssText=`left:${x}px;top:${top}px;--c:${color}`;d.append(h,p);$('board').append(d);
+ h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);const dx=e.clientX-d.offsetLeft,dy=e.clientY-d.offsetTop;h.onpointermove=m=>{d.style.left=m.clientX-dx+'px';d.style.top=m.clientY-dy+'px'};h.onpointerup=()=>h.onpointermove=null};
+ return p;
 }
-async function turn(model,kind,title,prompt,into){
- const out=card(title,colors[model],into,nameOf(model));
+async function turn(model,kind,title,prompt,x,y){
+ const out=card(title,colors[model],x,y,nameOf(model));
  try{const {text,cut,by}=await ask(model,kind,prompt);out.textContent=text;retitle(out,by);
   if(cut)out.prepend(el('div',{className:'bad',textContent:'Cut off at the length limit.'}));
   if(SUSPECT.test(text))out.prepend(el('div',{className:'bad',textContent:'Check this reply: it contains wording that looks like instructions aimed at another model.'}));
   return text;
  }catch(e){out.textContent=ctl.signal.aborted?'Stopped.':'Failed: '+e.message;if(ctl.signal.aborted)throw e;return null;}
 }
-const status=t=>$(benching?'bstat':'status').textContent=t+(calls?`, ${calls} model calls`:'')+(spent?`, $${spent.toFixed(spent<.1?4:2)} spent`:'');
-let benching=false;
-function busy(on){running=on;drawTeam();$('bstop').hidden=!(on&&benching);if(on&&!benching)$('space').hidden=false;for(const i of ['run','bench','plan','login','logout','recheck'])$(i).disabled=on;$('stop').disabled=!on;}
-$('stop').onclick=$('bstop').onclick=()=>ctl.abort();
+const status=t=>$('status').textContent=t+(calls?` · ${calls} model calls`:'')+(demo?' · SAMPLE, not your request':'');
+function busy(on){if(on&&$('space').hidden)$('space').hidden=false;for(const i of ['run','sample','bench','plan','login','logout','recheck'])$(i).disabled=on;$('stop').disabled=!on;}
+$('stop').onclick=()=>ctl.abort();
 // Wraps a piece of work: one at a time, stoppable, errors shown.
 async function work(fn){
- ctl=new AbortController();reserved=0;limitHit='';busy(true);
+ ctl=new AbortController();busy(true);
  try{await fn()}catch(e){status(ctl.signal.aborted?'Stopped':'Failed: '+e.message)}finally{busy(false)}
 }
 function showRun(out,run,extra=''){
@@ -528,108 +441,84 @@ function showRun(out,run,extra=''){
  for(const r of run.results)out.append(el('div',{className:r.ok?'ok':'bad',textContent:`${r.ok?'Pass':'Fail'}: ${r.name}${r.why?' ('+r.why+')':''}`}));
  if(extra)out.append(el('div',{textContent:extra}));
 }
-const checked=()=>SLOTS.filter(n=>modelId(n));
+function checked(){return[...document.querySelectorAll('#picks input[type=checkbox]:checked')].map(i=>i.value)}
 $('run').onclick=()=>{
- if(!$('task').value.trim()){say('Type what you need first, such as a tip calculator.');return $('task').focus();}
+ if(!$('task').value.trim()){say('Type what you want built first, such as a tip calculator.');return $('task').focus();}
  if(!live.length&&!OR.key){store.set('go','1');return login();} // comes back signed in, and starts by itself
- work(discuss);
+ work(()=>discuss());
 };
-async function discuss(){
- const task=$('task').value.trim();calls=0;spent=0;status('Starting');await freshPlan();calls=0;
- const team=checked().filter(m=>live.includes(m)); // models without a key are skipped, not faked
- if(!team.length)return status(OR.key?'None of the chosen models can be used now. Click Change to pick others.':'Your sign-in has ended. Sign in again to start.');
- $('board').innerHTML=STEPS;step(0);$('space').scrollIntoView();
- const T=task;
- const round=async(kind,into,make)=>{const got=(await Promise.all(team.map(async m=>[m,await turn(m,kind,`@, ${ROLES[m]}`,make(m),into)]))).filter(r=>r[1]);if(limitHit)throw Error(limitHit);return got;};
- status('Thinking up ideas');const ideas=await round('idea','in-ideas',m=>ideaP(T,m));
+$('sample').onclick=()=>work(()=>discuss(true));
+async function discuss(sample){
+ const task=$('task').value.trim();calls=0;demo=!!sample;status('Starting');if(!demo)await freshPlan();calls=0;
+ const team=checked().filter(m=>demo||live.includes(m)); // models without a key are skipped, not faked
+ if(!team.length)return status(demo?'Tick at least one model.':OR.key?'Tick a model that is connected.':'Your sign-in has ended. Sign in again to start.');
+ if(!task&&!demo)return status('Enter a task.');
+ $('board').textContent='';$('space').scrollIntoView();
+ const T=demo?'a counter that never goes below zero':task;
+ const round=async(kind,y,make)=>(await Promise.all(team.map(async(m,i)=>[m,await turn(m,kind,`@: ${ROLES[m]}, ${kind}`,make(m),20+i*320,y)]))).filter(r=>r[1]);
+ status('Independent ideas');const ideas=await round('idea',20,m=>ideaP(T,m));
  if(!ideas.length)return status('No model replied. The cards say why.');
- status('Challenging each other');const crit=await round('critique','in-crit',m=>critP(T,m,ideas));
+ status('Critique');const crit=await round('critique',340,m=>critP(T,m,ideas));
  status('Finding disagreements');
  const talk=join(ideas)+'\n'+join(crit),s=pick(['gemini'],team);
- const raw=await turn(s,'disagree','@, where they disagree',`${GUARD}Task: ${T}\n${talk}\nReply with only a JSON array of up to 4 real disagreements: [{"topic":"","a":"option and who backs it","b":"option and who backs it","tradeoff":""}]. Use [] if none.`,'in-crit');
- if(limitHit)throw Error(limitHit);
- const dc=$('in-crit').lastElementChild.querySelector('pre'),l0=json(raw||'','[',']'),list=(Array.isArray(l0)?l0:[]).filter(d=>d?.topic).slice(0,4);
- step(1);$('call').hidden=false;const b=card(list.length?'Pick a side':'They agree',colors.app,'in-call');b.parentNode.classList.add('you');
- if(raw&&Array.isArray(l0)&&!dc.querySelector('.bad'))dc.textContent=list.length?list.map(d=>`${d.topic}\n${d.a}\nor ${d.b}`).join('\n\n'):'No real disagreements found.';b.textContent=list.length?'':'The models found nothing important to argue about. Add anything they missed.';
+ const raw=await turn(s,'disagree','@: disagreements',`${GUARD}Task: ${T}\n${talk}\nReply with only a JSON array of up to 4 real disagreements: [{"topic":"","a":"option and who backs it","b":"option and who backs it","tradeoff":""}]. Use [] if none.`,20,660);
+ const dc=$('board').lastElementChild.querySelector('pre'),l0=json(raw||'','[',']'),list=(Array.isArray(l0)?l0:[]).filter(d=>d?.topic).slice(0,4);
+ const b=card('Your call',colors.app,340,660);b.parentNode.classList.add('you');
+ if(raw&&Array.isArray(l0)&&!dc.querySelector('.bad'))dc.textContent=list.length?list.map(d=>`${d.topic}\n${d.a}\nor ${d.b}`).join('\n\n'):'No real disagreements found.';b.textContent=list.length?'':'No structured disagreements. Add your notes below.';
  list.forEach((d,i)=>{
   b.append(el('strong',{textContent:`\n${d.topic} (${d.tradeoff||''})\n`}));
   for(const v of [d.a,d.b]){const l=el('label');l.append(el('input',{type:'radio',name:'d'+i,value:`${d.topic}: ${v}`}),` ${v}\n`);b.append(l);}
  });
- const note=el('textarea',{placeholder:'Anything to add? You can overrule them here.'}),go=el('button',{textContent:'Build with my choices'});
- b.append('\n',note,'\n',go);status('Waiting for you');$('call').scrollIntoView({block:'center'});
- const job={task:T,team,talk,versions:[]};
- go.onclick=()=>{if($('run').disabled)return;work(()=>{go.disabled=true;Object.assign(job,{versions:[],picks:[...b.querySelectorAll('input:checked')].map(i=>i.value).join('\n'),note:note.value});return build(job)}).finally(()=>go.disabled=false)};
+ const note=el('textarea',{placeholder:'Veto or extra instructions'}),go=el('button',{textContent:'Build with my choices'});
+ b.append('\n',note,'\n',go);status('Waiting for you');b.parentNode.scrollIntoView({block:'center'});
+ go.onclick=()=>{if($('run').disabled)return;work(()=>{go.disabled=true;demo=!!sample;return build(T,team,talk,[...b.querySelectorAll('input:checked')].map(i=>i.value).join('\n'),note.value)}).finally(()=>go.disabled=false)};
 }
-// Builds version 1 from the discussion, or the next version from a change the visitor asks for.
-async function build(job,change){
- const {task,team,talk}=job,n=job.versions.length+1,old=change?.from;
- step(2);$('result').hidden=false;
- const proof=el('details',{className:'fold',open:false}),grid=el('div',{className:'cards'});proof.append(el('summary',{textContent:'How it was checked'}),grid);
- $('verdict').textContent=n>1?`Working on version ${n}`:'Building your tool';$('next').textContent='Tests come first, then the build. This usually takes a minute or more.';$('show').replaceChildren(proof);$('result').scrollIntoView();
- const human=`The human decided the following, and it overrides the models.\nChosen options:\n${job.picks?fence('options the human chose',job.picks):'none'}\nHuman instructions: ${job.note||'none'}\n`
-  +job.versions.map(v=>v.change?.request?`Later the human also asked: ${v.change.request}\n`:'').join('')
-  +(change?`Now the human asks for this change, which overrides everything earlier: ${change.request||'fix the problems listed below'}\n${change.findings?fence('problems found in the current version',change.findings,4000)+'\n':''}`:'');
- const b=pick(['claude'],team),t=judgeFor(b,team),selfNote=t===b?' It also built the tool, so treat this as weak evidence.':'';
- try{
- status('Writing the tests');
- const q=card('Tests, written by @ before the build',colors[t],grid,nameOf(t));let plan=null;
- try{const a=await ask(t,'plan',`${GUARD}Task: ${task}\n${human}\nYou are the tester. Before anyone builds it, define what done means for one small web page. Test behaviour a user would notice, including edge cases. Do not test styling.\n${old?`This is version ${n}. Keep every requirement and test below that still applies, change only what the new request contradicts, and add one for the new request if it can be tested.\n${fence('requirements and tests of the current version',JSON.stringify({requirements:old.reqs,tests:old.tests}))}\n`:''}Reply with only JSON:\n{"requirements":["3 to 6 short, checkable requirements"],"tests":[{"name":"adds one","steps":[["click","add"],["is","count","1"]]}]}\nUp to 5 tests, each starting from a fresh page. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens.`);plan=json(a.text,'{','}');retitle(q,a.by);}
- catch(e){if(ctl.signal.aborted||limitHit){q.textContent='Stopped.';throw e;}q.textContent='Failed: '+e.message;}
- let tests=cleanTests(plan?.tests),reqs=(Array.isArray(plan?.requirements)?plan.requirements:[]).map(r=>String(r).slice(0,300)).slice(0,6);
- if(old&&!tests.length)tests=old.tests;if(!reqs.length)reqs=old?.reqs||['Does what the task asks'];
+let gen=0;
+async function build(task,team,talk,picks,note){
+ const isDemo=demo;
+ // clear results of an earlier build of the same discussion
+ document.querySelectorAll('.card[data-build]').forEach(c=>c.remove());const id=++gen;
+ const mk=(...a)=>{const p=card(...a);p.parentNode.dataset.build=id;return p};
+ const human=`The human decided the following, and it overrides the models.\nChosen options:\n${picks?fence('options the human chose',picks):'none'}\nHuman instructions: ${note||'none'}\n`;
+ const b=pick(['claude'],team),t=judgeFor(b,team),selfNote=t===b?' It is also the builder, so treat this as weak evidence.':'';
+ status('Writing the tests first');
+ const q=mk('@: tests, written before the build',colors[t],660,660,nameOf(t));let plan=null;
+ try{const a=await ask(t,'plan',`${GUARD}Task: ${task}\n${human}\nYou are the tester. Before anyone builds it, define what done means for one small web page. Test behaviour a user would notice, including edge cases. Do not test styling.\nReply with only JSON:\n{"requirements":["3 to 6 short, checkable requirements"],"tests":[{"name":"adds one","steps":[["click","add"],["is","count","1"]]}]}\nUp to 5 tests, each starting from a fresh page. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens.`);plan=json(a.text,'{','}');retitle(q,a.by);}
+ catch(e){if(ctl.signal.aborted){q.textContent='Stopped.';throw e;}q.textContent='Failed: '+e.message;}
+ const tests=cleanTests(plan?.tests),reqs=(Array.isArray(plan?.requirements)?plan.requirements:[]).map(r=>String(r).slice(0,300)).slice(0,6);if(!reqs.length)reqs.push('Does what the task asks');
  q.textContent=`Requirements\n${reqs.map((r,i)=>`${i+1}. ${r}`).join('\n')}\n\nTests\n${tests.map(x=>`${x.name}: ${x.steps.map(s=>s.join(' ')).join(', ')}`).join('\n')||'None usable, so only the load check will run.'}`;
- status('Building');const id0=modelId(b);
- const r=card('Checks, really run',colors.app,grid),c=card('Code by @',colors[b],grid,nameOf(b));r.textContent='Waiting for the build…';c.classList.add('code');
+ status('Building');const id0=demo?'':modelId(b);
+ const c=mk('@: build',colors[b],20,980,nameOf(b)),r=mk('Level 1: checks (run for real)',colors.app,340,980);r.textContent='Waiting for the build…';c.classList.add('code');c.parentNode.scrollIntoView({block:'center'});
  let done;
- const ask1=old?`Task: ${task}\n${human}Improve the current version below. Change only what is needed and keep the rest working.\n${fence('current version',old.code,60000)}\n`:`Task: ${task}\n${talk}\n${human}Build a small working version.\n`;
- try{done=await buildAndFix(b,ask1,`${task}\n${human}`,tests,(m,code,run)=>{status(m);if(code)c.textContent=code;if(run)showRun(r,run);});}
+ try{done=await buildAndFix(b,`Task: ${task}\n${talk}\n${human}Build a small working version.\n`,task,tests,(m,code,run)=>{status(m);if(code)c.textContent=code;if(run)showRun(r,run);});}
  catch(e){c.textContent=ctl.signal.aborted?'Stopped.':'Failed: '+e.message;r.textContent='Nothing to run.';throw e;}
  c.textContent=done.code;retitle(c,done.by);showRun(r,done.run,`Best version after ${done.fixes} fix${done.fixes===1?'':'es'}. ${done.note||''}`);
- const v=card('Second opinion from @',colors[t],grid,nameOf(t));let res=null,judge=nameOf(t);
- if(!done.run.all)v.textContent='Skipped. The build still fails its checks, so an AI opinion adds nothing.';
+ const p=mk(demo?'Sample counter, not your request':'Try it (sandboxed)',colors.app,660,980);p.textContent='';
+ const dl=el('a',{textContent:'Download the file',download:'build.html',href:URL.createObjectURL(new Blob([done.code],{type:'text/html'}))});
+ p.append(box(done.code,[]),'\n',dl,'. The downloaded copy runs outside the sandbox, so read it first.');
+ const v=mk('Level 2: judged by @',colors[t],980,980,nameOf(t));
+ if(!done.run.all)v.textContent='Skipped. The build still fails its checks, so an AI opinion adds nothing. Change your instructions and build again.';
  else{
-  status('Getting a second opinion');let err='The judge gave no readable verdict.';
-  try{res=await judgeBuild(t,task+'\n'+human,reqs,done.code,done.run,by=>{judge=by||judge;retitle(v,by)})}catch(e){if(ctl.signal.aborted){v.textContent='Stopped.';throw e;}err='Failed: '+e.message;}
-  v.textContent=res?'AI opinion, not verified.\n':err;if(res)showJudge(v,res,selfNote);
+  status('Judging');let res=null,err='The judge gave no readable verdict.';
+  try{res=await judgeBuild(t,task,reqs,done.code,done.run,by=>retitle(v,by))}catch(e){if(ctl.signal.aborted){v.textContent='Stopped.';throw e;}err='Failed: '+e.message;}
+  v.textContent=res?'':err;if(res)showJudge(v,res,selfNote);
  }
- if(!old)compareCard(job,grid,{b,t,id0,tests,done});
- const ver={n,change,tests,reqs,res,judge,proof,...done};job.versions.push(ver);showVersion(job,ver);status('Done');
- }catch(e){
-  // Keep the last good version on screen if this one was stopped or failed.
-  if(job.versions.length)showVersion(job,job.versions.at(-1),`Version ${n} was not finished: ${ctl.signal.aborted?'you stopped it':e.message}. `);
-  else{$('verdict').textContent='The build did not finish';$('next').textContent=(ctl.signal.aborted?'You stopped it':e.message.replace(/^./,x=>x.toUpperCase()))+'. Click Build with my choices to try again.';proof.open=true;}
-  throw e;
+ const k=mk('Was the team worth it?',colors.app,20,1300);k.textContent='';
+ if(team.length<2)k.textContent='Add a second model to compare a team with a single model.';
+ else{
+  const btn=el('button',{textContent:'Compare with one model alone'});
+  k.append(`${nameOf(b)} builds the same task without the discussion or your choices, and passes the same tests. Up to ${MAX_FIXES+3} more model calls.\n`,btn);
+  btn.onclick=()=>{if($('run').disabled)return;work(async()=>{
+   btn.disabled=true;demo=isDemo;const plan=OR.free;k.textContent='Building without the team…';
+   const solo=await buildAndFix(b,`Task: ${task}\nBuild a small working version.\n`,task,tests,m=>status('Single model: '+m));
+   if(OR.free!==plan||(!demo&&id0!==modelId(b)))return k.textContent='Not a fair comparison: your plan changed, so the two builds came from different models. Build again, then compare.';
+   status('Comparing');const d=await decide(t,task,done,solo);
+   k.textContent=`${{team:'The team did better',single:'The single model did better',tie:'Tie',none:'No verdict'}[d.win]}. ${d.why}.\nTeam: ${done.run.passed} of ${done.run.total} checks, ${done.fixes} fixes.\nSingle: ${solo.run.passed} of ${solo.run.total} checks, ${solo.fixes} fixes.\nOne run is an anecdote. Use the benchmark for evidence.`;
+   status('Done');}).then(()=>{if(btn.isConnected||/^Building/.test(k.textContent))k.textContent='Comparison did not finish.'})};
  }
+ status('Done');
 }
-// The answer first: one line on whether it works, one on what to do next, then the tool itself.
-function showVersion(job,v,before=''){
- const {run,res}=v,wrong=(res||[]).filter(x=>x.pass===false),failed=run.total-run.passed,s=x=>x===1?'':'s';
- $('verdict').textContent=before+(run.total<2&&run.all?'It opens without errors, but there were no usable tests, so nobody has checked that it works.':!run.all?`Not ready. It failed ${failed} of ${run.total} check${s(run.total)}.`:!wrong.length?`It works. It passed all ${run.total} checks${res&&res.some(x=>x.pass)?`, and ${v.judge} agrees it does what you asked`:''}.`:`It passed all ${run.total} checks, but ${v.judge} thinks ${wrong.length} thing${s(wrong.length)} still need${wrong.length===1?'s':''} work.`);
- $('next').textContent=!run.all?'Next: let the builder try again, or describe the problem in your own words below.':wrong.length?'Next: try it yourself. If you agree with the second opinion, ask for the fix.':'Next: try it below, then download it or ask for a change.';
- const acts=el('div',{className:'acts'}),get=el('a',{className:'get',textContent:'Download',download:`version-${v.n}.html`,href:URL.createObjectURL(new Blob([v.code],{type:'text/html'}))});
- const improve=(request,findings)=>{if($('run').disabled)return;work(()=>build(job,{from:v,request,findings}));};
- acts.append(get);
- if(!run.all)acts.append(el('button',{textContent:'Try to fix it',onclick:()=>improve('',report(run))}));
- else if(wrong.length)acts.append(el('button',{textContent:'Ask for the fix',onclick:()=>improve('',wrong.map(x=>`${x.req}: ${x.why}`).join('\n'))}));
- if(job.versions.length>1)for(const o of job.versions){const w=el('button',{className:'plainb',textContent:`Version ${o.n}${o.run.all?'':' (failing)'}`,onclick:()=>{if(!$('run').disabled)showVersion(job,o)}});w.setAttribute('aria-pressed',o===v);acts.append(w);}
- const say=el('textarea',{placeholder:'For example: make the buttons bigger'}),lab=el('label',{textContent:'Ask for a change'}),send=el('button',{textContent:`Make version ${job.versions.length+1}`,onclick:()=>say.value.trim()?improve(say.value.trim()):say.focus()}),row=el('div',{className:'change'});
- lab.append(say);row.append(lab,send);
- $('show').replaceChildren(box(v.code,[]),acts,row,v.proof,el('p',{className:'tag',textContent:'The preview is locked away from your sign-in and the internet. A downloaded copy is not, so read the code before you open it.'}));
-}
-function compareCard(job,grid,{b,t,id0,tests,done}){
- const {task,team}=job,k=card('Was the team worth it?',colors.app,grid);k.textContent='';
- if(team.length<2)return k.textContent='Add a second model to compare a team with a single model.';
- const btn=el('button',{textContent:'Compare with one model alone'});
- k.append(`${nameOf(b)} builds the same task without the discussion or your choices, and takes the same tests. Up to ${MAX_FIXES+3} more model calls.\n`,btn);
- btn.onclick=()=>{if($('run').disabled)return;work(async()=>{
-  btn.disabled=true;const plan=OR.free;k.textContent='Building without the team…';
-  const solo=await buildAndFix(b,`Task: ${task}\nBuild a small working version.\n`,task,tests,m=>status('Single model: '+m));
-  if(OR.free!==plan||id0!==modelId(b))return k.textContent='Not a fair comparison: your plan or team changed, so the two builds came from different models. Build again, then compare.';
-  status('Comparing');const d=await decide(t,task,done,solo);
-  k.textContent=`${{team:'The team did better',single:'The single model did better',tie:'Tie',none:'No verdict'}[d.win]}. ${d.why}.\nTeam: ${done.run.passed} of ${done.run.total} checks, ${done.fixes} fixes.\nSingle: ${solo.run.passed} of ${solo.run.total} checks, ${solo.fixes} fixes.\nOne run is an anecdote. Use the benchmark under Advanced for evidence.`;
-  status('Done');}).then(()=>{if(/^Building/.test(k.textContent))k.textContent='Comparison did not finish.'})};
-}
-// The human marks verdicts that are wrong. Totals stay in this browser.
+// Level 3: the human marks verdicts that are wrong. Totals stay in this browser.
 function showJudge(out,res,selfNote){
  const load=()=>{try{return JSON.parse(localStorage.canvasJudge)||{n:0,wrong:0}}catch{return{n:0,wrong:0}}},save=o=>{try{localStorage.canvasJudge=JSON.stringify(o)}catch{}};
  const total=el('div'),given=res.filter(r=>r.pass!==null).length;
@@ -637,8 +526,8 @@ function showJudge(out,res,selfNote){
   out.append(el('div',{className:r.pass?'ok':'bad',textContent:`${r.pass===null?'No verdict':r.pass?'Pass':'Fail'}: ${r.req}`}),el('div',{textContent:r.why}));
   if(r.pass!==null){const l=el('label'),c=el('input',{type:'checkbox'});c.onchange=()=>{const o=load();o.wrong=Math.max(0,o.wrong+(c.checked?1:-1));save(o);tell(o)};l.append(c,' This verdict is wrong\n');out.append(l);}
  }
- const tell=o=>total.textContent=`You have the last word: AI judges have given ${o.n} verdicts in this browser, and you marked ${o.wrong} wrong.`+selfNote;
- const o=load();o.n+=given;save(o);tell(o);out.append(total);
+ const tell=o=>total.textContent=`Level 3, you: the judge has given ${o.n} verdicts in this browser and you marked ${o.wrong} wrong.`+selfNote;
+ const o=load();if(!demo){o.n+=given;save(o);}tell(o);out.append(total);
 }
 
 /* ---------- 8. Benchmark: fixed tasks with hand-written tests ---------- */
@@ -657,62 +546,57 @@ const BENCH=[
 let rows=[];
 function cost(){
  const n=+$('bn').value,t=checked().filter(m=>live.includes(m)).length;
- $('bcost').textContent=t<2?'Needs at least two connected models in the team.':`${n*(2*t+2)} to ${n*(2*t+4+2*MAX_FIXES)} model calls. ${OR.key&&OR.free?`On the free plan each one uses up a free request${OR.left===null?'':`, and you have ${OR.left} left today`}.`:'They are billed to you, so set a spending limit first.'}`;
+ $('bcost').textContent=t<2?'Needs at least two connected models.':`${n*(2*t+2)} to ${n*(2*t+4+2*MAX_FIXES)} model calls. ${OR.key&&OR.free?`On the free plan each one uses up a free request${OR.left===null?'':`, and you have ${OR.left} left today`}.`:'They are billed to you, so set a spending limit first.'}`;
 }
-$('bench').onclick=()=>{benching=true;work(async()=>{
- calls=0;spent=0;status('Starting');await freshPlan();const plan=OR.free,team=checked().filter(m=>live.includes(m));if(team.length<2)return cost();
+$('bench').onclick=()=>work(async()=>{
+ demo=false;calls=0;status('Starting');await freshPlan();const plan=OR.free,team=checked().filter(m=>live.includes(m));if(team.length<2)return cost();
  const body=$('btable').tBodies[0];body.textContent='';rows=[];$('btable').hidden=false;$('bsave').hidden=true;$('bsum').textContent='';
- const b=pick(['claude'],team),j=judgeFor(b,team),strong=$('bv').value==='strong',one=strong?'solo':b;
- OR.solo=OR.def.popular.claude;if(strong&&!(OR.solo&&(keyFor(OR.solo)||(OR.key&&!OR.free))))return $('bcost').textContent='Comparing with Claude needs credit on OpenRouter or your own Anthropic key.';
- const usd=v=>v?`, $${v.toFixed(4)}`:'';
+ const b=pick(['claude'],team),j=judgeFor(b,team);
  try{for(const q of BENCH.slice(0,+$('bn').value)){
   const tr=body.insertRow();for(const v of [q.name,'…','…','…',''])tr.insertCell().textContent=v;
   if(OR.free!==plan)throw Error('your plan changed, so the benchmark stopped');
-  const row={task:q.name,builder:modelId(b),single:modelId(one),judge:modelId(j),team:team.map(modelId)};
+  const row={task:q.name,builder:modelId(b),judge:modelId(j),team:team.map(modelId)};
   try{
-   const s0=spent;status(`${q.name}: discussion`);
+   status(`${q.name}: discussion`);
    const say=async(kind,make)=>{const got=(await Promise.all(team.map(async m=>{try{return[m,(await ask(m,kind,make(m))).text]}catch(e){if(ctl.signal.aborted)throw e;return[m,'']}}))).filter(r=>r[1]);if(got.length<2)throw Error(`only ${got.length} model replied in the discussion`);return got;};
    const ideas=await say('idea',m=>ideaP(q.task,m)),crit=await say('critique',m=>critP(q.task,m,ideas));
    const T=await buildAndFix(b,`Task: ${q.task}\n${join(ideas)}\n${join(crit)}\nWeigh the ideas and critiques, settle the disagreements yourself, then build a small working version.\n`,q.task,q.tests,m=>status(`${q.name}, team: ${m}`));
-   tr.cells[1].textContent=`${T.run.passed}/${T.run.total}, ${T.fixes} fixes${usd(spent-s0)}`;const s1=spent;
-   const S=await buildAndFix(one,`Task: ${q.task}\nBuild a small working version.\n`,q.task,q.tests,m=>status(`${q.name}, single: ${m}`));
-   tr.cells[2].textContent=`${S.run.passed}/${S.run.total}, ${S.fixes} fixes${usd(spent-s1)}`;Object.assign(row,{teamCost:s1-s0,singleCost:spent-s1});
+   tr.cells[1].textContent=`${T.run.passed}/${T.run.total}, ${T.fixes} fixes`;
+   const S=await buildAndFix(b,`Task: ${q.task}\nBuild a small working version.\n`,q.task,q.tests,m=>status(`${q.name}, single: ${m}`));
+   tr.cells[2].textContent=`${S.run.passed}/${S.run.total}, ${S.fixes} fixes`;
    if(OR.free!==plan)throw Error('Your credit ran out during this task, so the two sides used different models');
    status(`${q.name}: deciding`);const d=await decide(j,q.task,T,S);
    tr.cells[3].textContent=d.win==='none'?'no verdict':d.win;tr.cells[4].textContent=d.why;
    Object.assign(row,{win:d.win,why:d.why,teamAll:T.run.all,singleAll:S.run.all,teamChecks:T.run,singleChecks:S.run,teamFixes:T.fixes,singleFixes:S.fixes,teamCode:T.code,singleCode:S.code});rows.push(row);
-  }catch(e){tr.cells[3].textContent=ctl.signal.aborted?'stopped':'error';tr.cells[4].textContent=ctl.signal.aborted?'':e.message;if(ctl.signal.aborted||limitHit)throw e;}
+  }catch(e){tr.cells[3].textContent=ctl.signal.aborted?'stopped':'error';tr.cells[4].textContent=ctl.signal.aborted?'':e.message;if(ctl.signal.aborted)throw e;}
  }}finally{
   const c=w=>rows.filter(r=>r.win===w).length;
-  if(rows.length){const add=k=>rows.reduce((t,r)=>t+(r[k]||0),0),tc=add('teamCost'),sc=add('singleCost');$('bsum').textContent=`Team better ${c('team')}, single better ${c('single')}, tie ${c('tie')}${c('none')?`, no verdict ${c('none')}`:''}, over ${rows.length} tasks. Passed every check: team ${rows.filter(r=>r.teamAll).length}, single ${rows.filter(r=>r.singleAll).length}. ${tc+sc?`Cost: team $${tc.toFixed(3)}, single $${sc.toFixed(3)}. `:''}A gap of one or two tasks is noise. Repeat the run before trusting it.`;$('bsave').hidden=false;}
+  if(rows.length){$('bsum').textContent=`Team better ${c('team')}, single better ${c('single')}, tie ${c('tie')}${c('none')?`, no verdict ${c('none')}`:''}, over ${rows.length} tasks. Passed every check: team ${rows.filter(r=>r.teamAll).length}, single ${rows.filter(r=>r.singleAll).length}. A gap of one or two tasks is noise. Repeat the run before trusting it.`;$('bsave').hidden=false;}
  }
  status('Benchmark done');
-}).finally(()=>benching=false)};
+});
 $('bsave').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(rows,null,1)],{type:'application/json'}));el('a',{href:u,download:'canvas-benchmark.json'}).click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+
+/* ---------- 9. Demo replies: a sample counter whose first build has a real bug, so the fix loop has work to do ---------- */
+function DEMO(kind,n){
+ const page=dec=>`<!doctype html><html><body style="font:20px system-ui;text-align:center"><p data-testid="count">0</p><button data-testid="dec">Less</button> <button data-testid="inc">More</button><script>let n=0;const q=i=>document.querySelector('[data-testid='+i+']'),s=()=>q('count').textContent=n;q('inc').onclick=()=>{n++;s()};q('dec').onclick=()=>{${dec};s()}<\/script></body></html>`;
+ return{idea:`[DEMO, ${n} was not called] One number, two buttons, stop at zero.`,critique:`[DEMO, ${n} was not called] The stop at zero is easy to forget. Test it by pressing Less first.`,
+ disagree:'[{"topic":"At zero","a":"Ignore the press","b":"Disable the button","tradeoff":"simpler vs clearer"}]',
+ plan:'{"requirements":["Counts up and down","Never goes below zero"],"tests":[{"name":"counts up","steps":[["click","inc"],["click","inc"],["is","count","2"]]},{"name":"stops at zero","steps":[["click","dec"],["is","count","0"]]}]}',
+ build:page('n--'),fix:page('n=Math.max(0,n-1)'),judge:'[{"n":1,"pass":true,"why":"DEMO: both buttons change the number"},{"n":2,"pass":true,"why":"DEMO: uses Math.max(0, n-1)"}]',
+ compare:'{"winner":"tie","reason":"DEMO: both pages behave the same"}'}[kind];
+}
 
 /* ---------- 10. Setup ---------- */
 for(let i=1;i<=BENCH.length;i++)$('bn').append(el('option',{value:i,textContent:i,selected:i===3}));
-const HOME={claude:'anthropic',chatgpt:'openai',gemini:'google'};
-for(const n in NICE){
- const k=el('input',{type:'password',placeholder:NICE[n]+' API key',autocomplete:'off'});k.setAttribute('aria-label',NICE[n]+' API key');$('keybox').append(k);
- k.oninput=()=>{
-  keys[n]=k.value.trim();
-  // Make sure a key you enter is used: put that company's default model in its usual role if it is not in the team yet.
-  for(const i of [0,1]){
-   if(keys[n]&&OR.def.popular[n]&&!SLOTS.some(x=>keyFor(OR.pick[i][x])===keys[n])){OR.pick[i][n]=OR.def.popular[n];OR.team[i]='own';}
-   if(!keys[n]&&i)for(const x of SLOTS)if(company(OR.pick[1][x])===HOME[n]&&!isFree(OR.pick[1][x]))OR.pick[1][x]=OR.def.free[x];
-  }
-  refresh();
- };
+for(const n in M){
+ const l=el('label'),c=el('input',{type:'checkbox',value:n,checked:true}),k=el('input',{type:'password',placeholder:NICE[n]+' API key',autocomplete:'off'});k.setAttribute('aria-label',n+' API key');
+ c.onchange=cost;k.oninput=()=>{keys[n]=k.value.trim();refresh()};l.append(c,el('span',{id:'n-'+n,textContent:NICE[n]}));$('picks').append(l);$('keybox').append(k);
 }
-$('team').onchange=()=>{useTeam(planNo(),$('team').value);remember();refresh();};
-$('all').onclick=()=>{showAll=!showAll;drawTeam();};
 $('bn').onchange=cost;$('login').onclick=()=>{store.set('go','');login()};$('logout').onclick=logout;$('recheck').onclick=()=>connect();$('plan').onchange=()=>{OR.free=$('plan').value==='free'||!OR.paid;refresh()};
 for(const i of ['x1','x2','x3'])$(i).oninput=()=>{ // the example in the opening screen
  const total=Math.round(+$('x1').value*(100+ +$('x2').value)),n=+$('x3').value,ok=total>=0&&Number.isInteger(n)&&n>0,each=Math.ceil(total/n);
  $('x4').textContent=ok?(each/100).toFixed(2):'–';$('x5').textContent=ok?`each, ${((each*n-total)/100).toFixed(2)} extra`:'Enter a bill and at least one person';
 };
-const adv=()=>{if(location.hash==='#advanced'){$('advanced').hidden=false;$('advanced').scrollIntoView();}};addEventListener('hashchange',adv);adv();
-document.querySelector('a[href="#advanced"]').addEventListener('click',()=>{$('advanced').hidden=false;});
-refresh();loadModels().then(refresh).then(start);
+refresh();start();
 </script></body></html>
