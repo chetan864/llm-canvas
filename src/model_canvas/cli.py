@@ -72,3 +72,7 @@ def main(argv=None):
     t.set_defaults(fn=test_links)
     a = p.parse_args(argv)
     return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
