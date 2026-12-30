@@ -101,7 +101,7 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 <div class="youpick">You: round up, show the extra</div>
 <div class="toy"><h3>Bill splitter</h3><div class="in"><label>Bill<input id="x1" type="number" min="0" value="100"></label><label>Tip %<input id="x2" type="number" min="0" value="10"></label><label>People<input id="x3" type="number" min="1" step="1" value="3"></label></div><div class="sum"><output id="x4" for="x1 x2 x3">36.67</output><span id="x5">each, 0.01 extra</span></div></div>
 <p class="cap">An example we wrote. The calculator works, so try it.</p></div></main></div>
-<section id="space" hidden><div class="bar"><h2>Discussion</h2><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div><div id="hand" hidden><h3>Your free accounts do the work</h3><p>For each line: press the button, paste into the new tab and send. Then copy the reply and paste it back here. You need to be signed in to each site.</p><ol id="todo"></ol></div><div id="board"></div></section>
+<section id="space" hidden><div class="bar"><h2>Discussion</h2><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div><div id="hand" hidden><h3>Your turn</h3><p>The AIs can't start by themselves on free accounts, so nothing happens until you do this. For each box: press the button, paste into the new tab and send. Then copy the reply and paste it back here.</p><ol id="todo"></ol></div><div id="board"></div></section>
 <section class="how wrap" id="how"><h2>How Priya splits a restaurant bill</h2><ol>
 <li><h3>She says what she wants</h3><p>Priya types "a bill splitter" and clicks Start discussion.</p></li>
 <li><h3>She carries the prompts</h3><p>For each model, she presses the button, pastes into her free Claude, ChatGPT or Gemini, and pastes the reply back. Each one suggests an approach.</p></li>
@@ -428,7 +428,8 @@ const critP=(task,m,ideas)=>`${GUARD}Task: ${task}\n${join(ideas)}\nYou are the 
 
 /* ---------- 7. Canvas ---------- */
 function card(title,color,x,y,who=''){
- const d=el('div',{className:'card'}),h=el('b',{textContent:title.replace('@',who)}),p=el('pre',{className:'wait',textContent:'Waiting…'});
+ const m=Object.keys(M).find(k=>colors[k]===color),mine=m&&!demo&&OR.free&&!keys[m]; // this one needs the visitor
+ const d=el('div',{className:'card'}),h=el('b',{textContent:title.replace('@',who)}),p=el('pre',{className:mine?'':'wait',textContent:mine?`Your turn: press the yellow ${NICE[m]} button above, then paste the reply. Nothing happens until you do.`:'Thinking…'});
  new MutationObserver((_,o)=>{p.classList.remove('wait');o.disconnect()}).observe(p,{childList:true});
  // y names a row. A new row starts just below everything already on the board.
  const all=[...$('board').children],same=all.find(c=>c.dataset.row==y),top=same?same.dataset.top:Math.max(-8,...all.map(c=>c.offsetTop+c.offsetHeight))+28;
