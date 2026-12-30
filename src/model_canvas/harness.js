@@ -13,8 +13,8 @@ function harness(nonce,steps){ // runs inside the sandbox, before the build's ow
    e=get(id);
    if(op==='gone'){if(!shown(e)||(v&&!text(e).toLowerCase().includes(v.toLowerCase())))return;last=`"${id}" still shows "${v||text(e).slice(0,80)}"`;}
    else if(!e)last=`no element with data-testid="${id}"`;
-   else if(op==='see'){if(shown(e)&&text(e).toLowerCase().includes(v.toLowerCase()))return;last=`"${id}" should contain "${v}" but shows "${text(e).slice(0,80)}"`;}
-   else if(op==='is'){if(shown(e)&&text(e)===v.trim())return;last=`"${id}" should be exactly "${v}" but shows "${text(e).slice(0,80)}"`;}
+   else if(op==='see'){if(shown(e)&&text(e).toLowerCase().includes(v.toLowerCase()))return;last=`"${id}" should contain "${v}" but shows "${text(e).slice(0,80)}"${shown(e)?'':', and it is hidden'}`;}
+   else if(op==='is'){if(shown(e)&&text(e)===v.trim())return;last=`"${id}" should be exactly "${v}" but shows "${text(e).slice(0,80)}"${shown(e)?'':', and it is hidden'}`;}
    else break;
    await wait(100);
   }

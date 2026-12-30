@@ -263,17 +263,20 @@ async function askOR(n,kind,prompt){
 const LOCAL='';let APPS={};
 async function local(path,body){
  const r=await fetch(path,{method:body?'POST':'GET',signal:body&&!body.stop?ctl.signal:undefined,headers:{'content-type':'application/json','x-team':LOCAL},body:body?JSON.stringify(body):undefined}),j=await r.json().catch(()=>({}));
- if(!r.ok)throw Error(j.error||'the program on your laptop answered '+r.status);return j;
+ if(!r.ok)throw Error(j.error||'the program answered '+r.status);return j;
 }
 async function askLocal(n,prompt){
  const id=hex(),stop=()=>local('stop',{stop:true,id}).catch(()=>{});ctl.signal.addEventListener('abort',stop,{once:true});
- try{return{text:(await local('ask',{id,org:n,prompt})).text,cut:false}}
- catch(e){if(ctl.signal.aborted)throw e;if(e instanceof TypeError)throw Error('the program on your laptop has stopped. Start it again, then reload this page');throw e;}
+ let lost=0;
+ try{await local('ask',{id,org:n,prompt});
+  for(;;)try{const r=await local('reply',{id});lost=0;if(r.text!==undefined)return{text:r.text,cut:false}} // asked again and again, because a long wait can be cut off on the way
+  catch(e){if(ctl.signal.aborted||!(e instanceof TypeError)||++lost>4)throw e;await new Promise(r=>setTimeout(r,1500))}}
+ catch(e){if(ctl.signal.aborted)throw e;if(e instanceof TypeError)throw Error('the program has stopped. Start it again, then reload this page');throw e;}
  finally{ctl.signal.removeEventListener('abort',stop)}
 }
 async function looks(){
  for(const x of document.querySelectorAll('.plans,.more,nav a,#login,#byhand,#need'))x.id==='need'||x.id==='login'||x.id==='byhand'?x.style.display='none':x.remove();
- document.querySelector('.hero h1 span').textContent='Your own plans.';$('run').textContent='Start the team';$('apps').hidden=false;say('Runs on your laptop with your own accounts. Looking for the three apps…');
+ document.querySelector('.hero h1 span').textContent='Your own plans.';$('run').textContent='Start the team';$('apps').hidden=false;say('Runs with your own accounts. Looking for the three apps…');
  try{APPS=await local('apps')}catch(e){return say('The apps could not be checked: '+e.message)}
  $('applist').replaceChildren(...Object.keys(NICE).map(n=>{const a=APPS[n],l=el('li');l.style.setProperty('--c',colors[n]);l.append(el('b',{textContent:NICE[n]}),a.ready?' Ready':a.found?' Installed, but not signed in. In a terminal, run ':' Not installed. ');if(!a.ready)l.append(el('code',{textContent:a.found?a.login:a.install}),a.note&&!a.found?' '+a.note:'');return l;}));
  const k=Object.values(APPS).filter(a=>a.ready).length;say(k===3?'All three are ready. They use your own plans, so there is no extra charge per run.':`${k} of 3 ready. A job given to one that isn't ready is done by copy and paste.`);refresh();
@@ -333,8 +336,8 @@ function harness(nonce,steps){ // runs inside the sandbox, before the build's ow
    e=get(id);
    if(op==='gone'){if(!shown(e)||(v&&!text(e).toLowerCase().includes(v.toLowerCase())))return;last=`"${id}" still shows "${v||text(e).slice(0,80)}"`;}
    else if(!e)last=`no element with data-testid="${id}"`;
-   else if(op==='see'){if(shown(e)&&text(e).toLowerCase().includes(v.toLowerCase()))return;last=`"${id}" should contain "${v}" but shows "${text(e).slice(0,80)}"`;}
-   else if(op==='is'){if(shown(e)&&text(e)===v.trim())return;last=`"${id}" should be exactly "${v}" but shows "${text(e).slice(0,80)}"`;}
+   else if(op==='see'){if(shown(e)&&text(e).toLowerCase().includes(v.toLowerCase()))return;last=`"${id}" should contain "${v}" but shows "${text(e).slice(0,80)}"${shown(e)?'':', and it is hidden'}`;}
+   else if(op==='is'){if(shown(e)&&text(e)===v.trim())return;last=`"${id}" should be exactly "${v}" but shows "${text(e).slice(0,80)}"${shown(e)?'':', and it is hidden'}`;}
    else break;
    await wait(100);
   }
@@ -376,11 +379,20 @@ function runOne(html,steps){
  });
 }
 // Level 1: hard checks, no AI. Every test gets a fresh copy of the page.
+// Browsers stop drawing a page in a hidden tab, and then a working app looks broken. A tiny page with a known answer shows whether checks can be trusted now.
+async function steady(){
+ for(let first=true;;first=false){
+  ctl.signal.throwIfAborted();
+  if(!document.hidden&&!(await runOne('<p data-testid="a">hi</p>',[['is','a','hi']])).fail){if(!first){document.title=steady.title;status('Running the software and its checks');}return first;}
+  if(first){steady.title=document.title;document.title='Open this tab to test';status('Keep this tab in front, so the software can be tested');}
+  try{await pause(.7)}catch(e){document.title=steady.title;throw e;}
+ }
+}
 async function runTests(html,tests){
  const out=[];
  for(const t of [{name:'Loads without errors',steps:[]},...tests]){
   ctl.signal.throwIfAborted();
-  const go=async()=>{const r=await runOne(html,t.steps);return[r.fail,...r.errs].filter(Boolean).join('; ')};let why=await go();if(why){ctl.signal.throwIfAborted();why=await go();} // a browser hiccup is not a bug, so a check has to fail twice
+  const go=async()=>{const r=await runOne(html,t.steps);return[r.fail,...r.errs].filter(Boolean).join('; ')};await steady();let why=await go();for(let n=0;why&&n<9;n++){ctl.signal.throwIfAborted();const ok=await steady();why=await go();if(ok)break;} // a browser hiccup is not a bug, so a check has to fail twice, in a browser that is known to be measuring
   out.push({name:t.name,ok:!why,why});
  }
  return{results:out,passed:out.filter(r=>r.ok).length,total:out.length,all:out.every(r=>r.ok)};
@@ -439,7 +451,7 @@ async function develop(task,sample){
  // 3. Tests first, then the build
  phase(2);
  for(let i=0;i<2&&!job.tests?.length;i++){
-  const r=await ask1('tester','plan',`${intro('tester',task)}${spec()}Before ⟦B⟧ builds, write the checks that decide whether the software follows the architecture. Test what a user would notice, including edge cases. Do not test styling or saved data.\nReply with only JSON: {"message":"one sentence to ⟦B⟧","tests":[{"name":"R1 adds one","steps":[["click","add"],["is","count","1"]]}]}\n3 to 6 tests, each starting from a fresh page. Name the requirement each one covers. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens. Work out every expected value carefully.`),v=json(r.text,'{','}');
+  const r=await ask1('tester','plan',`${intro('tester',task)}${spec()}Before ⟦B⟧ builds, write the checks that decide whether the software follows the architecture. Test what a user would notice, including edge cases. Do not test styling or saved data. A check can only read the visible text of an element, or the value of a field. It can't see colours, classes, attributes or which button is selected.\nReply with only JSON: {"message":"one sentence to ⟦B⟧","tests":[{"name":"R1 adds one","steps":[["click","add"],["is","count","1"]]}]}\n3 to 6 tests, each starting from a fresh page. Name the requirement each one covers. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens. Work out every expected value carefully.`),v=json(r.text,'{','}');
   job.tests=cleanTests(v?.tests);job.planSaid=str(v?.message);
  }
  post1('tester','builder',`${job.planSaid||'These are the checks I will run.'}\n\n${job.tests.map(t=>`- ${t.name}`).join('\n')||'- It opens without errors. I could not write more checks.'}`,'Test plan');
@@ -488,20 +500,24 @@ async function tryBuild(r,isNew){
  return run;
 }
 async function makeItPass(spec){
- let asked=false;
+ let asked=0,stuck='';
+ const fails=()=>job.best.run.results.filter(x=>!x.ok).map(x=>x.name+x.why).join('|');
+ // The tester looks again at its own checks, and corrects one that is wrong.
+ const settle=async q=>{
+  asked++;post1('builder','tester',q,'Question');
+  const s=await ask1('tester','settle',`${intro('tester',job.task)}${spec()}${fence('your checks',JSON.stringify(job.tests),8000)}\n${fence('check results',report(job.best.run),4000)}\n${fence('question from ⟦B⟧',q)}\nAnswer ⟦B⟧. Change a check only if it really contradicts the architecture or can't be measured, never just to make it pass. A check can only read the visible text of an element, or the value of a field. It can't see colours, classes, attributes or which button is selected, so replace such a check with one on visible text, or leave it out.\nReply with only JSON: {"answer":"under 60 words","tests":null} or, if a check was wrong, "tests" with the full corrected list in the same format, each check keeping its name. If you agree that a check is wrong, you must send the corrected list, because saying so changes nothing.`),v=json(s.text,'{','}'),t=cleanTests(v?.tests);
+  post1('tester','builder',str(v?.answer)||'The check stands. Please follow the architecture.','Answer',q);job.qa.push({from:'builder',to:'tester',q,a:str(v?.answer)||'The check stands.'});
+  const all=t.length>=Math.min(3,job.tests.length)?t:job.tests.map(x=>t.find(y=>y.name===x.name)||(t.length===1&&job.tests.length===1?t[0]:x)); // it may send only the checks it changed
+  if(JSON.stringify(all)!==JSON.stringify(job.tests)){job.tests=all;note('⟦T⟧ corrected its checks.');const run=await runTests(job.best.code,job.tests);job.rounds.push({run});job.best={code:job.best.code,run};post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks run again: ${run.passed} of ${run.total} passed`);}
+ };
  for(let i=0;i<MAX_FIXES&&!job.best.run.all;i++){
-  const why=`⟦T⟧ ran the checks and some failed:\n${fence('check results',report(job.best.run),4000)}\n${asked?'':'If a check contradicts the architecture or expects a wrong value, do not write code. Reply with only: QUESTION: and one short question to ⟦T⟧.\n'}`;
+  const why=`⟦T⟧ ran the checks and some failed:\n${fence('check results',report(job.best.run),4000)}\n${asked>1?'':'If a check contradicts the architecture or expects a wrong value or something that is not visible text, do not write code. Reply with only: QUESTION: and one short question to ⟦T⟧.\n'}`;
   post1('tester','builder',`${job.best.run.total-job.best.run.passed} of ${job.best.run.total} checks failed. Please look at them.`);
   let r;try{r=await ask1('builder','fix',fixPrompt(spec,why));}catch(e){if(ctl.signal.aborted)throw e;note('⟦B⟧ could not fix it: '+e.message);return;}
-  const q=!asked&&!codeOf(r.text)&&r.text.match(/QUESTION:\s*([\s\S]+)/i)?.[1]?.trim().slice(0,500);
-  if(q){ // the builder doubts a check, so the tester settles it
-   asked=true;post1('builder','tester',q,'Question');
-   const s=await ask1('tester','settle',`${intro('tester',job.task)}${spec()}${fence('your checks',JSON.stringify(job.tests),8000)}\n${fence('check results',report(job.best.run),4000)}\n${fence('question from ⟦B⟧',q)}\nAnswer ⟦B⟧. Change a check only if it really contradicts the architecture, never just to make it pass.\nReply with only JSON: {"answer":"under 60 words","tests":null} or, if a check was wrong, "tests" with the full corrected list in the same format.`),v=json(s.text,'{','}'),t=cleanTests(v?.tests);
-   post1('tester','builder',str(v?.answer)||'The check stands. Please follow the architecture.','Answer',q);job.qa.push({from:'builder',to:'tester',q,a:str(v?.answer)||'The check stands.'});
-   if(t.length>=Math.min(3,job.tests.length)){job.tests=t;note('⟦T⟧ corrected its checks.');const run=await runTests(job.best.code,t);job.rounds.push({run});job.best={code:job.best.code,run};post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks run again: ${run.passed} of ${run.total} passed`);}
-   i--;continue;
-  }
-  await tryBuild(r,false);
+  const q=asked<2&&!codeOf(r.text)&&r.text.match(/QUESTION:\s*([\s\S]+)/i)?.[1]?.trim().slice(0,500);
+  if(q){await settle(q);i--;continue;} // the builder doubts a check, so the tester settles it
+  const was=fails();await tryBuild(r,false);
+  if(!job.best.run.all&&fails()===was&&asked<2&&stuck!==was){stuck=was;await settle(noteOf(r.text)||'The same check still fails after my change. Is the check right?');} // no progress, so look at the check too
  }
 }
 
