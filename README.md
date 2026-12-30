@@ -4,6 +4,8 @@ One Google sign-in, three AIs, finished software. Gemini designs it, Claude buil
 Website: https://chetan864.github.io/llm-canvas/
 
 ## How the team works
+This is the usual team. You can give any of the three jobs to Claude, ChatGPT or Gemini, including one company for more than one job.
+
 1. **Architecture.** Gemini writes the design, with numbered requirements.
 2. **Questions.** Claude and ChatGPT read it, say what they understood, and ask Gemini or each other. Every answer is passed on to the whole team.
 3. **Tests, then the build.** ChatGPT writes the checks from the design. Claude builds the software from the design, the answers and the checks.

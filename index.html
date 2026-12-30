@@ -50,7 +50,9 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 .cap{position:absolute;right:0;bottom:0;margin:0;font-size:.88rem;color:#d9d6ff}
 
 /* Workspace */
-#team{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}#team li{background:#efeefc;border-radius:12px;padding:6px 12px;font-size:.92rem;color:#4d4977}#team b{color:#17123f}#team b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}#team i{display:block;font-style:normal;font-size:.82rem}#team i:empty{display:none}
+.askbar{align-items:end}#team{display:flex;flex-wrap:wrap;gap:8px}#team label{font-size:.86rem;color:#4d4977;border-top:3px solid var(--c);padding-top:4px}#team select{display:block;background:#efeefc;color:#17123f;border:0;font-weight:600;padding:7px 9px;margin-top:2px;font-size:1rem}#team i{display:block;font-style:normal;font-size:.8rem;margin-top:3px;max-width:12ch}#team i:empty{display:none}
+#same{flex-basis:100%;margin:0;font-size:.9rem;color:#8a1c12}#ours{background:none;color:#2b1fe0;padding:0;text-decoration:underline;font-size:.92rem}
+#applist{list-style:none;margin:0 0 10px;padding:0}#applist li{margin:6px 0}#applist b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}#applist code{background:#ffffff24;border-radius:6px;padding:2px 7px;overflow-wrap:anywhere}#again{background:#ffffff1f;color:#fff;padding:7px 13px}#apps{flex-basis:100%}
 #sample,#byhand{background:none;color:#fff;padding:0;font-weight:600;text-decoration:underline}
 #need{padding-top:56px;padding-bottom:20px}#need h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;letter-spacing:-.025em}#need p{max-width:70ch}#need .go{display:inline-block}
 #space{border-bottom:1px solid var(--line)}
@@ -93,9 +95,9 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 <div class="top"><nav class="wrap"><div class="brand"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#ff6b4a"/><circle cx="22" cy="8" r="7" fill="#1fcf9a"/><circle cx="15" cy="16" r="7" fill="#ffc51f"/></svg>Model canvas</div>
 <a href="#how">How to use it</a><a href="api.html">API</a><a href="#plans">Plans</a><a href="https://github.com/chetan864/llm-canvas" rel="noopener">GitHub</a><button id="login">Sign in with Google</button><button id="logout" hidden>Sign out</button></nav>
 <main class="hero wrap"><div><h1><span>One sign-in.</span><span>Three AIs.</span><span>Finished software.</span></h1>
-<p class="lead">Say what you need. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions until it works, then hand you the app and its documents.</p>
-<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="An expense tracker for a family trip, with who owes whom"></textarea><div class="askbar"><ul id="team"><li style="--c:#4b95ff"><b>Gemini</b> Architect <i id="n-gemini"></i></li><li style="--c:#ff6b4a"><b>Claude</b> Builder <i id="n-claude"></i></li><li style="--c:#1fcf9a"><b>ChatGPT</b> Tester <i id="n-chatgpt"></i></li></ul><button id="run">Sign in with Google and start</button></div></div>
-<div class="plan"><span id="who">One Google sign-in connects all three, through a service called OpenRouter. Leave out private or company data.</span><button id="sample">Watch a sample run</button><button id="byhand">Use my free accounts, by copy and paste</button><label id="planl" hidden>Use <select id="plan"><option value="0">low-cost versions</option><option value="1">strongest versions</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a></div></div>
+<p class="lead">Say what you need. Gemini designs it, Claude builds it and ChatGPT tests it, or swap their jobs. They ask each other questions until it works, then hand you the app and its documents.</p>
+<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="An expense tracker for a family trip, with who owes whom"></textarea><div class="askbar"><div id="team"><label>Architect<select id="seat-architect"></select><i id="n-architect"></i></label><label>Builder<select id="seat-builder"></select><i id="n-builder"></i></label><label>Tester<select id="seat-tester"></select><i id="n-tester"></i></label></div><button id="run">Sign in with Google and start</button><p id="same" hidden>One company builds and tests its own work, so mistakes are easier to miss.</p><button id="ours" hidden>Use our usual team</button></div></div>
+<div class="plan"><span id="who">One Google sign-in connects all three, through a service called OpenRouter. Leave out private or company data.</span><button id="sample">Watch a sample run</button><button id="byhand">Use my free accounts, by copy and paste</button><div id="apps" hidden><ul id="applist"></ul><button id="again">Check again</button></div><label id="planl" hidden>Use <select id="plan"><option value="0">low-cost versions</option><option value="1">strongest versions</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a></div></div>
 <div class="scene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#ffffff8c" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M22 18C22 40 46 34 46 52"/><path vector-effect="non-scaling-stroke" d="M76 22C76 44 52 36 52 52"/><path vector-effect="non-scaling-stroke" d="M50 52L50 66"/></svg>
 <div class="say s1" style="--c:#4b95ff"><b>Gemini, architect</b><p>Split the bill, and never lose a cent.</p></div><div class="say s2" style="--c:#ff6b4a"><b>Claude, builder</b><p>Gemini, who pays the extra cent?</p></div><div class="say s3" style="--c:#4b95ff"><b>Gemini, architect</b><p>Claude, round up and show it.</p></div>
 <div class="youpick">ChatGPT, tester: 5 of 5. Complete.</div>
@@ -107,7 +109,7 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 <div id="board"><div id="chat" role="log" aria-label="Conversation between the three" tabindex="0"></div><aside id="out"></aside></div></section>
 <dialog id="reader"><button class="quiet">Close</button><h3></h3><div class="text"></div></dialog>
 <section class="how wrap" id="how"><h2>How Priya gets a trip expense app</h2><ol>
-<li><h3>She signs in once</h3><p>Priya types "an expense tracker for our trip" and presses the yellow button. She picks her Google account, and all three AIs are connected.</p></li>
+<li><h3>She signs in once</h3><p>Priya types "an expense tracker for our trip" and presses the yellow button. She picks her Google account, and all three AIs are connected. She keeps our usual team, but could give any job to any of them.</p></li>
 <li><h3>They talk it through</h3><p>Gemini writes the architecture. Claude asks Gemini what to do with odd cents. ChatGPT asks Claude how amounts will be shown. She can read every message.</p></li>
 <li><h3>They build and test</h3><p>Claude builds it. The page runs ChatGPT's checks for real. Two fail, so Claude fixes them. ChatGPT reviews it and marks it complete.</p></li>
 <li><h3>She installs it</h3><p>Priya downloads the app, the architecture, builder and tester documents, and the conversation. A guide shows how to put the app on her laptop and phone.</p></li></ol>
@@ -138,10 +140,11 @@ async function post(url,headers,body){
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error?.message||'HTTP '+r.status);return j;
 }
 // Returns {text, cut}. cut is true when the provider stopped at the length limit.
-async function ask(n,kind,prompt){
+async function ask(n,kind,prompt,j){
  ctl.signal.throwIfAborted();
- if(demo)return{text:DEMO(kind,n),cut:false};
+ if(demo)return{text:DEMO(kind,j),cut:false};
  calls++;
+ if(LOCAL&&!keys[n])return APPS[n]?.ready?askLocal(n,prompt):paste(n,kind,prompt);
  if(OR.hand&&!keys[n])return paste(n,kind,prompt);
  if(!keys[n])return askOR(n,kind,prompt);
  const key=keys[n],model=M[n],max=kind==='build'||kind==='fix'?16000:8000,messages=[{role:'user',content:prompt}];
@@ -222,12 +225,15 @@ function choose(list){
  for(const n in RE)OR.pick=[{...OR.pick[0],[n]:newest(RE[n],.3,4)},{...OR.pick[1],[n]:n==='claude'&&newest(/^anthropic\/claude-sonnet/,5,20)||newest(RE[n],5,20)}];
 }
 const auto=n=>keys[n]||(OR.key&&OR.paid&&OR.pick[OR.lv][n]);
+const ready3=()=>Object.values(SEAT).every(auto);
 function refresh(){
  const on=!!OR.key;
- for(const n of ORDER)$('n-'+n).textContent=keys[n]?'your key':on&&OR.pick[OR.lv][n]?OR.pick[OR.lv][n].name:'';
+ for(const j in SEAT){const n=SEAT[j],s=$('seat-'+j);s.value=n;s.parentNode.style.setProperty('--c',colors[n]);$('n-'+j).textContent=keys[n]?'your key':LOCAL?APPS[n]?(APPS[n].ready?'by itself':'by copy and paste'):'':on&&OR.pick[OR.lv][n]?OR.pick[OR.lv][n].name:'';}
+ $('ours').hidden=Object.keys(OURS).every(j=>SEAT[j]===OURS[j]);$('same').hidden=SEAT.builder!==SEAT.tester;
+ if(LOCAL)return;
  $('login').hidden=on;for(const i of ['planl','recheck','topup','logout'])$(i).hidden=!on;
- $('run').textContent=on||ORDER.every(n=>keys[n])?'Start the team':'Sign in with Google and start';
- if(on)say(OR.note||(OR.paid?`One sign-in, all three connected. A run stops before it passes $${CAP[OR.lv].toFixed(2)}.`:'One sign-in, all three connected. Add credit at OpenRouter so they can work by themselves.'));
+ $('run').textContent=on||ready3()?'Start the team':'Sign in with Google and start';
+ if(on)say(OR.note||(OR.paid?`One sign-in, all of them connected. A run stops before it passes $${CAP[OR.lv].toFixed(2)}.`:'One sign-in, all of them connected. Add credit at OpenRouter so they can work by themselves.'));
 }
 const pause=s=>new Promise((ok,no)=>{const t=setTimeout(ok,s*1000);ctl.signal.addEventListener('abort',()=>{clearTimeout(t);no(ctl.signal.reason)},{once:true})});
 async function askOR(n,kind,prompt){
@@ -253,9 +259,28 @@ async function askOR(n,kind,prompt){
   throw Error(msg);
  }
 }
+/* ---------- 1d. On your own laptop: the official apps of the three companies, signed in with your own accounts ---------- */
+const LOCAL='';let APPS={};
+async function local(path,body){
+ const r=await fetch(path,{method:body?'POST':'GET',signal:body&&!body.stop?ctl.signal:undefined,headers:{'content-type':'application/json','x-team':LOCAL},body:body?JSON.stringify(body):undefined}),j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(j.error||'the program on your laptop answered '+r.status);return j;
+}
+async function askLocal(n,prompt){
+ const id=hex(),stop=()=>local('stop',{stop:true,id}).catch(()=>{});ctl.signal.addEventListener('abort',stop,{once:true});
+ try{return{text:(await local('ask',{id,org:n,prompt})).text,cut:false}}
+ catch(e){if(ctl.signal.aborted)throw e;if(e instanceof TypeError)throw Error('the program on your laptop has stopped. Start it again, then reload this page');throw e;}
+ finally{ctl.signal.removeEventListener('abort',stop)}
+}
+async function looks(){
+ for(const x of document.querySelectorAll('.plans,.more,nav a,#login,#byhand,#need'))x.id==='need'||x.id==='login'||x.id==='byhand'?x.style.display='none':x.remove();
+ document.querySelector('.hero h1 span').textContent='Your own plans.';$('run').textContent='Start the team';$('apps').hidden=false;say('Runs on your laptop with your own accounts. Looking for the three apps…');
+ try{APPS=await local('apps')}catch(e){return say('The apps could not be checked: '+e.message)}
+ $('applist').replaceChildren(...Object.keys(NICE).map(n=>{const a=APPS[n],l=el('li');l.style.setProperty('--c',colors[n]);l.append(el('b',{textContent:NICE[n]}),a.ready?' Ready':a.found?' Installed, but not signed in. In a terminal, run ':' Not installed. ');if(!a.ready)l.append(el('code',{textContent:a.found?a.login:a.install}),a.note&&!a.found?' '+a.note:'');return l;}));
+ const k=Object.values(APPS).filter(a=>a.ready).length;say(k===3?'All three are ready. They use your own plans, so there is no extra charge per run.':`${k} of 3 ready. A job given to one that isn't ready is done by copy and paste.`);refresh();
+}
 /* ---------- 1c. Free accounts: the visitor carries each prompt to Claude, ChatGPT or Gemini and brings the reply back ---------- */
 const SITE={claude:'https://claude.ai/new',chatgpt:'https://chatgpt.com/',gemini:'https://gemini.google.com/app'};
-const DOES={arch:'design the architecture',read:'read the architecture',answer:'answer questions',plan:'write the tests',build:'build the software',fix:'fix the problems',settle:'answer Claude',review:'review the software',docb:'write the builder document',doct:'write the tester document'};
+const DOES={arch:'design the architecture',read:'read the architecture',answer:'answer questions',plan:'write the tests',build:'build the software',fix:'fix the problems',settle:'answer the builder',review:'review the software',docb:'write the builder document',doct:'write the tester document'};
 function copyText(t){ // works at once, before the new tab takes over
  const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
 }
@@ -363,11 +388,16 @@ async function runTests(html,tests){
 const report=r=>r.results.map(x=>`${x.ok?'PASS':'FAIL'} ${x.name}${x.why?': '+x.why:''}`).join('\n');
 
 /* ---------- 4. The team: Gemini designs, Claude builds, ChatGPT tests. They talk to each other by name ---------- */
-const ROLE={gemini:'Architect',claude:'Builder',chatgpt:'Tester'},ORDER=['gemini','claude','chatgpt'];
-const byName=t=>ORDER.find(n=>String(t||'').toLowerCase().includes(NICE[n].toLowerCase())||String(t||'').toLowerCase().includes(ROLE[n].toLowerCase()));
+// Three jobs. Any of the three companies can do any job. OURS is the usual choice.
+const JOBS={architect:'Architect',builder:'Builder',tester:'Tester'},OURS={architect:'gemini',builder:'claude',tester:'chatgpt'},SEAT={...OURS};
+const org=j=>(job&&job.seat||SEAT)[j];
+// The name a teammate goes by. If one company has two jobs, the job is part of the name, so nobody talks to themselves.
+const nm=j=>{const o=org(j);return NICE[o]+(Object.keys(JOBS).filter(k=>org(k)===o).length>1?' the '+JOBS[j]:'')};
+const P=t=>String(t).replace(/⟦([ABT])⟧/g,(_,k)=>nm({A:'architect',B:'builder',T:'tester'}[k]));
+const byName=t=>{t=String(t||'').toLowerCase();return Object.keys(JOBS).find(j=>t.includes(j))||Object.keys(JOBS).find(j=>t.includes(NICE[org(j)].toLowerCase()))};
 const LIMITS='The software is one self-contained web app in a single HTML file. It must work offline on a laptop and on a phone: no server, no network, no external libraries, fonts or images. It may remember data on the device with localStorage, but only inside try/catch, and it must still work when that fails.\n';
 const RULES='Rules: one complete HTML file with all CSS and JavaScript inline, a <title> and a viewport meta tag. Make it clear and pleasant on a phone and a laptop. Do not use the network, external libraries, fonts or images, cookies, eval, or alert/confirm/prompt. Use localStorage only inside try/catch.\n';
-const contract=tests=>tests.length?`ChatGPT will run these checks for real. Put data-testid="<id>" on the matching elements.\nEach step is [action, data-testid, value]. click, type (sets the value), press (a key), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains).\n${JSON.stringify(tests)}\n`:'';
+const contract=tests=>tests.length?`⟦T⟧ will run these checks for real. Put data-testid="<id>" on the matching elements.\nEach step is [action, data-testid, value]. click, type (sets the value), press (a key), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains).\n${JSON.stringify(tests)}\n`:'';
 function codeOf(t){
  const a=t.search(/<!doctype html|<html/i),z=t.toLowerCase().lastIndexOf('</html>');
  if(a>=0)return t.slice(a,z>a?z+7:undefined).replace(/\n```[\s\S]*$/,'');
@@ -376,83 +406,83 @@ function codeOf(t){
 // What was said around the code: a line or two for the conversation.
 const noteOf=t=>{const a=t.search(/```|<!doctype html|<html/i);return(a<0?t:t.slice(0,a)).replace(/^\s*NOTE:\s*/i,'').trim().slice(0,600)};
 const list=v=>Array.isArray(v)?v:[],str=(v,n=600)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'';
-const intro=(n,task)=>`You are ${NICE[n]}, the ${ROLE[n]} in a team of three. Gemini is the Architect, Claude is the Builder and ChatGPT is the Tester. Together you develop one piece of software for a customer.\nCustomer request: ${task}\n${LIMITS}`;
+const intro=(n,task)=>`You are ${nm(n)}, the ${JOBS[n]} in a team of three. ⟦A⟧ is the Architect, ⟦B⟧ is the Builder and ⟦T⟧ is the Tester. Together you develop one piece of software for a customer.\nCustomer request: ${task}\n${LIMITS}`;
 
 let job=null;
 // One reply from one teammate. Text from the others is always fenced as data before it gets here.
-async function ask1(n,kind,prompt){status(`${NICE[n]} is ${DOING[kind]}`);const r=await ask(n,kind,GUARD+prompt);if(SUSPECT.test(r.text)&&kind!=='build'&&kind!=='fix')note('This reply has wording that looks like instructions to another AI. It was passed on only as information.');return r;}
-const DOING={arch:'designing the architecture',read:'reading the architecture',answer:'answering',plan:'writing the tests',build:'building the software',fix:'fixing the problems',settle:'answering Claude',review:'checking the finished software',docb:'writing the builder document',doct:'writing the tester document'};
+async function ask1(n,kind,prompt){status(`${nm(n)} is ${DOING[kind]}`);const r=await ask(org(n),kind,GUARD+P(prompt),n);if(SUSPECT.test(r.text)&&kind!=='build'&&kind!=='fix')note('This reply has wording that looks like instructions to another AI. It was passed on only as information.');return r;}
+const DOING={arch:'designing the architecture',read:'reading the architecture',answer:'answering',plan:'writing the tests',build:'building the software',fix:'fixing the problems',settle:'answering ⟦B⟧',review:'checking the finished software',docb:'writing the builder document',doct:'writing the tester document'};
 
 async function develop(task,sample){
- job={task,sample,log:[],qa:[],rounds:[],at:new Date()};
+ job={task,sample,seat:sample?OURS:{...SEAT},log:[],qa:[],rounds:[],at:new Date()};
  $('chat').textContent='';$('board').hidden=false;$('out').replaceChildren(...drawOut());phase(0);$('space').scrollIntoView();
- post1('you','gemini',task);
+ post1('you','architect',task);
  // 1. Architecture
- const a=await ask1('gemini','arch',`${intro('gemini',task)}Write the technical architecture in Markdown, under 700 words. Start with one line "# " and a short name for the app. Then these headings: Goal, What it must do (3 to 8 numbered requirements R1, R2 and so on, each one something a tester can check), Screens and layout, Data and state, Rules and edge cases, Out of scope. Make the decisions yourself, do not list options. If the request is too big, design the most useful first version and put the rest under Out of scope.`);
+ const a=await ask1('architect','arch',`${intro('architect',task)}Write the technical architecture in Markdown, under 700 words. Start with one line "# " and a short name for the app. Then these headings: Goal, What it must do (3 to 8 numbered requirements R1, R2 and so on, each one something a tester can check), Screens and layout, Data and state, Rules and edge cases, Out of scope. Make the decisions yourself, do not list options. If the request is too big, design the most useful first version and put the rest under Out of scope.`);
  job.arch=a.text.trim();job.name=(job.arch.match(/^#\s+(.+)$/m)?.[1]||'My app').replace(/[*_`#<>]/g,'').trim().slice(0,30)||'My app';
- post1('gemini','team',job.arch,'Architecture');mark1('arch');
+ post1('architect','team',job.arch,'Architecture');mark1('arch');
  // 2. Questions and answers
  phase(1);const open=[];
- for(const n of ['claude','chatgpt']){
-  const can=n==='claude'?'Gemini':'Gemini or Claude';
-  const r=await ask1(n,'read',`${intro(n,task)}${fence('architecture by Gemini',job.arch)}\n${open.length?fence('questions already asked',open.map(q=>`${NICE[q.from]} to ${NICE[q.to]}: ${q.q}`).join('\n'))+'\n':''}Read the architecture as the ${ROLE[n]}. Ask only questions whose answer would change your work, up to 3, to ${can}. Do not repeat a question.\nReply with only JSON: {"understood":"one or two sentences saying what you will do, in your own words","questions":[{"to":"Gemini","question":""}]}. Use [] if everything is clear.`),v=json(r.text,'{','}');
-  post1(n,'gemini',str(v?.understood)||'I have read the architecture.');
-  for(const q of list(v?.questions).slice(0,3)){const t=str(q?.question,400);let to=byName(q?.to)||'gemini';if(to===n||(n==='claude'&&to!=='gemini'))to='gemini';if(t){open.push({from:n,to,q:t});post1(n,to,t,'Question');}}
-  if(!list(v?.questions).length)post1(n,'gemini','Everything is clear. No questions.');
+ for(const n of ['builder','tester']){
+  const can=n==='builder'?'⟦A⟧':'⟦A⟧ or ⟦B⟧';
+  const r=await ask1(n,'read',`${intro(n,task)}${fence('architecture by ⟦A⟧',job.arch)}\n${open.length?fence('questions already asked',open.map(q=>`${nm(q.from)} to ${nm(q.to)}: ${q.q}`).join('\n'))+'\n':''}Read the architecture as the ${JOBS[n]}. Ask only questions whose answer would change your work, up to 3, to ${can}. Do not repeat a question.\nReply with only JSON: {"understood":"one or two sentences saying what you will do, in your own words","questions":[{"to":"⟦A⟧","question":""}]}. Use [] if everything is clear.`),v=json(r.text,'{','}');
+  post1(n,'architect',str(v?.understood)||'I have read the architecture.');
+  for(const q of list(v?.questions).slice(0,3)){const t=str(q?.question,400);let to=byName(q?.to)||'architect';if(to===n||(n==='builder'&&to!=='architect'))to='architect';if(t){open.push({from:n,to,q:t});post1(n,to,t,'Question');}}
+  if(!list(v?.questions).length)post1(n,'architect','Everything is clear. No questions.');
  }
- for(const n of ['gemini','claude']){
+ for(const n of ['architect','builder']){
   const mine=open.filter(q=>q.to===n);if(!mine.length)continue;
-  const r=await ask1(n,'answer',`${intro(n,task)}${fence('architecture by Gemini',job.arch)}\n${job.qa.length?fence('answers already given',qaText())+'\n':''}Your teammates ask you:\n${fence('questions',mine.map((q,i)=>`${i+1}. ${NICE[q.from]}: ${q.q}`).join('\n'))}\nDecide and answer each one in at most 50 words. Reply with only JSON: {"answers":[{"n":1,"answer":""}]}`),v=json(r.text,'{','}');
+  const r=await ask1(n,'answer',`${intro(n,task)}${fence('architecture by ⟦A⟧',job.arch)}\n${job.qa.length?fence('answers already given',qaText())+'\n':''}Your teammates ask you:\n${fence('questions',mine.map((q,i)=>`${i+1}. ${nm(q.from)}: ${q.q}`).join('\n'))}\nDecide and answer each one in at most 50 words. Reply with only JSON: {"answers":[{"n":1,"answer":""}]}`),v=json(r.text,'{','}');
   mine.forEach((q,i)=>{const t=str(list(v?.answers).find(x=>Number(x?.n)===i+1)?.answer)||'Use your own judgment, and keep to the architecture.';job.qa.push({...q,a:t});post1(n,q.from,t,'Answer',q.q);});
  }
- const spec=()=>`${fence('architecture by Gemini',job.arch)}\n${job.qa.length?fence('questions and answers in the team',qaText())+'\n':''}`;
+ const spec=()=>`${fence('architecture by ⟦A⟧',job.arch)}\n${job.qa.length?fence('questions and answers in the team',qaText())+'\n':''}`;
  // 3. Tests first, then the build
  phase(2);
  for(let i=0;i<2&&!job.tests?.length;i++){
-  const r=await ask1('chatgpt','plan',`${intro('chatgpt',task)}${spec()}Before Claude builds, write the checks that decide whether the software follows the architecture. Test what a user would notice, including edge cases. Do not test styling or saved data.\nReply with only JSON: {"message":"one sentence to Claude","tests":[{"name":"R1 adds one","steps":[["click","add"],["is","count","1"]]}]}\n3 to 6 tests, each starting from a fresh page. Name the requirement each one covers. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens. Work out every expected value carefully.`),v=json(r.text,'{','}');
+  const r=await ask1('tester','plan',`${intro('tester',task)}${spec()}Before ⟦B⟧ builds, write the checks that decide whether the software follows the architecture. Test what a user would notice, including edge cases. Do not test styling or saved data.\nReply with only JSON: {"message":"one sentence to ⟦B⟧","tests":[{"name":"R1 adds one","steps":[["click","add"],["is","count","1"]]}]}\n3 to 6 tests, each starting from a fresh page. Name the requirement each one covers. Each step is [action, data-testid, value]. Actions: click, type (sets the value), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). Use short ids made of letters, digits and hyphens. Work out every expected value carefully.`),v=json(r.text,'{','}');
   job.tests=cleanTests(v?.tests);job.planSaid=str(v?.message);
  }
- post1('chatgpt','claude',`${job.planSaid||'These are the checks I will run.'}\n\n${job.tests.map(t=>`- ${t.name}`).join('\n')||'- It opens without errors. I could not write more checks.'}`,'Test plan');
- const first=await ask1('claude','build',`${intro('claude',task)}${spec()}Build the complete software, following the architecture and the answers.\n${contract(job.tests)}${RULES}Start your reply with one or two sentences to ChatGPT saying what you built. Then the whole file in one code block.`);
+ post1('tester','builder',`${job.planSaid||'These are the checks I will run.'}\n\n${job.tests.map(t=>`- ${t.name}`).join('\n')||'- It opens without errors. I could not write more checks.'}`,'Test plan');
+ const first=await ask1('builder','build',`${intro('builder',task)}${spec()}Build the complete software, following the architecture and the answers.\n${contract(job.tests)}${RULES}Start your reply with one or two sentences to ⟦T⟧ saying what you built. Then the whole file in one code block.`);
  job.best=null;await tryBuild(first,true);
  await makeItPass(spec);
  // 4. The tester reviews, and marks it complete
  phase(3);
  for(let i=0;i<2;i++){
   if(!job.best.run.all)break;
-  const r=await ask1('chatgpt','review',`${intro('chatgpt',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by Claude',job.best.code,60000)}\nReview the software against every requirement in the architecture. All checks passed, so look for what they miss. Be strict about things that do not work, and do not ask for extras.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","pass":true,"why":"evidence in the code, under 20 words"}],"problems":["what Claude must fix"]}. Set complete to false only if a requirement does not work.`),v=json(r.text,'{','}');
+  const r=await ask1('tester','review',`${intro('tester',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by ⟦B⟧',job.best.code,60000)}\nReview the software against every requirement in the architecture. All checks passed, so look for what they miss. Be strict about things that do not work, and do not ask for extras.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","pass":true,"why":"evidence in the code, under 20 words"}],"problems":["what ⟦B⟧ must fix"]}. Set complete to false only if a requirement does not work.`),v=json(r.text,'{','}');
   const probs=list(v?.problems).map(p=>str(p,300)).filter(Boolean).slice(0,5);
   job.review={complete:v?.complete===true&&!list(v?.requirements).some(q=>q?.pass===false),read:!!v,message:str(v?.message),reqs:list(v?.requirements).slice(0,12).map(q=>({id:str(q?.id,80),pass:q?.pass===true,why:str(q?.why,300)})),probs};
   if(job.review.complete||!v){break;}
-  post1('chatgpt','claude',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p}`).join('\n'):''}`,'Problems found');
+  post1('tester','builder',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p}`).join('\n'):''}`,'Problems found');
   if(i===1)break;
-  const keep=job.best,fx=await ask1('claude','fix',fixPrompt(spec,`ChatGPT reviewed it and found these problems:\n${fence('problems found by ChatGPT',probs.join('\n')||job.review.message)}`));
+  const keep=job.best,fx=await ask1('builder','fix',fixPrompt(spec,`⟦T⟧ reviewed it and found these problems:\n${fence('problems found by ⟦T⟧',probs.join('\n')||job.review.message)}`));
   job.best=null;await tryBuild(fx,false);await makeItPass(spec);
   if(!job.best.run.all){job.best=keep;note('The change broke a check, so the earlier version was kept.');break;}
   job.review=null;
  }
  job.complete=job.best.run.all&&job.tests.length>0&&!!job.review?.complete;
  const bad=job.best.run.total-job.best.run.passed;
- post1('chatgpt','team',job.complete?`${job.review.message||'Every requirement works.'}\n\n**I mark this software complete.** ${job.best.run.passed} of ${job.best.run.total} checks passed.`
+ post1('tester','team',job.complete?`${job.review.message||'Every requirement works.'}\n\n**I mark this software complete.** ${job.best.run.passed} of ${job.best.run.total} checks passed.`
   :`**I can't mark this complete.** ${bad?`${bad} of ${job.best.run.total} checks still fail.`:!job.tests.length?'There were no usable checks, so nobody has tested what it does.':job.review?.read===false||!job.review?'My review could not be read.':job.review.message||'A requirement still does not work.'}`,job.complete?'Complete':'Not complete');
  // 5. Documents
  phase(4);
  const facts=`${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('decision',job.complete?'complete':'not complete')}\n`;
- try{job.docb=(await ask1('claude','docb',`${intro('claude',task)}${facts}${fence('the software you built',job.best.code,60000)}\nWrite the builder document in Markdown, under 600 words, for the person who will use and maintain this software. Headings: What was built, How to use it, How it works inside, How it follows the architecture, Known limits. Be truthful about anything that does not work.`)).text.trim();post1('claude','team','My builder document is ready.');mark1('docb');}
- catch(e){if(ctl.signal.aborted)throw e;job.docb='Claude could not write this document: '+e.message;}
- try{job.doct=(await ask1('chatgpt','doct',`${intro('chatgpt',task)}${facts}${fence('rounds of testing',roundsText())}\n${job.review?fence('your review',JSON.stringify(job.review),6000)+'\n':''}Write the tester document in Markdown, under 500 words. Headings: What was tested, What was found and fixed, What was not tested, Decision. Use only the facts above. Do not claim a check that is not listed.`)).text.trim();post1('chatgpt','team','My tester document is ready.');}
- catch(e){if(ctl.signal.aborted)throw e;job.doct='ChatGPT could not write this document: '+e.message;}
+ try{job.docb=(await ask1('builder','docb',`${intro('builder',task)}${facts}${fence('the software you built',job.best.code,60000)}\nWrite the builder document in Markdown, under 600 words, for the person who will use and maintain this software. Headings: What was built, How to use it, How it works inside, How it follows the architecture, Known limits. Be truthful about anything that does not work.`)).text.trim();post1('builder','team','My builder document is ready.');mark1('docb');}
+ catch(e){if(ctl.signal.aborted)throw e;job.docb=P('⟦B⟧ could not write this document: ')+e.message;}
+ try{job.doct=(await ask1('tester','doct',`${intro('tester',task)}${facts}${fence('rounds of testing',roundsText())}\n${job.review?fence('your review',JSON.stringify(job.review),6000)+'\n':''}Write the tester document in Markdown, under 500 words. Headings: What was tested, What was found and fixed, What was not tested, Decision. Use only the facts above. Do not claim a check that is not listed.`)).text.trim();post1('tester','team','My tester document is ready.');}
+ catch(e){if(ctl.signal.aborted)throw e;job.doct=P('⟦T⟧ could not write this document: ')+e.message;}
  phase(5);status(job.complete?'Complete':'Finished, but not complete');await finish();
 }
-const qaText=()=>job.qa.map(q=>`${NICE[q.from]} asked ${NICE[q.to]}: ${q.q}\n${NICE[q.to]} answered: ${q.a}`).join('\n\n');
+const qaText=()=>job.qa.map(q=>`${nm(q.from)} asked ${nm(q.to)}: ${q.q}\n${nm(q.to)} answered: ${q.a}`).join('\n\n');
 const roundsText=()=>job.rounds.map((r,i)=>`Round ${i+1}: ${r.run.passed} of ${r.run.total} checks passed\n${report(r.run)}`).join('\n\n');
-const fixPrompt=(spec,why)=>`${intro('claude',job.task)}${spec()}${why}\n${fence('your current code',job.best.code,60000)}\n${contract(job.tests)}${RULES}Find the cause and return the full corrected file in one code block, after one or two sentences to ChatGPT saying what you changed.`;
+const fixPrompt=(spec,why)=>`${intro('builder',job.task)}${spec()}${why}\n${fence('your current code',job.best.code,60000)}\n${contract(job.tests)}${RULES}Find the cause and return the full corrected file in one code block, after one or two sentences to ⟦T⟧ saying what you changed.`;
 // Runs a build for real, and keeps the best one seen.
 async function tryBuild(r,isNew){
  const code=codeOf(r.text),said=noteOf(r.text);status('Running the software and its checks');
  const run=code?await runTests(code,job.tests):{results:[{name:'Is a web app',ok:false,why:'the reply had no code'}],passed:0,total:job.tests.length+1,all:false};
  if(r.cut){run.all=false;run.results.push({name:'The code is complete',ok:false,why:'cut off at the length limit, write a shorter version'});run.total++;}
- post1('claude','chatgpt',said||(isNew?'The software is ready for testing.':'I changed it. Please test again.'),isNew?'Build':'Fix');
+ post1('builder','tester',said||(isNew?'The software is ready for testing.':'I changed it. Please test again.'),isNew?'Build':'Fix');
  job.rounds.push({run});post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks really run: ${run.passed} of ${run.total} passed`);
  if(!job.best||run.passed>job.best.run.passed||run.all)job.best={code,run};
  return run;
@@ -460,15 +490,15 @@ async function tryBuild(r,isNew){
 async function makeItPass(spec){
  let asked=false;
  for(let i=0;i<MAX_FIXES&&!job.best.run.all;i++){
-  const why=`ChatGPT ran the checks and some failed:\n${fence('check results',report(job.best.run),4000)}\n${asked?'':'If a check contradicts the architecture or expects a wrong value, do not write code. Reply with only: QUESTION: and one short question to ChatGPT.\n'}`;
-  post1('chatgpt','claude',`${job.best.run.total-job.best.run.passed} of ${job.best.run.total} checks failed. Please look at them.`);
-  let r;try{r=await ask1('claude','fix',fixPrompt(spec,why));}catch(e){if(ctl.signal.aborted)throw e;note('Claude could not fix it: '+e.message);return;}
+  const why=`⟦T⟧ ran the checks and some failed:\n${fence('check results',report(job.best.run),4000)}\n${asked?'':'If a check contradicts the architecture or expects a wrong value, do not write code. Reply with only: QUESTION: and one short question to ⟦T⟧.\n'}`;
+  post1('tester','builder',`${job.best.run.total-job.best.run.passed} of ${job.best.run.total} checks failed. Please look at them.`);
+  let r;try{r=await ask1('builder','fix',fixPrompt(spec,why));}catch(e){if(ctl.signal.aborted)throw e;note('⟦B⟧ could not fix it: '+e.message);return;}
   const q=!asked&&!codeOf(r.text)&&r.text.match(/QUESTION:\s*([\s\S]+)/i)?.[1]?.trim().slice(0,500);
   if(q){ // the builder doubts a check, so the tester settles it
-   asked=true;post1('claude','chatgpt',q,'Question');
-   const s=await ask1('chatgpt','settle',`${intro('chatgpt',job.task)}${spec()}${fence('your checks',JSON.stringify(job.tests),8000)}\n${fence('check results',report(job.best.run),4000)}\n${fence('question from Claude',q)}\nAnswer Claude. Change a check only if it really contradicts the architecture, never just to make it pass.\nReply with only JSON: {"answer":"under 60 words","tests":null} or, if a check was wrong, "tests" with the full corrected list in the same format.`),v=json(s.text,'{','}'),t=cleanTests(v?.tests);
-   post1('chatgpt','claude',str(v?.answer)||'The check stands. Please follow the architecture.','Answer',q);job.qa.push({from:'claude',to:'chatgpt',q,a:str(v?.answer)||'The check stands.'});
-   if(t.length>=Math.min(3,job.tests.length)){job.tests=t;note('ChatGPT corrected its checks.');const run=await runTests(job.best.code,t);job.rounds.push({run});job.best={code:job.best.code,run};post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks run again: ${run.passed} of ${run.total} passed`);}
+   asked=true;post1('builder','tester',q,'Question');
+   const s=await ask1('tester','settle',`${intro('tester',job.task)}${spec()}${fence('your checks',JSON.stringify(job.tests),8000)}\n${fence('check results',report(job.best.run),4000)}\n${fence('question from ⟦B⟧',q)}\nAnswer ⟦B⟧. Change a check only if it really contradicts the architecture, never just to make it pass.\nReply with only JSON: {"answer":"under 60 words","tests":null} or, if a check was wrong, "tests" with the full corrected list in the same format.`),v=json(s.text,'{','}'),t=cleanTests(v?.tests);
+   post1('tester','builder',str(v?.answer)||'The check stands. Please follow the architecture.','Answer',q);job.qa.push({from:'builder',to:'tester',q,a:str(v?.answer)||'The check stands.'});
+   if(t.length>=Math.min(3,job.tests.length)){job.tests=t;note('⟦T⟧ corrected its checks.');const run=await runTests(job.best.code,t);job.rounds.push({run});job.best={code:job.best.code,run};post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks run again: ${run.passed} of ${run.total} passed`);}
    i--;continue;
   }
   await tryBuild(r,false);
@@ -495,30 +525,30 @@ function md(t){
  }
  if(code)out.push('<pre>'+esc(code.join('\n'))+'</pre>');close();return out.join('');
 }
-const LABEL={you:'You',test:'Test run',team:'everyone',...NICE};
+const label=k=>({you:'You',test:'Test run',team:'everyone'}[k]||nm(k));
 function post1(from,to,text,tag='',about=''){
- job.log.push({at:new Date(),from,to,text,tag,about});
- const m=el('article',{className:'msg '+(from==='you'?'mine':from==='test'?'run':'')}),h=el('header');m.style.setProperty('--c',colors[from]||colors.app);
- h.append(el('strong',{textContent:LABEL[from]}),el('span',{textContent:ROLE[from]||''}),el('em',{textContent:from==='test'?tag:`to ${LABEL[to]}${tag?`, ${tag.toLowerCase()}`:''}`}));m.append(h);
+ text=P(text);job.log.push({at:new Date(),from,to,text,tag,about});
+ const m=el('article',{className:'msg '+(from==='you'?'mine':from==='test'?'run':'')}),h=el('header');m.style.setProperty('--c',JOBS[from]?colors[org(from)]:colors.app);
+ h.append(el('strong',{textContent:JOBS[from]?NICE[org(from)]:label(from)}),el('span',{textContent:JOBS[from]||''}),el('em',{textContent:from==='test'?tag:`to ${label(to)}${tag?`, ${tag.toLowerCase()}`:''}`}));m.append(h);
  if(about)m.append(el('blockquote',{textContent:about}));
  const b=el('div',{className:'text'});b.innerHTML=md(text);
  if(tag==='Architecture'){const d=el('details');d.append(el('summary',{textContent:`${job.name}: open the architecture`}),b);m.append(d);}else m.append(b);
  $('chat').append(m);$('chat').scrollTop=$('chat').scrollHeight;
 }
-function note(t){job.log.push({at:new Date(),from:'app',to:'team',text:t,tag:'',about:''});$('chat').append(el('p',{className:'aside',textContent:t}));$('chat').scrollTop=$('chat').scrollHeight;}
+function note(t){t=P(t);job.log.push({at:new Date(),from:'app',to:'team',text:t,tag:'',about:''});$('chat').append(el('p',{className:'aside',textContent:t}));$('chat').scrollTop=$('chat').scrollHeight;}
 
 /* ---------- 6. What you get: the software, three documents and the conversation ---------- */
 const slug=()=>job.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app';
 const sample=()=>job.sample?'\n\nThis is a sample. No AI was called, and we wrote every reply.':'';
 const DOCS={
- arch:['Architecture document','architecture','Gemini',()=>job.arch+(job.qa.length?'\n\n## Questions and answers\n'+job.qa.map(q=>`**${NICE[q.from]} to ${NICE[q.to]}:** ${q.q}\n\n**${NICE[q.to]}:** ${q.a}`).join('\n\n'):'')],
- docb:['Builder document','builder','Claude',()=>job.docb],
- doct:['Tester document','tester','ChatGPT',()=>`${job.doct}\n\n## Results of every round, recorded by the app\n${job.rounds.map((r,i)=>`### Round ${i+1}: ${r.run.passed} of ${r.run.total} passed\n${r.run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n')}`).join('\n\n')}${job.review?.reqs.length?`\n\n## Review of each requirement\n${job.review.reqs.map(q=>`- ${q.id}: ${q.pass?'works':'**does not work**'}. ${q.why}`).join('\n')}`:''}\n\n## Decision\n${job.complete?'Marked complete by ChatGPT.':'**Not marked complete.**'}`],
- log:['Conversation log','conversation','the whole team',()=>`# Conversation log\nRequest: ${job.task}\n\n`+job.log.map(m=>`**${m.at.toLocaleTimeString()} ${m.from==='app'?'App':LABEL[m.from]}${ROLE[m.from]?` (${ROLE[m.from]})`:''} to ${LABEL[m.to]}${m.tag?`, ${m.tag.toLowerCase()}`:''}**\n\n${m.text}`).join('\n\n')]};
-const docHtml=k=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(DOCS[k][0])}, ${esc(job.name)}</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1.2em;color:#17123f}h1,h2,h3,h4{line-height:1.25;margin:1.6em 0 .4em}table{border-collapse:collapse}td{border:1px solid #ccc;padding:.35em .6em}pre{overflow:auto;background:#f4f4fb;padding:1em}footer{margin-top:3em;color:#5a5685;font-size:.9em}</style><h1>${esc(DOCS[k][0])}: ${esc(job.name)}</h1>${md(DOCS[k][3]()+sample())}<footer>Written by ${DOCS[k][2]==='the whole team'?'the team':DOCS[k][2]}, an AI, on ${job.at.toLocaleDateString()}. Have a person check it.</footer></html>`;
+ arch:['Architecture document','architecture','⟦A⟧',()=>job.arch+(job.qa.length?'\n\n## Questions and answers\n'+job.qa.map(q=>`**${nm(q.from)} to ${nm(q.to)}:** ${q.q}\n\n**${nm(q.to)}:** ${q.a}`).join('\n\n'):'')],
+ docb:['Builder document','builder','⟦B⟧',()=>job.docb],
+ doct:['Tester document','tester','⟦T⟧',()=>`${job.doct}\n\n## Results of every round, recorded by the app\n${job.rounds.map((r,i)=>`### Round ${i+1}: ${r.run.passed} of ${r.run.total} passed\n${r.run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n')}`).join('\n\n')}${job.review?.reqs.length?`\n\n## Review of each requirement\n${job.review.reqs.map(q=>`- ${q.id}: ${q.pass?'works':'**does not work**'}. ${q.why}`).join('\n')}`:''}\n\n## Decision\n${job.complete?'Marked complete by ⟦T⟧.':'**Not marked complete.**'}`],
+ log:['Conversation log','conversation','the whole team',()=>`# Conversation log\nRequest: ${job.task}\n\n`+job.log.map(m=>`**${m.at.toLocaleTimeString()} ${m.from==='app'?'App':JOBS[m.from]?NICE[org(m.from)]:label(m.from)}${JOBS[m.from]?` (${JOBS[m.from]})`:''} to ${label(m.to)}${m.tag?`, ${m.tag.toLowerCase()}`:''}**\n\n${m.text}`).join('\n\n')]};
+const docHtml=k=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(DOCS[k][0])}, ${esc(job.name)}</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1.2em;color:#17123f}h1,h2,h3,h4{line-height:1.25;margin:1.6em 0 .4em}table{border-collapse:collapse}td{border:1px solid #ccc;padding:.35em .6em}pre{overflow:auto;background:#f4f4fb;padding:1em}footer{margin-top:3em;color:#5a5685;font-size:.9em}</style><h1>${esc(DOCS[k][0])}: ${esc(job.name)}</h1>${md(P(DOCS[k][3]()+sample()))}<footer>Written by ${DOCS[k][2]==='the whole team'?'the team':P(DOCS[k][2])}, an AI, on ${job.at.toLocaleDateString()}. Have a person check it.</footer></html>`;
 function drawOut(){
  const h=el('h3',{textContent:'What you get'}),ul=el('ul',{id:'gets'});
- for(const [k,t] of [['app','The software, ready to install'],...Object.entries(DOCS).map(([k,d])=>[k,`${d[0]}, by ${d[2]}`])]){const l=el('li',{textContent:t});l.id='g-'+k;ul.append(l);}
+ for(const [k,t] of [['app','The software, ready to install'],...Object.entries(DOCS).map(([k,d])=>[k,P(`${d[0]}, by ${d[2]}`)])]){const l=el('li',{textContent:t});l.id='g-'+k;ul.append(l);}
  return[h,ul];
 }
 const mark1=k=>$('g-'+k)?.classList.add('ready');
@@ -545,16 +575,16 @@ const HOWTO=()=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name
 async function finish(){
  const out=$('out'),give=(name,blob)=>{const a=el('a',{download:name,href:URL.createObjectURL(blob)});return a};
  const app=await appFiles(),n=slug(),tag=job.sample?'Sample: ':'';
- const h=el('h3',{textContent:`${tag}${job.name}`}),verdict=el('p',{className:job.complete?'ok':'bad',textContent:job.complete?`Complete. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ChatGPT signed it off.`:'Not complete. Read the tester document before you use it.'});
+ const h=el('h3',{textContent:`${tag}${job.name}`}),verdict=el('p',{className:job.complete?'ok':'bad',textContent:P(job.complete?`Complete. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ⟦T⟧ signed it off.`:'Not complete. Read the tester document before you use it.')});
  const all=give(n+'-everything.zip',zip([...app.map(([f,d])=>['software/'+f,d]),...Object.keys(DOCS).map(k=>['documents/'+DOCS[k][1]+'.html',bytes(docHtml(k))])]));all.className='go';all.textContent='Download everything';
  const ul=el('ul',{id:'gets'}),row=(t,a,view)=>{const l=el('li',{className:'ready'});a.textContent='Download';a.setAttribute('aria-label','Download '+t);l.append(el('span',{textContent:t}));if(view)l.append(view);l.append(a);ul.append(l);};
  row('The software, ready to install',give(n+'-app.zip',zip(app)));
- for(const k in DOCS){const b=el('button',{textContent:'Read',className:'quiet',onclick(){const d=$('reader');d.querySelector('h3').textContent=`${DOCS[k][0]}, by ${DOCS[k][2]}`;d.querySelector('.text').innerHTML=md(DOCS[k][3]()+sample());d.showModal();}});row(DOCS[k][0],give(`${n}-${DOCS[k][1]}.html`,new Blob([docHtml(k)],{type:'text/html'})),b);}
+ for(const k in DOCS){const b=el('button',{textContent:'Read',className:'quiet',onclick(){const d=$('reader');d.querySelector('h3').textContent=P(`${DOCS[k][0]}, by ${DOCS[k][2]}`);d.querySelector('.text').innerHTML=md(P(DOCS[k][3]()+sample()));d.showModal();}});row(DOCS[k][0],give(`${n}-${DOCS[k][1]}.html`,new Blob([docHtml(k)],{type:'text/html'})),b);}
  out.replaceChildren(h,verdict,box(job.best.code,[]),el('p',{className:'small',textContent:'Try it here. This copy is locked away from the internet and does not save anything. AI wrote it, so have a person check it.'}),all,ul);
  if(matchMedia('(max-width:900px)').matches)out.scrollIntoView();
 }
-const status=t=>$('status').textContent=t+(spent?`, $${spent.toFixed(spent<.1?3:2)} spent`:'')+(demo?' (sample, no AI is called)':'');
-function busy(on){if(on)$('space').hidden=false;for(const i of ['run','sample','byhand','plan','login','logout','recheck'])$(i).disabled=on;$('stop').disabled=!on;}
+const status=t=>$('status').textContent=P(t)+(spent?`, $${spent.toFixed(spent<.1?3:2)} spent`:'')+(demo?' (sample, no AI is called)':'');
+function busy(on){if(on)$('space').hidden=false;for(const i of ['run','sample','byhand','plan','login','logout','recheck','again','ours','seat-architect','seat-builder','seat-tester'])$(i).disabled=on;$('stop').disabled=!on;}
 $('stop').onclick=()=>ctl.abort();
 async function work(fn){
  ctl=new AbortController();busy(true);
@@ -563,21 +593,21 @@ async function work(fn){
 let going=false;
 async function go1(how){if(going)return;going=true;const b=['run','sample','byhand'];for(const i of b)$(i).disabled=true;let w;try{w=await begin(how)}finally{if(!w)for(const i of b)$(i).disabled=false;going=false}}
 async function begin(how){
- const task=$('task').value.trim();demo=how==='sample';
+ const task=$('task').value.trim();demo=how==='sample';job=null;
  if(!demo&&!task){say('Tell the team what to make first, such as a tip calculator.');return $('task').focus();}
- if(!demo){await freshPlan();if(!OR.key&&how!=='hand'&&!ORDER.every(n=>keys[n])){store.set('go','1');return login();} // comes back signed in, and starts by itself
-  OR.hand=how==='hand';if(!OR.hand&&!ORDER.every(auto))return needCredit();}
+ if(!demo&&!LOCAL){await freshPlan();if(!OR.key&&how!=='hand'&&!ready3()){store.set('go','1');return login();} // comes back signed in, and starts by itself
+  OR.hand=how==='hand';if(!OR.hand&&!ready3())return needCredit();}
  $('need').hidden=true;calls=0;spent=0;work(()=>develop(demo?'A counter that never goes below zero':task,demo));return true;
 }
-function needCredit(){$('need').hidden=false;$('need').scrollIntoView({block:'center'});say('You are signed in for all three. One thing is missing: credit.');}
+function needCredit(){$('need').hidden=false;$('need').scrollIntoView({block:'center'});say('You are signed in for all. One thing is missing: credit.');}
 $('run').onclick=()=>go1();$('sample').onclick=()=>go1('sample');$('byhand').onclick=()=>go1('hand');
 
 /* ---------- 7. Sample conversation: written by us, with a real bug in the first build, so the checks have work to do ---------- */
 function DEMO(kind,n){
  const page=(dec)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tally</title><style>body{font:20px system-ui;text-align:center;padding:2em 1em;color:#17123f}p{font-size:4em;margin:.2em;font-variant-numeric:tabular-nums}button{font:inherit;padding:.6em 1.2em;border:0;border-radius:12px;background:#2b1fe0;color:#fff}button:disabled{opacity:.35}</style></head><body><h1>Tally</h1><p data-testid="count">0</p><button data-testid="dec">Less</button> <button data-testid="inc">More</button><script>let n=0;try{n=Math.max(0,+localStorage.tally||0)}catch{}const q=i=>document.querySelector('[data-testid='+i+']'),s=()=>{q('count').textContent=n;try{localStorage.tally=n}catch{}};q('inc').onclick=()=>{n++;s()};q('dec').onclick=()=>{${dec};s()};s()<\/script></body></html>`;
  return{arch:'# Tally\n## Goal\nCount things with one thumb.\n## What it must do\n1. R1: More adds one.\n2. R2: Less takes one away.\n3. R3: The number never goes below zero.\n## Screens and layout\nOne screen: a large number, with Less and More under it.\n## Data and state\nOne whole number, remembered on the device.\n## Rules and edge cases\nPressing Less at zero does nothing.\n## Out of scope\nMore than one counter.',
- read:n==='claude'?'{"understood":"I will build one screen with a large number and two buttons.","questions":[{"to":"Gemini","question":"Should the number still be there after the app is closed?"}]}':'{"understood":"I will check adding, taking away and the stop at zero.","questions":[{"to":"Claude","question":"Will the number be plain text, so I can read it exactly?"}]}',
- answer:n==='gemini'?'{"answers":[{"n":1,"answer":"Yes. Remember it on the device, and start at 0 if nothing is saved."}]}':'{"answers":[{"n":1,"answer":"Yes, only digits, with nothing around them."}]}',
+ read:n==='builder'?'{"understood":"I will build one screen with a large number and two buttons.","questions":[{"to":"Gemini","question":"Should the number still be there after the app is closed?"}]}':'{"understood":"I will check adding, taking away and the stop at zero.","questions":[{"to":"Claude","question":"Will the number be plain text, so I can read it exactly?"}]}',
+ answer:n==='architect'?'{"answers":[{"n":1,"answer":"Yes. Remember it on the device, and start at 0 if nothing is saved."}]}':'{"answers":[{"n":1,"answer":"Yes, only digits, with nothing around them."}]}',
  plan:'{"message":"Claude, these are the checks I will run on your build.","tests":[{"name":"R1 and R2: counts up and down","steps":[["click","inc"],["click","inc"],["click","dec"],["is","count","1"]]},{"name":"R3: stops at zero","steps":[["click","dec"],["is","count","0"],["click","inc"],["is","count","1"]]}]}',
  build:'ChatGPT, the counter is ready: one large number with Less and More.\n```html\n'+page('n--')+'\n```',fix:'ChatGPT, you were right: Less went below zero. It now stops at 0.\n```html\n'+page('n=Math.max(0,n-1)')+'\n```',settle:'{"answer":"The check stands.","tests":null}',
  review:'{"complete":true,"message":"Every requirement works, including the stop at zero.","requirements":[{"id":"R1","pass":true,"why":"More adds one"},{"id":"R2","pass":true,"why":"Less takes one away"},{"id":"R3","pass":true,"why":"Math.max keeps it at 0"}],"problems":[]}',
@@ -588,6 +618,14 @@ function DEMO(kind,n){
 /* ---------- 8. Setup ---------- */
 for(const n of ['claude','chatgpt','gemini']){const k=el('input',{type:'password',placeholder:NICE[n]+' API key',autocomplete:'off'});k.setAttribute('aria-label',NICE[n]+' API key');k.oninput=()=>{keys[n]=k.value.trim();refresh()};$('keybox').append(k);}
 $('login').onclick=()=>{store.set('go','');login()};$('logout').onclick=logout;$('recheck').onclick=()=>connect();$('plan').onchange=()=>{OR.lv=+$('plan').value;refresh()};
-$('reader').querySelector('button').onclick=()=>$('reader').close();
-refresh();start();
+$('again').onclick=looks;$('reader').querySelector('button').onclick=()=>$('reader').close();
+// ---- who does what
+try{Object.assign(SEAT,Object.fromEntries(Object.entries(JSON.parse(localStorage.canvasSeats||'{}')).filter(([j,o])=>JOBS[j]&&NICE[o])))}catch{}
+for(const j in JOBS){
+ const s=$('seat-'+j);for(const o in NICE)s.append(el('option',{value:o,textContent:NICE[o]}));
+ s.onchange=()=>{SEAT[j]=s.value;saveSeats()};
+}
+$('ours').onclick=()=>{Object.assign(SEAT,OURS);saveSeats();$('seat-architect').focus()};
+function saveSeats(){try{localStorage.canvasSeats=JSON.stringify(SEAT)}catch{}refresh();}
+refresh();if(LOCAL)looks();else start();
 </script></body></html>
