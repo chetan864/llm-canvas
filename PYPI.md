@@ -1,0 +1,55 @@
+# Model canvas
+
+Your team asks for small calculators, checklists and forms, and nobody has time to build them. With Model canvas, a request from your help desk, chat or script becomes a tested one-page web tool.
+
+Claude, ChatGPT and Gemini discuss the request, a person on your side decides where they disagree, and the build is run and checked in a real browser before you get it.
+
+## Try it with no key and no cost
+
+```
+pip install model-canvas
+python -m playwright install chromium
+model-canvas build "a counter" --demo
+```
+
+You'll be asked to pick a side, and then a tested page is saved as `tool.html`. The demo always makes a counter, whatever you ask for. You need Python 3.10 or newer. On Linux, add `--with-deps` to the second command.
+
+## Use real models
+
+Set one, two or three keys. One is enough, and a Gemini key from https://aistudio.google.com/apikey can be free, with daily limits. Claude and ChatGPT keys need credit in your account there.
+
+```
+export GEMINI_API_KEY=your-gemini-key
+export ANTHROPIC_API_KEY=your-claude-key
+export OPENAI_API_KEY=your-chatgpt-key
+model-canvas build "a bill splitter"
+```
+
+In Windows Command Prompt, use `set` instead of `export`. With one key, that model does every job, so it also judges its own work. A run stops before it passes $0.50 by our estimate, unless you change it with `--limit`.
+
+## Call it from your own systems
+
+```
+model-canvas api --demo
+```
+
+This starts an HTTP API on your computer and prints its address and token. It can also send messages to Slack, Teams, Google Chat, email, AWS, Azure and Google Cloud.
+
+- [Setup, every call and a runbook](https://chetan864.github.io/llm-canvas/api.html)
+- [Connect your cloud and apps](https://github.com/chetan864/llm-canvas/tree/main/deploy/connect)
+
+## Safety
+
+- You run it yourself. Requests and code go straight to Anthropic, OpenAI and Google with your own keys, and nothing is sent to us. Never commit a key.
+- Each build is tested in a locked browser frame with no route to your network, files or keys.
+- Text from one model is marked as data before another reads it. This lowers the risk of prompt injection but can't remove it, so read the code before you use it.
+
+## What to expect
+
+It makes small, one-page web tools, not changes to code you already have. It has been tested with sample replies and a real browser, but not yet with live models, so please [tell us what breaks](https://github.com/chetan864/llm-canvas/issues).
+
+There is also a [website](https://chetan864.github.io/llm-canvas/) that needs no installation, where the three work as architect, builder and tester.
+
+Need it to read from or write to your own database or system, or to handle large amounts of data? [Ask us](mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20custom%20work) and we can add it. Pro and Enterprise [open soon](https://chetan864.github.io/llm-canvas/#plans).
+
+Free and open source under the MIT licence. This whole app is also for sale, to anyone who wants to own it: [write to us](mailto:chetan.vs9202@gmail.com?subject=Buying%20Model%20canvas).

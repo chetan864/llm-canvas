@@ -55,7 +55,7 @@ def test_links(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="model-canvas", description="AI models argue, you decide, and the build is tested.")
+    p = argparse.ArgumentParser(prog="model-canvas", description="Claude, ChatGPT and Gemini discuss it, you decide, and the build is tested.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
     server.setup(sub)
