@@ -6,7 +6,7 @@ Website: https://chetan864.github.io/llm-canvas/
 ## How the team works
 This is the usual team. You can give any of the three jobs to Claude, ChatGPT or Gemini, including one company for more than one job.
 
-1. **Everyday test.** Before there is a design, ChatGPT reads only the request and writes three everyday examples with the answer any person would expect, such as: everyone paid the same, so nobody owes anything. They are worked through the design by hand, and then really run on the software. If the design disagrees, the design changes.
+1. **Everyday test.** Before there is a design, ChatGPT reads only the request and writes three everyday examples with the answer any person would expect, such as: everyone paid the same, so nobody owes anything. Claude works out each example too, and an example counts only when both agree. They are worked through the design by hand, and then really run on the software. If the design disagrees, the design changes.
 2. **Design.** Gemini writes the high-level design, with numbered requirements. It also gives the parts, the entities with their keys and relations, the data flow in phases (Input, Check, Process, Save, Output) and the technology stack. The page checks this for mistakes, sends them back, and draws the three diagrams itself.
 3. **Questions.** Claude and ChatGPT read it, say what they understood, and ask Gemini or each other. Every answer is passed on to the whole team.
 4. **Tests, then the build.** ChatGPT writes the checks from the design. Claude builds the software from the design, the answers and the checks.

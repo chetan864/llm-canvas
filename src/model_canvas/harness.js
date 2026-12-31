@@ -33,6 +33,7 @@ function harness(nonce,steps){ // runs inside the sandbox, before the build's ow
    await wait(100);
   }
   if(!e||!['click','type','press'].includes(op))throw Error(last);
+  if(op==='click'&&v&&e.tagName==='SELECT')op='type'; // clicking an option in a dropdown means picking it
   if(op==='click')e.click();
   if(op==='type'){
    e.focus();
