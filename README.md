@@ -3,16 +3,12 @@ One sign-in, three AIs, finished software. Gemini designs it, Claude builds it a
 
 Website: https://chetan864.github.io/llm-canvas/
 
-## Two ways to use it
-**Start automatically.** One Google sign-in through OpenRouter, with a little credit. The three talk to each other by themselves, as described below. Nothing to copy.
+## Three ways to use it
+**Start automatically.** One Google sign-in through OpenRouter, with a little credit. The three talk to each other by themselves. Nothing to copy.
 
-**Try it free.** No new account, no payment and no key. You use the Claude, ChatGPT and Gemini accounts you are already logged in to, and carry about four messages by copy and paste:
+**Try it free, with your own keys.** Paste one, two or three API keys once, and nothing has to be copied between steps. A Gemini key is free, with daily limits. Claude and ChatGPT keys are paid and need credit in your account there. With all three, Gemini designs, Claude builds and ChatGPT tests. If a key is missing, another AI does that job. Each key is tested before the run, stays in the browser tab and goes only to its own company. A run stops before Claude and ChatGPT together pass $2.00, by the page's estimate. Gemini use is not counted in that.
 
-1. Press **Copy and open Gemini**. Paste the message there and send it.
-2. Copy the answer, come back and press **Paste Gemini's answer**. If you allow it once, later answers are picked up by themselves in browsers that support it. The page reads the clipboard only while it waits for an answer.
-3. The next card is for ChatGPT, then Claude, then ChatGPT again. If a check fails, Claude gets one or two more messages.
-
-The page tells you if you paste the wrong thing. If one AI won't do its step or is at its limit, another can take over that step. The answers are kept in the tab until the run ends, so a reload carries on where you were. The three do not discuss with each other in this mode. You get the app, the high-level design with its diagrams, the technology stack, the tester document and the conversation. The page never sees your logins.
+**Carry the messages yourself.** No key and no payment. You use the accounts you are already logged in to. Each card has a message to copy and a box for the answer, about four times for a small app. The box takes any text. The [runbook](https://chetan864.github.io/llm-canvas/runbook.html) shows every step.
 
 ## How the team works
 This is the usual team. You can give any of the three jobs to Claude, ChatGPT or Gemini, including one company for more than one job.
