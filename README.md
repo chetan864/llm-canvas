@@ -37,7 +37,7 @@ It makes web apps that run on one device: no server, no accounts, no app store p
 The API still uses the earlier flow: the three argue, a person settles the disagreements, and the build is tested. It will move to the team flow next. It runs on your computer or server, with your own keys for Anthropic, OpenAI and Google. A model without a key is left out.
 
 ```
-pip install "git+https://github.com/chetan864/llm-canvas"
+pip install model-canvas
 python -m playwright install chromium
 model-canvas api --demo                      # sample replies: no key, no cost, always a counter
 model-canvas build "a bill splitter"         # a real run in the terminal, with ANTHROPIC_API_KEY, OPENAI_API_KEY and GEMINI_API_KEY set, or one of them
