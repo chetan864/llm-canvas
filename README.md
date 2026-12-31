@@ -55,6 +55,8 @@ To ask, decide and get the finished page inside Slack: `model-canvas api --slack
 
 This free version is ready to try and to pilot with one team. It keeps runs in memory, and names sent through the API are not checked. A company edition with sign-in, approvals, history, a monthly budget and your own AI models is built and being tested. It is not on sale yet.
 
+Runbook for free mode, with a diagram: https://chetan864.github.io/llm-canvas/runbook.html
+
 Setup, every call, safety and a runbook: https://chetan864.github.io/llm-canvas/api.html
 
 Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sandbox code, and a test checks that the two stay the same.
