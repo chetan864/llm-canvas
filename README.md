@@ -1,19 +1,18 @@
 # Model canvas
-Your own accounts, three AIs, finished software. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions by name until it works, then hand over the app and its documents.
+One sign-in, three AIs, finished software. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions by name until it works, then hand over the app and its documents.
 
 Website: https://chetan864.github.io/llm-canvas/
 
-## Free mode: four copy-and-pastes
-No new account, no payment and no key. You use the Claude, ChatGPT and Gemini accounts you are already logged in to.
+## Two ways to use it
+**Start automatically.** One Google sign-in through OpenRouter, with a little credit. The three talk to each other by themselves, as described below. Nothing to copy.
 
-1. Say what you need and press **Start free**.
-2. One button copies the message and opens the right AI. Paste it there, send it, and copy the answer.
-3. Come back and press **Paste the answer**. If you allow it once, later answers are picked up by themselves when you come back. The page reads the clipboard only while it waits for an answer.
+**Try it free.** No new account, no payment and no key. You use the Claude, ChatGPT and Gemini accounts you are already logged in to, and carry about four messages by copy and paste:
 
-Gemini designs, ChatGPT writes the tests, Claude builds, the page runs the tests for real, and ChatGPT signs it off. If a test fails, Claude gets one or two more messages. You get the app, the high-level design with its diagrams, the technology stack, the tester document and the conversation. The page never sees your logins.
+1. Press **Copy and open Gemini**. Paste the message there and send it.
+2. Copy the answer, come back and press **Paste Gemini's answer**. If you allow it once, later answers are picked up by themselves in browsers that support it. The page reads the clipboard only while it waits for an answer.
+3. The next card is for ChatGPT, then Claude, then ChatGPT again. If a check fails, Claude gets one or two more messages.
 
-## Automatic mode
-One Google sign-in through OpenRouter, with a little credit. It takes the longer way below and adds a code review, a low-level design and a builder document.
+The three do not discuss with each other in this mode. You get the app, the high-level design with its diagrams, the technology stack, the tester document and the conversation. The page never sees your logins.
 
 ## How the team works
 This is the usual team. You can give any of the three jobs to Claude, ChatGPT or Gemini, including one company for more than one job.

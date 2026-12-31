@@ -57,12 +57,12 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 #space{border-bottom:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 28px}#phases{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0}#phases li{color:var(--soft);padding:3px 0;border-bottom:3px solid transparent}#phases .now{color:var(--ink);font-weight:600;border-color:var(--you)}#phases .past{color:var(--ok)}#status{margin-left:auto;color:var(--soft)}
 #stop,.quiet{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
-#hand{padding:26px 28px 30px;background:var(--you);color:var(--navy)}#byhand{font-size:1.15rem;padding:14px 30px;border-radius:14px}.askbar #run.second,.askbar #byhand.second{order:9;flex-basis:100%;width:auto;background:none;color:#2b1fe0;padding:2px 6px 4px;font-size:.95rem;text-align:left;text-decoration:underline;font-weight:600}
+#hand{padding:26px 28px 30px;background:var(--you);color:var(--navy)}.choose{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.opt{display:grid;gap:5px;align-content:start}.opt[hidden]{display:none}.opt #run,.opt #byhand{width:100%;font-size:1.1rem;padding:14px 18px;border-radius:14px}.opt small{color:#4d4977;font-size:.9rem;text-align:center}#byhand{background:#fff;color:#2b1fe0;box-shadow:inset 0 0 0 2px #2b1fe0}@media(max-width:560px){.choose{grid-template-columns:1fr}}
 #turn{margin:0;font-size:1.7rem;letter-spacing:-.02em}
 #trail{list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0;padding:0}#trail:empty{display:none}#trail li{padding:4px 12px;border-radius:99px;background:#ffffff80}#trail li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}#trail .now{background:var(--navy);color:#fff;font-weight:600}#trail .past::before{content:"\2713";width:auto;height:auto;background:none;font-weight:700}
 #todo{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;max-width:720px}#todo>li{background:#fff;color:#17123f;border-radius:18px;padding:22px 24px;display:grid;gap:4px;box-shadow:0 10px 30px #120c4a2e}#todo .who{font-size:1.25rem;margin-bottom:6px}#todo .who::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);margin-right:9px}
-.do{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:12px;border-radius:14px}.do:not(.now){color:#5a5685}.do>i{font-style:normal;font-weight:700;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e4e2f7;color:#17123f}.do>div{display:grid;gap:7px;justify-items:start;padding-top:5px}.do small{color:#4d4977;font-size:.95rem}.do.now{opacity:1;background:#f1f0fd}.do.now>i{background:#2b1fe0;color:#fff}.do.past>i{background:#0b6b50;color:#fff}
-.do .big{font-size:1.08rem;padding:12px 22px;background:#e4e2f7;color:#17123f}.do.now .big{background:#2b1fe0;color:#fff}.do kbd{font:inherit;font-weight:700;border:1.5px solid #b9b5e6;border-bottom-width:3px;border-radius:7px;padding:1px 9px;background:#fff}#todo textarea{width:100%;background:#fff;color:#17123f;border:2px solid #2b1fe0;border-radius:12px;padding:10px}#todo .hint{margin:0;font-weight:600;color:#8a1c12}#todo .hint:empty,#todo [hidden]{display:none}#todo .quiet{color:#17123f;box-shadow:inset 0 0 0 1.5px #b9b5e6}
+#todo p{margin:0;color:#17123f;max-width:none;font-size:1.08rem}#todo .one,#todo .two,#todo .ask2{display:grid;gap:14px;justify-items:start}#todo .big{font-size:1.2rem;padding:15px 28px;border-radius:14px;background:#2b1fe0;color:#fff}#todo .link{background:none;color:#2b1fe0;padding:2px;text-decoration:underline;font-weight:600}
+#todo .mini{margin:0;padding:0 0 0 1.5em;font-size:1.12rem;display:grid;gap:9px}#todo .mini svg{vertical-align:-4px}#todo kbd{font:inherit;font-weight:700;border:1.5px solid #b9b5e6;border-bottom-width:3px;border-radius:7px;padding:1px 9px;background:#fff}#todo textarea{width:100%;background:#f6f5fe;color:#17123f;border:2px dashed #8f88e8;border-radius:14px;padding:14px;font-size:1.05rem}#todo textarea:focus,#todo .look{border-style:solid;border-color:#2b1fe0}#todo q{display:block;color:#4d4977;background:#f6f5fe;border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;width:100%}#todo [hidden]{display:none}
 #board{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);height:calc(100vh - 64px);min-height:520px;border-top:1px solid var(--line)}
 #chat{overflow:auto;padding:22px 28px 40px;border-right:1px solid var(--line)}#out{overflow:auto;padding:22px 28px 40px;background:var(--card)}
 .msg{max-width:640px;margin:0 0 20px;padding-left:16px;border-left:4px solid var(--c)}.msg header{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.msg header span{color:var(--soft)}.msg header em{font-style:normal;color:var(--soft);font-size:.92rem}
@@ -100,27 +100,27 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wait{animation:none;color:var(--soft);background:none}}
 </style></head><body>
 <div class="top"><nav class="wrap"><div class="brand"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#ff6b4a"/><circle cx="22" cy="8" r="7" fill="#1fcf9a"/><circle cx="15" cy="16" r="7" fill="#ffc51f"/></svg>Model canvas</div>
-<a href="#how">How to use it</a><a href="api.html">API</a><a href="#plans">Plans</a><a href="https://github.com/chetan864/llm-canvas" rel="noopener">GitHub</a><button id="login">Automatic mode</button><button id="logout" hidden>Sign out</button></nav>
-<main class="hero wrap"><div><h1><span>Your accounts.</span><span>Three AIs.</span><span>Finished software.</span></h1>
-<p class="lead">Say what you need. Gemini designs it, Claude builds it and ChatGPT tests it, or swap their jobs. This page tests it for real, then hands you the app. Free, with the accounts you are already logged in to.</p>
-<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="An expense tracker for a family trip, with who owes whom"></textarea><div class="askbar"><div id="team"><label>Architect<select id="seat-architect"></select><i id="n-architect"></i></label><label>Builder<select id="seat-builder"></select><i id="n-builder"></i></label><label>Tester<select id="seat-tester"></select><i id="n-tester"></i></label></div><button id="byhand">Start free</button><button id="run" class="second">Or do it automatically, with one Google sign-in and a little credit</button><p id="same" hidden>One company builds and tests its own work, so mistakes are easier to miss.</p><button id="ours" hidden>Use our usual team</button></div></div>
-<div class="plan"><span id="who">Four easy copy-and-pastes, with your own Claude, ChatGPT and Gemini. No new account and no payment. Leave out private or company data.</span><button id="sample">Watch a sample run</button><div id="apps" hidden><ul id="applist"></ul><button id="again">Check again</button></div><label id="planl" hidden>Use <select id="plan"><option value="0">low-cost versions</option><option value="1">strongest versions</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a></div></div>
+<a href="#how">How to use it</a><a href="api.html">API</a><a href="#plans">Plans</a><a href="https://github.com/chetan864/llm-canvas" rel="noopener">GitHub</a><button id="login">Sign in with Google</button><button id="logout" hidden>Sign out</button></nav>
+<main class="hero wrap"><div><h1><span>One sign-in.</span><span>Three AIs.</span><span>Finished software.</span></h1>
+<p class="lead">Say what you need. Gemini designs it, Claude builds it and ChatGPT tests it, or swap their jobs. They ask each other questions until it works, then hand you the app and its documents.</p>
+<div class="ask"><textarea id="task" rows="2" aria-label="What should the models build?" placeholder="An expense tracker for a family trip, with who owes whom"></textarea><div class="askbar"><div id="team"><label>Architect<select id="seat-architect"></select><i id="n-architect"></i></label><label>Builder<select id="seat-builder"></select><i id="n-builder"></i></label><label>Tester<select id="seat-tester"></select><i id="n-tester"></i></label></div><div class="choose"><div class="opt"><button id="run">Start automatically</button><small id="runsub">No copying. One Google sign-in and a little credit.</small></div><div class="opt" id="free"><button id="byhand">Try it free</button><small>Your own accounts, about 4 copy-and-pastes.</small></div></div><p id="same" hidden>One company builds and tests its own work, so mistakes are easier to miss.</p><button id="ours" hidden>Use our usual team</button></div></div>
+<div class="plan"><span id="who">Leave out private or company data.</span><button id="sample">Watch a sample run</button><div id="apps" hidden><ul id="applist"></ul><button id="again">Check again</button></div><label id="planl" hidden>Use <select id="plan"><option value="0">low-cost versions</option><option value="1">strongest versions</option></select></label><button id="recheck" hidden>Check plan again</button><a id="topup" hidden href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">Add credit</a></div></div>
 <div class="scene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#ffffff8c" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M22 18C22 40 46 34 46 52"/><path vector-effect="non-scaling-stroke" d="M76 22C76 44 52 36 52 52"/><path vector-effect="non-scaling-stroke" d="M50 52L50 66"/></svg>
 <div class="say s1" style="--c:#4b95ff"><b>Gemini, architect</b><p>Split the bill, and never lose a cent.</p></div><div class="say s2" style="--c:#ff6b4a"><b>Claude, builder</b><p>Gemini, who pays the extra cent?</p></div><div class="say s3" style="--c:#4b95ff"><b>Gemini, architect</b><p>Claude, round up and show it.</p></div>
 <div class="youpick">ChatGPT, tester: 5 of 5. Complete.</div>
 <div class="toy"><h3>Bill splitter</h3><div class="in"><label>Bill<input id="x1" type="number" min="0" value="100"></label><label>Tip %<input id="x2" type="number" min="0" value="10"></label><label>People<input id="x3" type="number" min="1" step="1" value="3"></label></div><div class="sum"><output id="x4" for="x1 x2 x3">36.67</output><span id="x5">each, 0.01 extra</span></div></div>
 <p class="cap">An example we wrote. The calculator works, so try it.</p></div></main></div>
-<section id="need" class="wrap" hidden><h2>Signed in. They need credit to work by themselves.</h2><p>Your Google sign-in connects Claude, ChatGPT and Gemini. Claude and ChatGPT charge for every request that comes from an app, even if you have a free or paid plan on their own websites. The low-cost versions are meant to keep a small app to a few cents, and a run stops before it passes $0.50.</p><p><a class="go" href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credit at OpenRouter</a></p><p>Then come back and press Start the team. No credit? Press Start free instead. It uses your own accounts, with four copy-and-pastes.</p></section>
+<section id="need" class="wrap" hidden><h2>Signed in. They need credit to work by themselves.</h2><p>Your Google sign-in connects Claude, ChatGPT and Gemini. Claude and ChatGPT charge for every request that comes from an app, even if you have a free or paid plan on their own websites. The low-cost versions are meant to keep a small app to a few cents, and a run stops before it passes $0.50.</p><p><a class="go" href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credit at OpenRouter</a></p><p>Then come back and press Start the team. No credit? Press Try it free instead. It uses your own accounts, with about four copy-and-pastes.</p></section>
 <section id="space" hidden><div class="bar"><ol id="phases"></ol><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div>
 <div id="hand" hidden><h3 id="turn">Your turn</h3><ol id="trail"></ol><ol id="todo"></ol></div>
 <div id="board"><div id="chat" role="log" aria-label="Conversation between the three" tabindex="0"></div><aside id="out"></aside></div></section>
 <dialog id="reader"><button class="quiet">Close</button><h3></h3><div class="text"></div></dialog>
-<section class="how wrap" id="how"><h2>How Priya gets a trip expense app, free</h2><ol>
-<li><h3>She says what she needs</h3><p>Priya types "an expense tracker for our trip" and presses Start free. She is already logged in to Gemini, ChatGPT and Claude, so there is nothing to sign up for.</p></li>
-<li><h3>She copies and pastes</h3><p>One button copies a message and opens Gemini. She pastes, sends, and copies the answer. Back on this page it goes in with one click. Gemini designs the app. ChatGPT writes the tests, including what any person would expect.</p></li>
-<li><h3>The app gets built and tested</h3><p>Claude builds it. This page runs every test for real. If something fails, Claude gets one more message. Then ChatGPT signs it off.</p></li>
-<li><h3>She installs it</h3><p>Priya downloads the app, the design with its diagrams, the technology stack, the test report and the conversation. A guide shows how to put the app on her laptop and phone.</p></li></ol>
-<p class="note">Rather not copy and paste? The automatic mode does it all with one Google sign-in, and adds a code review and more documents. It needs a little credit at OpenRouter. To see how it works first, click Watch a sample run. It always makes the same counter, with replies we wrote.</p></section>
+<section class="how wrap" id="how"><h2>How Priya gets a trip expense app</h2><ol>
+<li><h3>She signs in once</h3><p>Priya types "an expense tracker for our trip" and presses Start automatically. She picks her Google account and adds a little credit. All three AIs are connected.</p></li>
+<li><h3>They talk it through</h3><p>ChatGPT first writes down what any person would expect, such as: everyone paid the same, so nobody owes anything. Gemini designs the app. Claude and ChatGPT ask it questions. She can read every message.</p></li>
+<li><h3>They build and test</h3><p>Claude builds it. This page runs ChatGPT's checks for real. Two fail, so Claude fixes them. Gemini reviews the code, and ChatGPT marks the app complete.</p></li>
+<li><h3>She installs it</h3><p>Priya downloads the app, its design with diagrams, the technology stack, the code review, the test report and the conversation. A guide shows how to put the app on her laptop and phone.</p></li></ol>
+<p class="note"><b>No credit? Try it free.</b> You use the Gemini, ChatGPT and Claude accounts you are already logged in to. One button copies a message and opens the right one. You paste it, send it, and bring the answer back. That is about four copies for a small app, with fewer documents and no discussion between the three. To only look, click Watch a sample run. It always makes the same counter, with replies we wrote.</p></section>
 <section class="plans wrap" id="plans"><h2>Start free. Pay when you need a record.</h2>
 <p>Free mode uses the accounts you already have. In automatic mode you pay only for the AI models, through your own OpenRouter credit or keys. Pro and Enterprise are for running it on your own computers.</p>
 <div class="tiers">
@@ -167,10 +167,26 @@ async function ask(n,kind,prompt,j){
 }
 const NICE={claude:'Claude',chatgpt:'ChatGPT',gemini:'Gemini'};
 // Reads the object or list in a reply. It forgives the usual slips: a comma too many, and line breaks inside a text.
-function json(raw,open,close){
+function json(raw,open,close,loose){
  raw=String(raw);const cut=raw.slice(raw.indexOf(open),raw.lastIndexOf(close)+1),tidy=cut.replace(/"(?:[^"\\]|\\[\s\S])*"/g,m=>m.replace(/\r?\n/g,'\\n').replace(/\t/g,' ').replace(/\\(?!["\\/bfnrtu])/g,'\\\\')).replace(/("(?:[^"\\]|\\[\s\S])*")|,(?=\s*[}\]])/g,(m,t)=>t||'');
  for(const t of [cut,tidy])try{return JSON.parse(t)}catch{}
- return null;
+ const from=raw.indexOf(open);return from<0?null:mend(raw.slice(from),loose);
+}
+// A patient reader for what survives copy and paste: curly quotes, a quote inside a text, comments, a missing end.
+function mend(s,loose){
+ let i=0,short=false;const Q='"“”„',ws=()=>{for(;;){while(i<s.length&&/[\s\u00a0\ufeff]/.test(s[i]))i++;if(s.startsWith('//',i)){while(i<s.length&&s[i]!=='\n')i++;}else return;}};
+ const text=()=>{let o='';i++;for(;i<s.length;i++){const c=s[i];
+   if(c==='\\'){const d=s[++i];if(d==='u'&&/^[0-9a-f]{4}/i.test(s.slice(i+1))){o+=String.fromCharCode(parseInt(s.slice(i+1,i+5),16));i+=4;}else o+={n:'\n',t:' ',r:'',b:'',f:''}[d]??(d||'');continue;}
+   if(Q.includes(c)&&(i+1>=s.length||/^[\s\u00a0]*(?:[}\]]|:|,\s*(?:["“”„}\]{[]|-?\d|true|false|null|\/\/|[\w$-]+\s*:)|$)/.test(s.slice(i+1,i+60)))){i++;return o;}
+   o+=c;}short=true;return o;};
+ const value=d=>{ws();if(i>=s.length||d>40){short=true;return null;}const c=s[i];
+   if(Q.includes(c))return text();
+   if(c==='{'||c==='['){const arr=c==='[',end=arr?']':'}',o=arr?[]:{};i++;for(let n=0;n<5000;n++){ws();if(i>=s.length){short=true;return o;}if(s[i]===end){i++;return o;}if(s[i]===','){i++;continue;}
+     if(arr){const at=i;const v=value(d+1);if(i===at)return o;o.push(v);}
+     else{let k;if(Q.includes(s[i]))k=text();else{const m=s.slice(i).match(/^[\w$-]+/);if(!m)throw 0;k=m[0];i+=k.length;}ws();if(i>=s.length){short=true;return o;}if(s[i]!==':')throw 0;i++;const v=value(d+1);if(k!=='__proto__')o[k]=v;}}
+     throw 0;}
+   const m=s.slice(i).match(/^(true|false|null|-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)/i);if(!m)throw 0;i+=m[0].length;return JSON.parse(m[0].toLowerCase());};
+ try{const v=value(0);return short&&!loose||!v||typeof v!=='object'?null:v;}catch{return null}
 }
 
 /* ---------- 1b. One sign-in for all three models, through OpenRouter ---------- */
@@ -244,7 +260,7 @@ function refresh(){
  $('ours').hidden=Object.keys(OURS).every(j=>SEAT[j]===OURS[j]);$('same').hidden=SEAT.builder!==SEAT.tester;
  if(LOCAL)return;
  $('login').hidden=on;for(const i of ['planl','recheck','topup','logout'])$(i).hidden=!on;
- {const auto=on&&OR.paid||ready3();$('run').classList.toggle('second',!auto);$('byhand').classList.toggle('second',auto);$('byhand').textContent=auto?'Or do it free, by copy and paste':'Start free';}$('run').textContent=on||ready3()?'Start the team':'Or do it automatically, with one Google sign-in and a little credit';
+ $('runsub').textContent=on&&OR.paid||ready3()?'No copying. They work by themselves.':'No copying. One Google sign-in and a little credit.';$('run').textContent=on||ready3()?'Start the team':'Start automatically';
  if(on)say(OR.note||(OR.paid?`One sign-in, all of them connected. A run stops before it passes $${CAP[OR.lv].toFixed(2)}.`:'One sign-in, all of them connected. Add credit at OpenRouter so they can work by themselves.'));
 }
 const pause=s=>new Promise((ok,no)=>{const t=setTimeout(ok,s*1000);ctl.signal.addEventListener('abort',()=>{clearTimeout(t);no(ctl.signal.reason)},{once:true})});
@@ -288,7 +304,7 @@ async function askLocal(n,prompt){
 }
 async function looks(){
  for(const x of document.querySelectorAll('.plans,.more,nav a,#login,#byhand,#need'))x.id==='need'||x.id==='login'||x.id==='byhand'?x.style.display='none':x.remove();
- $('byhand').hidden=true;$('run').classList.remove('second');document.querySelector('.hero h1 span').textContent='Your own plans.';$('run').textContent='Start the team';$('apps').hidden=false;say('Runs with your own accounts. Looking for the three apps…');
+ $('free').hidden=true;$('runsub').textContent='';document.querySelector('.hero h1 span').textContent='Your own plans.';$('run').textContent='Start the team';$('apps').hidden=false;say('Runs with your own accounts. Looking for the three apps…');
  try{APPS=await local('apps')}catch(e){return say('The apps could not be checked: '+e.message)}
  $('applist').replaceChildren(...Object.keys(NICE).map(n=>{const a=APPS[n],l=el('li');l.style.setProperty('--c',colors[n]);l.append(el('b',{textContent:NICE[n]}),a.ready?' Ready':a.found?' Installed, but not signed in. In a terminal, run ':' Not installed. ');if(!a.ready)l.append(el('code',{textContent:a.found?a.login:a.install}),a.note&&!a.found?' '+a.note:'');return l;}));
  const k=Object.values(APPS).filter(a=>a.ready).length;say(k===3?'All three are ready. They use your own plans, so there is no extra charge per run.':`${k} of 3 ready. A job given to one that isn't ready is done by copy and paste.`);refresh();
@@ -301,52 +317,57 @@ function copyText(t){ // works at once, before the new tab takes over
 }
 const MAC=/Mac|iPhone|iPad/.test(navigator.platform||''),TOUCH=matchMedia('(pointer:coarse)').matches;
 let lastReply='',step=0;
-// Says what is wrong with something that was pasted, or nothing if it is the answer we wait for.
-function notYet(n,kind,t,full){
+const JSONY=['design','tests','sense','agree','walk','entity','read','answer','plan','settle','code','review'];
+// Is this the answer we wait for? "stop" means it can't be, "maybe" means it is unusual, and the visitor decides.
+function lookAt(n,kind,t,full){
  const N=NICE[n];
- if(t.slice(0,60)===full.slice(0,60))return`That is the message for ${N}, not its answer. Send it in ${N}, wait until it has finished, then press the copy button under the answer.`;
- if(t===lastReply)return`That is the answer from the step before. Copy the new answer from ${N}.`;
+ if(t.slice(0,60)===full.slice(0,60))return{stop:`That is the message for ${N}. Send it there first, then copy ${N}'s answer.`};
+ if(t===lastReply)return{stop:`That is the answer from the step before. Copy ${N}'s new answer.`};
  if(kind==='build'||kind==='fix'&&!/QUESTION:/i.test(t)){
-  if(!/<\w[\s\S]*>/.test(t))return`There is no app in that. Press the copy button under ${N}'s whole answer.`;
-  if(!/<\/html>/i.test(t))return`The app is cut off before its end. Wait until ${N} has finished, then copy again.`;
- }else if(['design','tests','sense','agree','walk','entity','read','answer','plan','settle','code','review'].includes(kind)&&!json(t,'{','}'))return`That is not the complete answer. Wait until ${N} has finished, then press the copy button under it.`;
- return'';
+  if(!/<\w[\s\S]*>/.test(t))return{stop:`I can't find the app in what you copied. Copy ${N}'s whole answer.`};
+  return/<\/html>/i.test(t)?{}:{maybe:`The end of the app seems to be missing.`};
+ }
+ return JSONY.includes(kind)&&!json(t,'{','}',true)?{maybe:`This doesn't look like ${N}'s usual answer.`}:{};
 }
-const AGAIN={build:'Your file was cut off or incomplete. Send the complete HTML file again, in one code block and a little shorter.',other:'I could not use your last answer. Send it again as one complete, valid JSON object in one code block. Put a backslash before every double quote inside a text, and write nothing else.'};
-// One card, one step at a time: copy and open, paste and send there, bring the answer back.
+const COPYICON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+// One thing on the screen at a time: first "copy and open", then "paste the answer".
 function paste(n,kind,prompt){
  const N=NICE[n],code=kind==='build'||kind==='fix',full=(prompt+(code?'\nPut the whole file in one code block in your reply, not in an artifact or a canvas.':['arch','lld','docb','doct'].includes(kind)?'\nWrite it in your reply, not in a canvas or an artifact.':'\nPut the JSON in one code block in your reply, not in a canvas or an artifact.')).trim();
  return new Promise((ok,no)=>{
-  const li=el('li'),row=(k,...x)=>{const d=el('div',{className:'do'});d.append(el('i',{textContent:k}),el('div'));d.lastChild.append(...x);return d;},key=t=>el('kbd',{textContent:t});
-  const go=el('button',{textContent:`Copy message and open ${N}`,className:'big'}),back=el('button',{textContent:'Paste the answer',className:'big'}),box=el('textarea',{rows:3,placeholder:`Paste ${N}'s answer here`,hidden:true}),msg=el('p',{className:'hint',role:'status'}),redo=el('button',{className:'quiet',hidden:true,textContent:`Copy a request to send it again`});
-  li.style.setProperty('--c',colors[n]);box.setAttribute('aria-label',`${N}'s answer`);
-  const a=row(1,go,el('small',{textContent:`${N} opens in a new tab, where you are already logged in.`})),b=row(2,el('b',{textContent:`In ${N}: paste and send`}),TOUCH?el('small',{textContent:'Hold a finger on the message box, choose Paste, then press send. Wait until it has finished.'}):el('small'),),c=row(3,el('b',{textContent:`Press the copy button under ${N}'s answer, then come back`}),back,el('small',{textContent:'If your browser asks to allow it, press Allow. After that, answers are picked up by themselves when you come back.'}),msg,redo,box);
-  if(!TOUCH)b.querySelector('small').append('Press ',key(MAC?'⌘':'Ctrl'),' + ',key('V'),', then ',key('Enter'),'. Wait until it has finished.');
-  li.append(el('b',{className:'who',textContent:`Ask ${N} to ${DOES[kind]}`}),a,b,c);
-  const at=k=>[a,b,c].forEach((x,i)=>{x.className='do'+(i<k?' past':i===k?' now':'');x.firstChild.textContent=i<k?'✓':i+1;});at(0);
-  let open=false,tries=0,busy=false;const was=document.title;document.title='Your turn: '+N;
+  const li=el('li'),key=t=>el('kbd',{textContent:t}),was=document.title;let open=false,busy=false,held='';
+  li.style.setProperty('--c',colors[n]);document.title='Your turn: '+N;
+  const go=el('button',{textContent:`Copy and open ${N}`,className:'big'}),one=el('div',{className:'one'}),two=el('div',{className:'two',hidden:true});
+  one.append(el('p',{textContent:`This copies a message for you and opens ${N}.`}),go);
+  const box=el('textarea',{rows:3,placeholder:TOUCH?'Or hold a finger here and choose Paste':`Or press ${MAC?'⌘':'Ctrl'} + V`}),put=el('button',{textContent:`Paste ${N}'s answer`,className:'big'}),how=el('ol',{className:'mini'}),s1=el('li'),s2=el('li'),again=el('button',{className:'link',textContent:`Open ${N} again`});
+  box.setAttribute('aria-label',`${N}'s answer`);
+  if(TOUCH)s1.append('Paste the message and send it.');else s1.append('Press ',key(MAC?'⌘':'Ctrl'),' ',key('V'),' then ',key('Enter'),'.');
+  s2.innerHTML=`When it has finished, press ${COPYICON} copy under the answer.`;how.append(s1,s2,el('li',{textContent:'Come back here.'}));
+  two.append(el('p',{textContent:`In ${N}:`}),how,put,box,again);
+  const ask=el('div',{className:'ask2',hidden:true}),said=el('p',{role:'status'}),peek=el('q'),yes=el('button',{className:'big',textContent:'Continue anyway'}),retry=el('button',{className:'link',textContent:'Paste again'});
+  ask.append(said,peek,yes,retry);li.append(el('b',{className:'who',textContent:`Ask ${N} to ${DOES[kind]}`}),one,two,ask);
+  const show=x=>{one.hidden=x!==one;two.hidden=x!==two;ask.hidden=x!==ask;};
   const end=f=>{ctl.signal.removeEventListener('abort',stop);removeEventListener('focus',home);document.removeEventListener('paste',drop);document.title=was;li.remove();$('hand').hidden=!$('todo').children.length;f();},stop=()=>end(()=>no(ctl.signal.reason));
+  const use=t=>{lastReply=t;end(()=>ok({text:t,cut:false,by:N}));};
   const take=(raw,quiet)=>{
-   const t=String(raw||'').trim();if(!t)return false;
-   const bad=notYet(n,kind,t,full);
-   if(bad){if(!quiet){at(2);msg.textContent=bad;box.value='';if(++tries>1&&t.slice(0,60)!==full.slice(0,60))redo.hidden=false;}return false;}
-   lastReply=t;end(()=>ok({text:t,cut:false,by:N}));return true;
+   const t=String(raw||'').trim();if(!t)return;const r=lookAt(n,kind,t,full);
+   if(!r.stop&&!r.maybe)return use(t);if(quiet)return;
+   box.value='';said.textContent=r.stop||r.maybe;peek.textContent=t.replace(/\s+/g,' ').slice(0,110)+(t.length>110?'…':'');held=t;yes.hidden=!!r.stop;retry.className=r.stop?'big':'link';show(ask);
   };
   const read=async quiet=>{
    if(busy)return;busy=true;
-   try{const t=await navigator.clipboard.readText();if(!t.trim()&&!quiet)msg.textContent=`Nothing is copied yet. Press the copy button under ${N}'s answer first.`;else take(t,quiet);}
-   catch{if(!quiet){box.hidden=false;box.focus();msg.textContent=TOUCH?'Hold a finger on the box below and choose Paste.':`Your browser did not allow that. Press ${MAC?'⌘':'Ctrl'} + V now, and it goes in the box below.`;}}
+   try{const t=await navigator.clipboard.readText();if(t.trim())take(t,quiet);else if(!quiet)box.focus();}
+   catch{if(!quiet){box.focus();box.placeholder=TOUCH?'Hold a finger here and choose Paste':`Press ${MAC?'⌘':'Ctrl'} + V now`;box.classList.add('look');}}
    finally{busy=false}
   };
-  // Back on this page: the answer is picked up by itself, but only if the visitor allowed it, and only while we wait for one.
-  const home=async()=>{if(!open)return;at(2);try{if((await navigator.permissions.query({name:'clipboard-read'})).state==='granted')setTimeout(()=>li.isConnected&&read(true),150)}catch{}};
-  const drop=e=>{if(e.target===$('task'))return;const t=e.clipboardData?.getData('text');if(t){e.preventDefault();take(t);}}; // Ctrl+V anywhere on the page works too
-  go.onclick=()=>{
-   if(!copyText(full)){const m=el('textarea',{value:full,readOnly:true,rows:4});a.lastChild.append(el('small',{textContent:'Your browser blocked the copy. Select all of this text and copy it yourself:'}),m);m.select();}
-   open=true;at(1);window.open(SITE[n],'_blank','noopener');
+  // Back on this page: a complete answer is picked up by itself, but only if the visitor allowed it, and only while we wait for one.
+  const home=async()=>{if(!open||!ask.hidden)return;try{if((await navigator.permissions.query({name:'clipboard-read'})).state==='granted')setTimeout(()=>li.isConnected&&read(true),150)}catch{}};
+  const drop=e=>{if(e.target===$('task')||!open)return;const t=e.clipboardData?.getData('text');if(t){e.preventDefault();take(t);}}; // Ctrl+V anywhere on the page works
+  const launch=()=>{
+   if(!copyText(full)&&!li.querySelector('.full')){const m=el('textarea',{value:full,readOnly:true,rows:4,className:'full'});two.prepend(el('p',{textContent:'Your browser blocked the copy. Copy this text yourself:'}),m);}
+   open=true;show(two);window.open(SITE[n],'_blank','noopener');
   };
-  back.onclick=()=>read(false);redo.onclick=()=>{copyText(code?AGAIN.build:AGAIN.other);msg.textContent=`Copied. Go back to the same ${N} chat, paste it, send it, and copy the new answer.`;};
-  box.oninput=()=>{clearTimeout(box.t);box.t=setTimeout(()=>take(box.value),400)};
+  go.onclick=again.onclick=launch;put.onclick=()=>read(false);yes.onclick=()=>use(held);retry.onclick=()=>{show(two);box.focus();};
+  box.oninput=()=>{clearTimeout(box.t);box.t=setTimeout(()=>take(box.value),300)};
   addEventListener('focus',home);document.addEventListener('paste',drop);ctl.signal.addEventListener('abort',stop,{once:true});
   if(kind==='fix'||kind==='settle')$('turn').textContent=kind==='fix'?'Extra step: some checks failed':'Extra step: one question';
   $('todo').append(li);$('hand').hidden=false;$('hand').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});go.focus({preventScroll:true});
@@ -484,7 +505,7 @@ let job=null;
 async function ask1(n,kind,prompt){
  status(`${nm(n)} is ${DOING[kind]}`);let r=await ask(org(n),kind,GUARD+P(prompt),n);
  // One slip in the format must not lose a whole review, so it gets one more chance to write the same answer properly
- if(['design','tests','sense','agree','walk','read','answer','settle','code','review'].includes(kind)&&!json(r.text,'{','}')){
+ if(['design','tests','sense','agree','walk','read','answer','settle','code','review'].includes(kind)&&!job.quick&&!json(r.text,'{','}')){
   status(`${nm(n)} is writing its answer again`);
   r=await ask(org(n),kind,GUARD+P(prompt)+`\n${fence('your last answer',r.text,9000)}\nYour last answer could not be read, because it is not valid JSON. Send the same answer again as one valid JSON object. Put a backslash before every double quote inside a text, write no line breaks inside a text, and add nothing before or after the object.`,n);
  }
@@ -706,7 +727,7 @@ async function prove(p){
  const x=(await runTests(code,[c])).results[1];p.why=x.why;
  return p.state=x.ok?'wrong':/no element with data-testid/.test(x.why)?'unproven':(p.test=c,'proven');
 }
-const worksText=()=>{const n=`${job.best.run.passed} of ${job.best.run.total} checks passed`,d=job.doubts.length;return d?`It works in every check. ${n}. ⟦T⟧ has ${d===1?'a doubt':d+' doubts'} that no check could prove, so look at ${d===1?'it':'them'} yourself.`:job.tips.length?`Works, with small suggestions. ${n}, and ⟦T⟧ found nothing broken.`:`It works. ${n}. What ⟦T⟧ still objected to worked when the app tried it.`};
+const worksText=()=>{const n=`${job.best.run.passed} of ${job.best.run.total} checks passed`,d=job.doubts.length;return job.review.plain?`It passed every check. ${n}. The review by ⟦T⟧ came as plain text, so read it below and decide yourself.`:d?`It works in every check. ${n}. ⟦T⟧ has ${d===1?'a doubt':d+' doubts'} that no check could prove, so look at ${d===1?'it':'them'} yourself.`:job.tips.length?`Works, with small suggestions. ${n}, and ⟦T⟧ found nothing broken.`:`It works. ${n}. What ⟦T⟧ still objected to worked when the app tried it.`};
 const listText=()=>(job.doubts.length?'\n\nNot proven:\n'+job.doubts.map(t=>`- ${t}`).join('\n'):'')+(job.tips.length?'\n\nSmall suggestions:\n'+job.tips.map(t=>`- ${t}`).join('\n'):'');
 const STATE={small:'small',unproven:'not proven',proven:'proven, the check fails',wrong:'the app tried it, and it works'};
 const spec=()=>`${senseFence()}${archFence()}\n${job.qa.length?fence('questions and answers in the team',qaText())+'\n':''}`;
@@ -717,7 +738,7 @@ async function signOff(task,rounds){
  for(let i=0;i<rounds;i++){ // sent back twice at most
   if(!job.best.run.all)break;
   const before=job.review;
-  const r=await ask1('tester','review',`${intro('tester',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by ⟦B⟧',job.best.code,60000)}\n${before?fence('what you asked ⟦B⟧ to fix last time',before.probs.map(p=>'- '+p.text).join('\n')||before.message)+'\nThis is a new version. Check that each of those points is fixed. Do not raise any other small point now. Add something new only if it is broken.\n'+(job.said?fence('what ⟦B⟧ said about its last change',job.said)+'\n':'')+(before.wrong.length?fence('claims you made that the app tried, and that work',before.wrong.map(t=>'- '+t).join('\n'))+'\nDo not repeat these.\n':''):'Review the software against every requirement in the architecture, and its data against the entity design. All checks passed, so look for what they miss. '}Work each everyday situation through the code with the real numbers. Then ask yourself whether a normal person would accept every number and sentence it shows. Be strict about things that do not work, and do not ask for extras. List everything you find now, because you can\'t add small points later.\nSort every finding. "broken": a person can\'t do something the architecture asks for, gets a wrong result, loses data or is put at risk. "small": it works, but its look, size, wording or code could be better. When in doubt, it is small.\nEvery broken problem needs "check": steps in the same format as your tests, on a fresh page, ending with is, see or gone. Use only data-testid ids that are in the code. The check must fail on this version and pass once it is fixed. Work out the expected value carefully, because the app runs it: if it passes, your claim is dropped. If steps can't show the problem, leave check out and say in the text how a person can see it.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","result":"works","why":"evidence in the code, under 20 words"}],"problems":[{"text":"what ⟦B⟧ must fix","kind":"broken","check":[["click","add"],["is","count","1"]]}]}. result is works, small or broken. Set complete to false if anything is broken or small.`),v=json(r.text,'{','}');
+  const r=await ask1('tester','review',`${intro('tester',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by ⟦B⟧',job.best.code,60000)}\n${before?fence('what you asked ⟦B⟧ to fix last time',before.probs.map(p=>'- '+p.text).join('\n')||before.message)+'\nThis is a new version. Check that each of those points is fixed. Do not raise any other small point now. Add something new only if it is broken.\n'+(job.said?fence('what ⟦B⟧ said about its last change',job.said)+'\n':'')+(before.wrong.length?fence('claims you made that the app tried, and that work',before.wrong.map(t=>'- '+t).join('\n'))+'\nDo not repeat these.\n':''):'Review the software against every requirement in the architecture, and its data against the entity design. All checks passed, so look for what they miss. '}Work each everyday situation through the code with the real numbers. Then ask yourself whether a normal person would accept every number and sentence it shows. Be strict about things that do not work, and do not ask for extras. List everything you find now, because you can\'t add small points later.\nSort every finding. "broken": a person can\'t do something the architecture asks for, gets a wrong result, loses data or is put at risk. "small": it works, but its look, size, wording or code could be better. When in doubt, it is small.\nEvery broken problem needs "check": steps in the same format as your tests, on a fresh page, ending with is, see or gone. Use only data-testid ids that are in the code. The check must fail on this version and pass once it is fixed. Work out the expected value carefully, because the app runs it: if it passes, your claim is dropped. If steps can't show the problem, leave check out and say in the text how a person can see it.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","result":"works","why":"evidence in the code, under 20 words"}],"problems":[{"text":"what ⟦B⟧ must fix","kind":"broken","check":[["click","add"],["is","count","1"]]}]}. result is works, small or broken. Set complete to false if anything is broken or small.`),v=json(r.text,'{','}')||(job.quick?{plain:true,complete:false,message:'I wrote my review as plain text.',problems:[{text:r.text.replace(/\s+/g,' ').slice(0,280),kind:'small'}]}:null);
   const probs=list(v?.problems).map(p=>({text:str(typeof p==='string'?p:p?.text,300),small:p?.kind==='small',check:p?.check})).filter(p=>p.text).slice(0,8);
   const reqs=list(v?.requirements).slice(0,12).map(q=>({id:str(q?.id,80),pass:q?.pass===true||q?.result==='works',small:q?.result==='small',why:str(q?.why,300)}));
   const complete=v?.complete===true&&reqs.every(q=>q.pass)&&!probs.some(p=>!p.small);
@@ -725,7 +746,7 @@ async function signOff(task,rounds){
   if(probs.some(p=>!p.small))status('Trying what ⟦T⟧ reported');
   for(const p of probs)if(p.small)p.state='small';else await prove(p);
   const left=probs.filter(p=>p.state!=='wrong'),proven=probs.filter(p=>p.state==='proven');
-  job.review={complete,read:!!v,message:str(v?.message),reqs,probs:left,wrong:[...(before?.wrong||[]),...probs.filter(p=>p.state==='wrong').map(p=>p.text)]};
+  job.review={complete,plain:v?.plain===true,read:!!v,message:str(v?.message),reqs,probs:left,wrong:[...(before?.wrong||[]),...probs.filter(p=>p.state==='wrong').map(p=>p.text)]};
   if(complete||!v)break;
   post1('tester','builder',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p.text} (${STATE[p.state]})`).join('\n'):''}`,proven.length?'Problems proven':'Points from the review');
   if(proven.length){ // real, so it becomes one of the checks. The builder fixes it, or shows that the check is wrong
@@ -759,16 +780,17 @@ async function quick(task,hid){
  post1('you','architect',task);if(hid)note('The app hid a password, user name or key in your request. It is not in the messages you copy.');
  // 1. Design, in one message
  trail(0);
- const a=await ask1('architect','design',`${intro('architect',task)}Design this software. Make the decisions yourself. If the request is too big, design the most useful first version and put the rest under outOfScope.\nThink like the person who will use it: work a few ordinary cases through your rules with real numbers, also when the same thing is done several times or everything is equal. Add up exact values and round once at the end, so that small differences can't pile up. If a rule gives an answer that a normal person would call wrong, change the rule.\nRules for entities: every entity has a primary key. For one-to-many, the "many" side has a foreign key to the "one" side, with ref naming that entity. Never use many-to-many: put an entity between the two.\nRules for steps: the main journey of the data in 4 to 9 steps, with phase Input, Check, Process, Save or Output, in that order. gives is a short name for the data that comes out. takes lists data written exactly like the gives of an earlier step. An Input step takes nothing.\nReply with only JSON:\n{"app":"short name","goal":"","requirements":["what a tester can check, 3 to 8 of them"],"screens":"","rules":["rules and edge cases"],"outOfScope":[""],"parts":[{"name":"Expense form","kind":"screen, logic or storage","does":"under 15 words"}],"flows":[{"from":"Expense form","to":"Split rules","what":"a new expense"}],"entities":[{"name":"Expense","purpose":"","fields":[{"name":"id","type":"text","key":"primary","rule":"unique"},{"name":"tripId","type":"text","key":"foreign","ref":"Trip","rule":"required"}]}],"relations":[{"from":"Trip","to":"Expense","kind":"one-to-many","meaning":""}],"steps":[{"phase":"Input","step":"Enter an expense","part":"Expense form","takes":[],"gives":"typed expense"}],"stack":[{"layer":"Storage","choice":"localStorage","why":""}]}`),v=json(a.text,'{','}')||{};
+ const a=await ask1('architect','design',`${intro('architect',task)}Design this software. Make the decisions yourself. If the request is too big, design the most useful first version and put the rest under outOfScope.\nThink like the person who will use it: work a few ordinary cases through your rules with real numbers, also when the same thing is done several times or everything is equal. Add up exact values and round once at the end, so that small differences can't pile up. If a rule gives an answer that a normal person would call wrong, change the rule.\nRules for entities: every entity has a primary key. For one-to-many, the "many" side has a foreign key to the "one" side, with ref naming that entity. Never use many-to-many: put an entity between the two.\nRules for steps: the main journey of the data in 4 to 9 steps, with phase Input, Check, Process, Save or Output, in that order. gives is a short name for the data that comes out. takes lists data written exactly like the gives of an earlier step. An Input step takes nothing.\nReply with only JSON:\n{"app":"short name","goal":"","requirements":["what a tester can check, 3 to 8 of them"],"screens":"","rules":["rules and edge cases"],"outOfScope":[""],"parts":[{"name":"Expense form","kind":"screen, logic or storage","does":"under 15 words"}],"flows":[{"from":"Expense form","to":"Split rules","what":"a new expense"}],"entities":[{"name":"Expense","purpose":"","fields":[{"name":"id","type":"text","key":"primary","rule":"unique"},{"name":"tripId","type":"text","key":"foreign","ref":"Trip","rule":"required"}]}],"relations":[{"from":"Trip","to":"Expense","kind":"one-to-many","meaning":""}],"steps":[{"phase":"Input","step":"Enter an expense","part":"Expense form","takes":[],"gives":"typed expense"}],"stack":[{"layer":"Storage","choice":"localStorage","why":""}]}`),v=json(a.text,'{','}',true)||{},raw=Object.keys(v).length?'':a.text.trim();
  job.name=str(v.app,30).replace(/[*_`#<>]/g,'')||'My app';
  job.arch=mask(`# ${job.name}\n## Goal\n${str(v.goal)||task}\n## What it must do\n${lines(v.requirements,8).map((x,i)=>`${i+1}. R${i+1}: ${x.replace(/^R\d+[:.]?\s*/i,'')}`).join('\n')||'1. R1: '+task}\n## Screens and layout\n${str(v.screens,1500)||'One clear screen.'}\n## Rules and edge cases\n${lines(v.rules).map(x=>`- ${x}`).join('\n')||'- None were named.'}\n## Out of scope\n${lines(v.outOfScope).map(x=>`- ${x}`).join('\n')||'- Nothing was named.'}`).replace(/⟦\d⟧/g,'');
+ if(raw){job.arch=mask(raw).replace(/⟦\d⟧/g,'').slice(0,9000);job.name=(raw.match(/^#\s+(.+)$/m)?.[1]||task).replace(/[*_`#<>]/g,'').trim().slice(0,30)||'My app';note('The design came as plain text, so there are no diagrams this time.');}
  post1('architect','team',job.arch,'Architecture');
  const d=cleanFlow(v,cleanDesign(v));d.faults=[...designFaults(d),...flowFaults(d)].slice(0,14);
  if(d.entities.length){job.design=d;post1('architect','team',designText(true),'Entity design');if(d.faults.length)note(`The app checked the design and found ${d.faults.length===1?'a gap':d.faults.length+' gaps'}. ⟦B⟧ will close ${d.faults.length===1?'it':'them'}.`);}
  mark1('arch');mark1('stack');
  // 2. Everyday examples and tests, in one message
  phase(1);trail(1);
- const b=await ask1('tester','tests',`${intro('tester',task)}Do two things, in this order.\nFIRST, from the customer request alone and before you look at the design: write three everyday situations on which any sensible person would agree. Use ordinary amounts that do not divide evenly, such as 100 between three people. One usual case, one where everything is equal or cancelled out after several actions so nothing is left over, and one where a person changes their mind. Work each result out twice and check that the totals balance.\nTHEN read the design. Work each situation through its rules by hand. Where the design gives something else than a person expects, write a correction for ⟦B⟧. Then write the checks. First one for each situation, named "Everyday 1: " and so on, with every action in order and up to 40 steps. Then 3 to 5 more of up to 15 steps, each naming the requirement it covers.\n${archFence()}\nEach check starts from a fresh page. Each step is [action, data-testid, value]. Actions: click, type (sets the value, and also picks an option in a dropdown by its text), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). A check can only read the visible text of an element, or the value of a field. Use short ids made of letters, digits and hyphens. Do not test styling or saved data.\nReply with only JSON: {"situations":[{"name":"under 8 words","does":"under 50 words","expects":"under 30 words"}],"corrections":["what the design gets wrong, and the right rule"],"message":"one sentence to ⟦B⟧","tests":[{"name":"Everyday 1: adds one","steps":[["click","add"],["is","count","1"]]}]}`),w=json(b.text,'{','}')||{};
+ const b=await ask1('tester','tests',`${intro('tester',task)}Do two things, in this order.\nFIRST, from the customer request alone and before you look at the design: write three everyday situations on which any sensible person would agree. Use ordinary amounts that do not divide evenly, such as 100 between three people. One usual case, one where everything is equal or cancelled out after several actions so nothing is left over, and one where a person changes their mind. Work each result out twice and check that the totals balance.\nTHEN read the design. Work each situation through its rules by hand. Where the design gives something else than a person expects, write a correction for ⟦B⟧. Then write the checks. First one for each situation, named "Everyday 1: " and so on, with every action in order and up to 40 steps. Then 3 to 5 more of up to 15 steps, each naming the requirement it covers.\n${archFence()}\nEach check starts from a fresh page. Each step is [action, data-testid, value]. Actions: click, type (sets the value, and also picks an option in a dropdown by its text), press (a key such as Enter), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains). A check can only read the visible text of an element, or the value of a field. Use short ids made of letters, digits and hyphens. Do not test styling or saved data.\nReply with only JSON: {"situations":[{"name":"under 8 words","does":"under 50 words","expects":"under 30 words"}],"corrections":["what the design gets wrong, and the right rule"],"message":"one sentence to ⟦B⟧","tests":[{"name":"Everyday 1: adds one","steps":[["click","add"],["is","count","1"]]}]}`),w=json(b.text,'{','}',true)||{};
  job.sense=list(w.situations).slice(0,3).map(x=>({name:str(x?.name,80),does:mask(str(x?.does,500)),expects:mask(str(x?.expects,300))})).filter(x=>x.does&&x.expects);job.tests=cleanTests(w.tests,9);job.planSaid=str(w.message);
  if(job.sense.length)post1('tester','team',job.sense.map((x,i)=>`${i+1}. **${x.name||'Everyday use'}.** ${x.does} **Expected:** ${x.expects}`).join('\n'),'What a person expects');
  for(const c of lines(w.corrections,5)){job.qa.push({from:'tester',to:'builder',q:c,a:'Passed on as a correction of the design.'});post1('tester','builder',c,'Correction of the design');}
