@@ -67,7 +67,9 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 .text{overflow-wrap:anywhere}.text p{margin:4px 0 8px}.text ul,.text ol{margin:4px 0 8px;padding-left:1.3em}.text h2,.text h3,.text h4,.text h5{font-size:1.06rem;margin:14px 0 2px}.text h2{font-size:1.25rem}.text pre{overflow:auto;background:var(--bg);padding:10px;border-radius:10px;font-size:.85rem}.text td{border:1px solid var(--line);padding:4px 8px}.msg summary{cursor:pointer;color:var(--link);font-weight:600}
 .aside{color:var(--soft);font-size:.94rem;max-width:640px;margin:0 0 20px}
 #out h3{font-size:1.4rem;letter-spacing:-.02em}#out iframe{width:100%;height:340px;border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line);background:#fff;color-scheme:light;margin-top:6px}.small{font-size:.9rem;color:var(--soft);margin:8px 0 16px}#out .go{display:inline-block;margin-bottom:14px}
-#gets{list-style:none;margin:10px 0 0;padding:0}#gets li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);color:var(--soft)}#gets li.ready{color:var(--ink)}#gets span{margin-right:auto}#gets .quiet{padding:5px 12px}
+#fold{margin-top:6px}#fold summary{cursor:pointer;color:var(--link);font-weight:600;padding:11px 0;border-top:1px solid var(--line)}
+#gets,#docs{list-style:none;margin:10px 0 0;padding:0}#docs{margin:0}#gets li,#docs li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);color:var(--soft)}#gets li.ready,#docs li.ready{color:var(--ink)}#gets span,#docs span{margin-right:auto}#docs .quiet{padding:5px 12px}
+.text figure,#reader figure{margin:1em 0;overflow:auto}@media(max-width:700px){figure svg{max-width:none!important}}
 #reader{border:0;border-radius:18px;padding:26px 30px;max-width:min(760px,94vw);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink)}#reader::backdrop{background:#120c4ab0}#reader>button{float:right}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 @media(max-width:900px){#board{grid-template-columns:minmax(0,1fr);height:auto}#chat{max-height:75vh;border-right:0;border-bottom:1px solid var(--line)}#chat,#out,.bar,#hand{padding-left:18px;padding-right:18px}#status{margin-left:0}}
@@ -103,21 +105,21 @@ footer.wrap{padding-top:26px;padding-bottom:34px;color:var(--soft);font-size:.95
 <div class="youpick">ChatGPT, tester: 5 of 5. Complete.</div>
 <div class="toy"><h3>Bill splitter</h3><div class="in"><label>Bill<input id="x1" type="number" min="0" value="100"></label><label>Tip %<input id="x2" type="number" min="0" value="10"></label><label>People<input id="x3" type="number" min="1" step="1" value="3"></label></div><div class="sum"><output id="x4" for="x1 x2 x3">36.67</output><span id="x5">each, 0.01 extra</span></div></div>
 <p class="cap">An example we wrote. The calculator works, so try it.</p></div></main></div>
-<section id="need" class="wrap" hidden><h2>Signed in. They need credit to work by themselves.</h2><p>Your Google sign-in connects Claude, ChatGPT and Gemini. Claude and ChatGPT charge for every request that comes from an app, even if you have a free or paid plan on their own websites. The low-cost versions are meant to keep a small app to a few cents, and a run stops before it passes $0.50.</p><p><a class="go" href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credit at OpenRouter</a></p><p>Then come back and press Start the team. No credit? Use your free accounts instead. You carry each message by copy and paste, 10 or more times.</p></section>
+<section id="need" class="wrap" hidden><h2>Signed in. They need credit to work by themselves.</h2><p>Your Google sign-in connects Claude, ChatGPT and Gemini. Claude and ChatGPT charge for every request that comes from an app, even if you have a free or paid plan on their own websites. The low-cost versions are meant to keep a small app to a few cents, and a run stops before it passes $0.50.</p><p><a class="go" href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credit at OpenRouter</a></p><p>Then come back and press Start the team. No credit? Use your free accounts instead. You carry each message by copy and paste, 13 or more times.</p></section>
 <section id="space" hidden><div class="bar"><ol id="phases"></ol><span id="status" role="status"></span><button id="stop" disabled>Stop</button></div>
 <div id="hand" hidden><h3>Your turn</h3><p>On free accounts nothing happens until you do this. Press the button, paste into the new tab and send. Then copy the whole reply and paste it back here.</p><ol id="todo"></ol></div>
 <div id="board"><div id="chat" role="log" aria-label="Conversation between the three" tabindex="0"></div><aside id="out"></aside></div></section>
 <dialog id="reader"><button class="quiet">Close</button><h3></h3><div class="text"></div></dialog>
 <section class="how wrap" id="how"><h2>How Priya gets a trip expense app</h2><ol>
 <li><h3>She signs in once</h3><p>Priya types "an expense tracker for our trip" and presses the yellow button. She picks her Google account, and all three AIs are connected. She keeps our usual team, but could give any job to any of them.</p></li>
-<li><h3>They talk it through</h3><p>Gemini writes the architecture. Claude asks Gemini what to do with odd cents. ChatGPT asks Claude how amounts will be shown. She can read every message.</p></li>
-<li><h3>They build and test</h3><p>Claude builds it. The page runs ChatGPT's checks for real. Two fail, so Claude fixes them. ChatGPT reviews it and marks it complete.</p></li>
-<li><h3>She installs it</h3><p>Priya downloads the app, the architecture, builder and tester documents, and the conversation. A guide shows how to put the app on her laptop and phone.</p></li></ol>
+<li><h3>They talk it through</h3><p>Gemini writes the design, with diagrams of the data and each step. Claude asks Gemini what to do with odd cents. ChatGPT asks Claude how amounts will be shown. She can read every message.</p></li>
+<li><h3>They build and test</h3><p>Claude builds it. The page runs ChatGPT's checks for real. Two fail, so Claude fixes them. Gemini reviews the code, and ChatGPT marks the app complete.</p></li>
+<li><h3>She installs it</h3><p>Priya downloads the app, the high-level and low-level design, the technology stack, the code review, the builder and tester documents, and the conversation. Passwords and keys the page recognises are hidden. A guide shows how to put the app on her laptop and phone.</p></li></ol>
 <p class="note">The three need credit at OpenRouter, because Claude and ChatGPT are free only on their own websites. To see how it works first, click Watch a sample run. It always makes the same counter, with replies we wrote.</p></section>
 <section class="plans wrap" id="plans"><h2>Start free. Pay when you need a record.</h2>
 <p>The website does the whole job for free. You pay only for the AI models, through your own OpenRouter credit or keys. Pro and Enterprise are for running it on your own computers.</p>
 <div class="tiers">
-<div><h3>Free</h3><p class="price">$0</p><p class="per">₹0. Open source, MIT licence</p><ul><li>This website: architect, builder and tester with one sign-in</li><li>The app, three documents and the conversation log</li><li>The API, the command line and Slack, on your own computer or server</li><li>Messages to Teams, Google Chat, email and your cloud</li></ul><a class="go" href="api.html">Set up the API</a></div>
+<div><h3>Free</h3><p class="price">$0</p><p class="per">₹0. Open source, MIT licence</p><ul><li>This website: architect, builder and tester with one sign-in</li><li>The app, its design, code review and test documents, and the conversation log</li><li>The API, the command line and Slack, on your own computer or server</li><li>Messages to Teams, Google Chat, email and your cloud</li></ul><a class="go" href="api.html">Set up the API</a></div>
 <div><h3>Pro</h3><p class="price">$39</p><p class="per">about ₹3,630, one time. 1 person, any number of their computers</p><p class="soon">Opening soon</p><ul><li>Everything in Free</li><li>Run history that survives a restart</li><li>The cost of every run, as a list or a spreadsheet file</li><li>One monthly budget across all your API runs</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Pro">Email me when Pro opens</a></div>
 <div><h3>Enterprise</h3><p class="price">$2,490</p><p class="per">about ₹2,31,570, per year. Up to 50 people</p><p class="soon">Opening soon</p><ul><li>Everything in Pro, for the whole company</li><li>Company sign-in, with Microsoft, Google or Okta</li><li>Named approvers, and a log of who approved what, as a file for your auditor</li><li>Your company's own AI models on Azure, AWS or Google Cloud</li><li>Help connecting it to your systems</li></ul><a class="go alt" href="mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20Enterprise">Talk to us about Enterprise</a></div>
 </div>
@@ -283,12 +285,12 @@ async function looks(){
 }
 /* ---------- 1c. Free accounts: the visitor carries each prompt to Claude, ChatGPT or Gemini and brings the reply back ---------- */
 const SITE={claude:'https://claude.ai/new',chatgpt:'https://chatgpt.com/',gemini:'https://gemini.google.com/app'};
-const DOES={arch:'design the architecture',read:'read the architecture',answer:'answer questions',plan:'write the tests',build:'build the software',fix:'fix the problems',settle:'answer the builder',review:'review the software',docb:'write the builder document',doct:'write the tester document'};
+const DOES={arch:'design the architecture',entity:'design the data and its flow',read:'read the architecture',answer:'answer questions',plan:'write the tests',build:'build the software',fix:'fix the problems',settle:'answer the builder',review:'review the software',code:'review the code',lld:'write the low-level design',docb:'write the builder document',doct:'write the tester document'};
 function copyText(t){ // works at once, before the new tab takes over
  const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
 }
 function paste(n,kind,prompt){
- const full=prompt+(kind==='build'||kind==='fix'?'\nPut the whole file in one code block in your reply, not in an artifact or a canvas.':'')+(['arch','docb','doct'].includes(kind)?'\nWrite it in your reply, not in a canvas or an artifact.':'');
+ const full=prompt+(kind==='build'||kind==='fix'?'\nPut the whole file in one code block in your reply, not in an artifact or a canvas.':'')+(['arch','lld','docb','doct'].includes(kind)?'\nWrite it in your reply, not in a canvas or an artifact.':'');
  return new Promise((ok,no)=>{
   const li=el('li'),box=el('textarea',{rows:2,placeholder:`Paste ${NICE[n]}'s whole reply here`}),go=el('button',{textContent:`Copy, then open ${NICE[n]}`}),msg=el('p',{className:'hint',role:'status'});
   li.style.setProperty('--c',colors[n]);box.setAttribute('aria-label',`${NICE[n]}'s reply`);
@@ -298,7 +300,7 @@ function paste(n,kind,prompt){
    const t=box.value.trim();if(!t)return;
    if(t.slice(0,60)===full.trim().slice(0,60)){msg.textContent='That is the prompt, not the reply. In '+NICE[n]+', press send, wait for the answer, then use the copy button under it.';box.value='';return;}
    if((kind==='build'||kind==='fix'&&!/QUESTION:/i.test(t))&&!/<\w[\s\S]*>/.test(t)){msg.textContent='There is no code in that. Copy the whole reply, with its code block.';box.value='';return;}
-   if(['read','answer','plan','settle','review'].includes(kind)&&!/[\[{]/.test(t)){msg.textContent='The answer should be inside brackets, like { ... }. Copy the whole reply.';box.value='';return;}
+   if(['entity','read','answer','plan','settle','code','review'].includes(kind)&&!/[\[{]/.test(t)){msg.textContent='The answer should be inside brackets, like { ... }. Copy the whole reply.';box.value='';return;}
    end(()=>ok({text:t,cut:false,by:NICE[n]}));
   };
   go.onclick=()=>{if(copyText(full))msg.textContent=`Copied. In ${NICE[n]}, paste it, send it, then copy the reply and paste it here.`;
@@ -319,8 +321,8 @@ const SUSPECT=/(ignore|disregard|forget)\s+(all\s+|any\s+|the\s+|your\s+)*(previ
 
 /* ---------- 3. Runner: sandbox with no network, no access to this page or its keys ---------- */
 const OPS=['click','type','press','see','is','gone'];
-const cleanTests=t=>(Array.isArray(t)?t:[]).map(x=>({name:String(x?.name||'test').slice(0,90),steps:(Array.isArray(x?.steps)?x.steps:[]).map(s=>[].concat(s).map(String))}))
- .filter(x=>x.steps.length&&x.steps.length<=15&&x.steps.every(s=>OPS.includes(s[0])&&/^[\w-]{1,40}$/.test(s[1]||''))).slice(0,6);
+const cleanTests=(t,n=6)=>(Array.isArray(t)?t:[]).map(x=>({name:String(x?.name||'test').slice(0,90),steps:(Array.isArray(x?.steps)?x.steps:[]).map(s=>[].concat(s).map(String))}))
+ .filter(x=>x.steps.length&&x.steps.length<=15&&x.steps.every(s=>OPS.includes(s[0])&&/^[\w-]{1,40}$/.test(s[1]||''))).slice(0,n);
 function harness(nonce,steps){ // runs inside the sandbox, before the build's own code
  document.currentScript.remove();
  const send=parent.postMessage.bind(parent),errs=[],later=setTimeout.bind(window),wait=ms=>new Promise(r=>later(r,ms));
@@ -407,7 +409,7 @@ const org=j=>(job&&job.seat||SEAT)[j];
 const nm=j=>{const o=org(j);return NICE[o]+(Object.keys(JOBS).filter(k=>org(k)===o).length>1?' the '+JOBS[j]:'')};
 const P=t=>String(t).replace(/⟦([ABT])⟧/g,(_,k)=>nm({A:'architect',B:'builder',T:'tester'}[k]));
 const byName=t=>{t=String(t||'').toLowerCase();return Object.keys(JOBS).find(j=>t.includes(j))||Object.keys(JOBS).find(j=>t.includes(NICE[org(j)].toLowerCase()))};
-const LIMITS='The software is one self-contained web app in a single HTML file. It must work offline on a laptop and on a phone: no server, no network, no external libraries, fonts or images. It may remember data on the device with localStorage, but only inside try/catch, and it must still work when that fails.\n';
+const LIMITS='Never write a password, user name, key, token or other credential in the software, a document or a message.\n'+'The software is one self-contained web app in a single HTML file. It must work offline on a laptop and on a phone: no server, no network, no external libraries, fonts or images. It may remember data on the device with localStorage, but only inside try/catch, and it must still work when that fails.\n';
 const RULES='Rules: one complete HTML file with all CSS and JavaScript inline, a <title> and a viewport meta tag. Make it clear and pleasant on a phone and a laptop. Do not use the network, external libraries, fonts or images, cookies, eval, or alert/confirm/prompt. Use localStorage only inside try/catch.\n';
 const contract=tests=>tests.length?`⟦T⟧ will run these checks for real. Put data-testid="<id>" on the matching elements.\nEach step is [action, data-testid, value]. click, type (sets the value), press (a key), see (text contains), is (text equals exactly), gone (hidden, missing or no longer contains).\n${JSON.stringify(tests)}\n`:'';
 function codeOf(t){
@@ -423,31 +425,219 @@ const intro=(n,task)=>`You are ${nm(n)}, the ${JOBS[n]} in a team of three. ⟦A
 let job=null;
 // One reply from one teammate. Text from the others is always fenced as data before it gets here.
 async function ask1(n,kind,prompt){status(`${nm(n)} is ${DOING[kind]}`);const r=await ask(org(n),kind,GUARD+P(prompt),n);if(SUSPECT.test(r.text)&&kind!=='build'&&kind!=='fix')note('This reply has wording that looks like instructions to another AI. It was passed on only as information.');return r;}
-const DOING={arch:'designing the architecture',read:'reading the architecture',answer:'answering',plan:'writing the tests',build:'building the software',fix:'fixing the problems',settle:'answering ⟦B⟧',review:'checking the finished software',docb:'writing the builder document',doct:'writing the tester document'};
+const DOING={arch:'designing the architecture',entity:'designing the data and its flow',read:'reading the architecture',answer:'answering',plan:'writing the tests',build:'building the software',fix:'fixing the problems',settle:'answering ⟦B⟧',review:'checking the finished software',code:'reviewing the code',lld:'writing the low-level design',docb:'writing the builder document',doct:'writing the tester document'};
 
-async function develop(task,sample){
+// ---- The design as data: parts of the app, and entities with fields, keys and relations. The app checks it and draws it.
+const KINDS=['screen','logic','storage'];
+function cleanDesign(v){
+ const low=s=>String(s).trim().toLowerCase();
+ const entities=list(v?.entities).slice(0,8).map(e=>({name:str(e?.name,40),purpose:str(e?.purpose,160),fields:list(e?.fields).slice(0,14).map(f=>({name:str(f?.name,40),type:str(f?.type,30)||'text',key:/^pri/i.test(f?.key)?'primary':/^for/i.test(f?.key)?'foreign':'',ref:str(f?.ref,40),rule:str(f?.rule,140)})).filter(f=>f.name)})).filter(e=>e.name);
+ const find=n=>entities.find(e=>low(e.name)===low(n))?.name||String(n||'').trim();
+ entities.forEach(e=>e.fields.forEach(f=>{if(f.ref)f.ref=find(f.ref);}));
+ const relations=list(v?.relations).slice(0,14).map(r=>({from:find(str(r?.from,40)),to:find(str(r?.to,40)),kind:/^one.to.one/i.test(r?.kind)?'one-to-one':/^many.to.many/i.test(r?.kind)?'many-to-many':'one-to-many',meaning:str(r?.meaning,140)}));
+ const parts=list(v?.parts).slice(0,8).map(p=>({name:str(p?.name,40),kind:KINDS.includes(low(p?.kind))?low(p.kind):'logic',does:str(p?.does,140)})).filter(p=>p.name),pf=n=>parts.find(p=>low(p.name)===low(n))?.name||String(n||'').trim();
+ const flows=list(v?.flows).slice(0,14).map(f=>({from:pf(str(f?.from,40)),to:pf(str(f?.to,40)),what:str(f?.what,100)}));
+ return{entities,relations,parts,flows};
+}
+function designFaults(d){
+ const out=[],E=d.entities,has=n=>E.some(e=>e.name===n),dup=a=>a.map(x=>x.toLowerCase()).filter((x,i,l)=>l.indexOf(x)!==i);
+ if(!E.length)out.push('There is no entity. Even a small app has one, for what a person types in or what is saved.');
+ for(const n of dup(E.map(e=>e.name)))out.push(`The entity "${n}" is there twice.`);
+ for(const e of E){
+  if(!e.fields.some(f=>f.key==='primary'))out.push(`${e.name} has no primary key.`);
+  for(const n of dup(e.fields.map(f=>f.name)))out.push(`${e.name} has the field "${n}" twice.`);
+  for(const f of e.fields){
+   if(f.key==='foreign'&&!f.ref)out.push(`${e.name}.${f.name} is a foreign key, but does not say which entity it points to.`);
+   if(f.ref&&!has(f.ref))out.push(`${e.name}.${f.name} points to "${f.ref}", which does not exist.`);
+   if((f.key==='foreign'||f.ref)&&has(f.ref)&&!d.relations.some(r=>r.from===f.ref&&r.to===e.name||r.from===e.name&&r.to===f.ref))out.push(`${e.name}.${f.name} points to ${f.ref}, but there is no relation between them.`);
+  }
+  if(E.length>1&&!d.relations.some(r=>r.from===e.name||r.to===e.name))out.push(`${e.name} has no relation to any other entity.`);
+ }
+ for(const r of d.relations){
+  const both=has(r.from)&&has(r.to);
+  for(const n of new Set([r.from,r.to]))if(!has(n))out.push(`A relation uses "${n}", which is not an entity.`);
+  if(!both)continue;
+  const holds=(a,b)=>E.find(e=>e.name===a).fields.some(f=>f.ref===b);
+  if(r.kind==='many-to-many')out.push(`${r.from} and ${r.to} are many-to-many. Put an entity between them that points to both.`);
+  else if(r.kind==='one-to-many'&&!holds(r.to,r.from))out.push(`One ${r.from} has many ${r.to}, but ${r.to} has no foreign key to ${r.from}.`);
+  else if(r.kind==='one-to-one'&&!holds(r.to,r.from)&&!holds(r.from,r.to))out.push(`${r.from} and ${r.to} are one-to-one, but neither has a foreign key to the other.`);
+ }
+ const part=n=>d.parts.some(p=>p.name===n);
+ if(d.parts.length<2)out.push('The list of parts needs at least a screen and the logic behind it.');
+ for(const n of dup(d.parts.map(p=>p.name)))out.push(`The part "${n}" is there twice.`);
+ for(const f of d.flows)for(const n of [f.from,f.to])if(!part(n))out.push(`A flow uses "${n}", which is not a part.`);
+ for(const p of d.parts)if(d.parts.length>1&&!d.flows.some(f=>f.from===p.name||f.to===p.name))out.push(`The part ${p.name} is not connected to anything.`);
+ return[...new Set(out)].slice(0,12);
+}
+// Boxes in columns, with every line in the gaps between them, so a line never crosses a box.
+function diagram(boxes,edges,alt){
+ if(!boxes.length)return'';
+ const W=250,GX=84,GY=34,H=26,cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s,at=Object.fromEntries(boxes.map(b=>[b.id,b]));
+ edges=edges.filter(e=>at[e.from]&&at[e.to]&&e.from!==e.to);
+ for(const b of boxes){b.col=b.col??0;b.h=36+b.rows.length*H+8;}
+ if(!boxes.some(b=>b.fixed))for(let i=0;i<boxes.length;i++)for(const e of edges)if(at[e.to].col<=at[e.from].col&&at[e.from].col+1<boxes.length&&i<boxes.length-1)at[e.to].col=at[e.from].col+1;
+ const cols=[...new Set(boxes.map(b=>b.col))].sort((a,b)=>a-b);boxes.forEach(b=>{b.c=cols.indexOf(b.col);});
+ const hs=cols.map((_,c)=>boxes.filter(b=>b.c===c).reduce((s,b)=>s+b.h+GY,-GY)),tall=Math.max(...hs),M=20;
+ cols.forEach((_,c)=>{let y=M+(tall-hs[c])/2;for(const b of boxes.filter(b=>b.c===c)){b.x=M+GX/2+c*(W+GX);b.y=y;y+=b.h+GY;}});
+ const port={},use=(id,side)=>{const k=id+side,n=port[k]=(port[k]||0)+1,b=at[id];return b.y+18+((n-1)*17)%(b.h-26);};
+ let lanes=0;const lines=[],gap={};
+ for(const e of edges){
+  const a=at[e.from],b=at[e.to],lane=c=>{const n=gap[c]=(gap[c]||0)+1;return M+c*(W+GX)-GX/2+GX*(.3+.1*((n-1)%5));};
+  let d,p,q,s=1,t=-1;
+  if(b.c===a.c+1){p=[a.x+W,use(e.from,'r')];q=[b.x,use(e.to,'l')];const x=lane(b.c);d=`M${p[0]} ${p[1]}H${x}V${q[1]}H${q[0]}`;}
+  else if(b.c===a.c-1){s=-1;t=1;p=[a.x,use(e.from,'l')];q=[b.x+W,use(e.to,'r')];const x=lane(a.c);d=`M${p[0]} ${p[1]}H${x}V${q[1]}H${q[0]}`;}
+  else if(b.c===a.c){t=1;p=[a.x+W,use(e.from,'r')];q=[b.x+W,use(e.to,'r')];const x=lane(a.c+1);d=`M${p[0]} ${p[1]}H${x}V${q[1]}H${q[0]}`;}
+  else if(b.c<a.c){const y=M+tall+16+lanes++*12;s=-1;t=1;p=[a.x,use(e.from,'l')];const x=lane(a.c);q=[b.x+W,use(e.to,'r')];const z=lane(b.c+1);d=`M${p[0]} ${p[1]}H${x}V${y}H${z}V${q[1]}H${q[0]}`;}
+  else{const y=M+tall+16+lanes++*12;p=[a.x+W,use(e.from,'r')];const x=lane(a.c+1);q=[b.x,use(e.to,'l')];const z=lane(b.c);d=`M${p[0]} ${p[1]}H${x}V${y}H${z}V${q[1]}H${q[0]}`;}
+  const foot=(o,dir,many)=>many?`M${o[0]+dir*13} ${o[1]}L${o[0]} ${o[1]-7}M${o[0]+dir*13} ${o[1]}L${o[0]} ${o[1]+7}`:`M${o[0]+dir*9} ${o[1]-6}V${o[1]+6}`;
+  lines.push(`<path d="${d}" fill="none" stroke="#4b46a8" stroke-width="1.6"/>`+(e.arrow?`<path d="M${q[0]} ${q[1]}L${q[0]+t*10} ${q[1]-5}V${q[1]+5}Z" fill="#4b46a8"/>`:`<path d="${foot(p,s,e.many==='both')}${foot(q,t,!!e.many)}" fill="none" stroke="#4b46a8" stroke-width="1.6"/>`));
+ }
+ const w=2*M+GX+cols.length*W+(cols.length-1)*GX,h=2*M+tall+(lanes?16+lanes*12:0);
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${esc(alt)}" font-family="system-ui,sans-serif" style="max-width:100%;height:auto;display:block"><rect width="${w}" height="${h}" rx="12" fill="#f4f4fb"/>${lines.join('')}${boxes.map(b=>`<g><rect x="${b.x}" y="${b.y}" width="${W}" height="${b.h}" rx="9" fill="#fff" stroke="#4b46a8" stroke-width="1.4"/><path d="M${b.x} ${b.y+34}v-25a9 9 0 0 1 9-9h${W-18}a9 9 0 0 1 9 9v25z" fill="${b.color||'#2b1fe0'}"/><text x="${b.x+13}" y="${b.y+23}" font-size="16" font-weight="700" fill="#fff">${esc(cut(b.title,26))}</text>${b.rows.map((r,i)=>`<text x="${b.x+13}" y="${b.y+54+i*H}" font-size="14" fill="#17123f"${r[2]?' font-weight="700"':''}>${esc(cut(r[0],r[1]?20:33))}</text>${r[1]?`<text x="${b.x+W-12}" y="${b.y+54+i*H}" font-size="13" text-anchor="end" fill="#5a5685">${esc(cut(r[1],15))}</text>`:''}`).join('')}</g>`).join('')}</svg>`;
+}
+const wrap=(t,n)=>{const o=[''];for(const w of String(t).split(/\s+/)){if((o[o.length-1]+' '+w).length>n&&o[o.length-1])o.push(w);else o[o.length-1]=(o[o.length-1]+' '+w).trim();}return o.slice(0,4);};
+const drawParts=d=>diagram(d.parts.map(p=>({id:p.name,title:p.name,col:KINDS.indexOf(p.kind),fixed:true,color:{screen:'#2b1fe0',logic:'#8a3a12',storage:'#0b6b50'}[p.kind],rows:wrap(p.does,31).map(x=>[x])})),d.flows.map(f=>({from:f.from,to:f.to,arrow:true})),'Architecture diagram: '+d.flows.map(f=>`${f.from} to ${f.to}`).join(', '));
+const drawEntities=d=>diagram(d.entities.map(e=>({id:e.name,title:e.name,rows:e.fields.map(f=>[f.name,f.key==='primary'?`${f.type}, PK`:f.key==='foreign'?`${f.type}, FK`:f.type,!!f.key])})),d.relations.map(r=>({from:r.from,to:r.to,many:r.kind==='many-to-many'?'both':r.kind==='one-to-many'})),'Entity diagram: '+(d.relations.map(r=>`${r.from} to ${r.to}, ${r.kind}`).join('; ')||d.entities.map(e=>e.name).join(', ')));
+// The same design in words, for the documents and for the teammates. Every value comes from the checked data.
+const cell=t=>String(t).replace(/\|/g,'/').replace(/\s+/g,' ');
+function designText(marks){
+ const d=job.design;if(!d)return'';
+ return`## Architecture diagram\n${marks?'\n⟦1⟧\n\n':''}${d.parts.map(p=>`- **${cell(p.name)}** (${p.kind}): ${cell(p.does)}`).join('\n')}\n\nHow they connect:\n${d.flows.map(f=>`- ${cell(f.from)} to ${cell(f.to)}: ${cell(f.what)}`).join('\n')}\n\n${flowText(d,marks)}\n\n## Entity design\n${marks?'\n⟦2⟧\n\nPK is the primary key and FK is a foreign key. A line that ends in three prongs means many.\n\n':''}${d.entities.map(e=>`### ${cell(e.name)}\n${cell(e.purpose)}\n\n| Field | Type | Key | Rule |\n|---|---|---|---|\n${e.fields.map(f=>`| ${cell(f.name)} | ${cell(f.type)} | ${f.key==='primary'?'Primary':f.key==='foreign'?`Foreign, to ${cell(f.ref)}`:''} | ${cell(f.rule)} |`).join('\n')}`).join('\n\n')}\n\n### Relations\n${d.relations.map(r=>`- ${cell(r.from)} to ${cell(r.to)}, ${r.kind.replace(/-/g,' ')}: ${cell(r.meaning)}`).join('\n')||'- There is one entity, so there are no relations.'}\n\n${d.faults.length?`**The app found faults that the architect did not correct:**\n${d.faults.map(f=>`- ${cell(f)}`).join('\n')}`:'The app checked this design: every entity has a primary key, every foreign key points to a real entity, every relation is supported by a key, and every step takes data that an earlier step gives.'}${marks?'':`\n\n## Technology stack\n${d.stack.map(x=>`- ${cell(x.layer)}: ${cell(x.choice)}`).join('\n')}`}`;
+}
+async function designData(task){
+ const ask=`${intro('architect',task)}${fence('your architecture',job.arch)}\nNow turn your architecture into data, so the team builds on one exact design.\n1. Parts: what the app is made of, 2 to 6 parts. kind is screen, logic or storage. Then the flows between them.\n2. Entities: every thing the app keeps or a person types in, at least one. Give each field a type, a key and a rule.\nRules for entities: every entity has a primary key. For one-to-many, the "many" side has a foreign key to the "one" side, with ref naming that entity. Never use many-to-many: put an entity between the two, with a foreign key to each. Do not store a value that can be calculated from others, unless its rule says why. Use the same names everywhere.\n3. Steps: the main journey of the data in 4 to 9 steps, from what a person puts in to what they get out. phase is Input, Check, Process, Save or Output, in that order. part is one of your parts. gives is a short name for the data that comes out. takes lists the data the step needs, each written exactly like the gives of an earlier step. An Input step takes nothing.\n4. Stack: the technologies, one per layer: page, style, logic, storage, installing. The software is one HTML file without libraries or a server, so name only what a browser has.\nReply with only JSON:\n{"parts":[{"name":"Expense form","kind":"screen","does":"under 15 words"}],"flows":[{"from":"Expense form","to":"Split rules","what":"a new expense"}],"entities":[{"name":"Expense","purpose":"under 15 words","fields":[{"name":"id","type":"text","key":"primary","rule":"unique"},{"name":"tripId","type":"text","key":"foreign","ref":"Trip","rule":"required"},{"name":"amount","type":"money","key":"","rule":"more than 0"}]}],"relations":[{"from":"Trip","to":"Expense","kind":"one-to-many","meaning":"A trip has many expenses"}],"steps":[{"phase":"Input","step":"Enter an expense","part":"Expense form","takes":[],"gives":"typed expense"},{"phase":"Check","step":"Check the amount","part":"Split rules","takes":["typed expense"],"gives":"valid expense"}],"stack":[{"layer":"Storage","choice":"localStorage","why":"under 15 words"}]}`;
+ let best=null,extra='';
+ for(let i=0;i<3;i++){ // the app checks it, and the architect gets two chances to correct it
+  const r=await ask1('architect','entity',ask+extra),v=json(r.text,'{','}'),d=cleanFlow(v,cleanDesign(v));d.faults=v?[...designFaults(d),...flowFaults(d)].slice(0,14):['The design could not be read.'];
+  if(v&&(!best||d.faults.length<best.faults.length))best=d;
+  if(v&&!d.faults.length)break;
+  if(i<2){note(`The app checked the design and found ${d.faults.length===1?'a fault':d.faults.length+' faults'}. ⟦A⟧ is correcting ${d.faults.length===1?'it':'them'}.`);extra=`\n${v?fence('your last answer',JSON.stringify({parts:d.parts,flows:d.flows,entities:d.entities,relations:d.relations,steps:d.steps,stack:d.stack}),9000)+'\n':''}The app checked your last answer and found these faults:\n${fence('faults',d.faults.map(f=>'- '+f).join('\n'))}\nSend the full corrected JSON.`;}
+ }
+ job.design=best&&best.entities.length?best:null;
+ if(!job.design)return note('⟦A⟧ gave no detailed design that could be read, so the team works from the written architecture.');
+ post1('architect','team',designText(true),'Entity design');
+}
+const archFence=()=>fence('architecture by ⟦A⟧',job.arch+(job.design?'\n\n'+designText(false):''),24000);
+const utc=d=>d.toISOString().slice(0,19).replace('T',' ')+' UTC';
+const draw=h=>{const d=job.design;return d?h.replace('<p>⟦1⟧</p>',()=>`<figure>${drawParts(d)}</figure>`).replace('<p>⟦2⟧</p>',()=>`<figure>${drawEntities(d)}</figure>`).replace('<p>⟦3⟧</p>',()=>`<figure>${drawFlow(d)}</figure>`):h;};
+
+// ---- Passwords, user names and keys are hidden before a text reaches an AI, the screen or a document.
+const TOKENS=/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)|\b(?:sk|pk|rk)[-_](?=[\w-]*\d)[\w-]{16,}|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_\w{20,}|\bAIza[\w-]{30,}|\bya29\.[\w-]{20,}|\bAKIA[A-Z0-9]{16}\b|\bxox[abprs]-[\w-]{10,}|\beyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]*/g;
+const LOGINS=/\b(pass ?word|passwd|pwd|pass ?phrase|passcode|secret(?:[ _-]?key)?|api[ _-]?key|access[ _-]?key|private[ _-]?key|client[ _-]?secret|(?:auth|access)[ _-]?token|user[ _-]?name|user[ _-]?id|login[ _-]?id)\b(["'`*]*\s*(?:[:=]|\bis\b)\s*["'`*]*)([^\s"'`,;|<>*)]{3,})/gi;
+const PLAIN=/^(the|a|an|and|or|not|no|none|never|always|required|optional|needed|empty|blank|text|string|number|whole|field|input|hidden|shown|wrong|correct|valid|invalid|saved|stored|unique|must|should|at|only|any|your|my|for|in|on|kept|asked|typed|true|false|null|undefined|min\w*|max\w*|longer|shorter|\[hidden\]?)\.?$/i;
+const hideKeys=t=>String(t).replace(TOKENS,'[hidden]').replace(/(\b[a-z][\w+.-]*:\/\/)[^\s/:@]+:[^\s/@]+@/gi,'$1[hidden]@');
+const mask=t=>hideKeys(t).replace(LOGINS,(all,k,sep,v)=>PLAIN.test(v)||/is/i.test(sep)&&!/[\d@_!#$%^&-]/.test(v)?all:`${k}${sep}[hidden]`);
+const leaks=code=>hideKeys(code)!==String(code)||/(?:pass ?word|passwd|api_?key|secret|access_?token)\w*["']?\s*[:=]\s*(["'`])(?=[^"'`]*\d)[^"'`\s]{8,}\1/i.test(code);
+// The checks by the tester, and one the app always adds: no password or key inside the software.
+async function check1(code){
+ const run=await runTests(code,job.tests);
+ if(leaks(code)){run.all=false;run.total++;run.results.push({name:'No password or key in the code',ok:false,why:'a password, key or token is written in the code. Take it out, and ask the person using the app instead'});}
+ return run;
+}
+// ---- Data flow: one journey through the app in five phases, from what a person puts in to what comes out.
+const STAGES=['Input','Check','Process','Save','Output'],same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
+const NOTHERE=/\b(react|angular|vue|svelte|next\.?js|node(?:\.?js)?|express|django|flask|python|java|php|mysql|postgres\w*|mongodb|sqlite|firebase|supabase|bootstrap|tailwind|jquery|docker|kubernetes|aws|azure|redis|typescript)\b/i;
+function cleanFlow(v,d){
+ d.steps=list(v?.steps).slice(0,9).map(s=>({phase:STAGES.find(p=>same(p,str(s?.phase,20)))||str(s?.phase,20),step:str(s?.step,60),part:d.parts.find(p=>same(p.name,str(s?.part,40)))?.name||str(s?.part,40),takes:(Array.isArray(s?.takes)?s.takes:[s?.takes]).map(x=>str(x,40)).filter(Boolean).slice(0,4),gives:str(s?.gives,40)})).filter(s=>s.step);
+ d.stack=list(v?.stack).slice(0,10).map(s=>({layer:str(s?.layer,40),choice:str(s?.choice,80),why:str(s?.why,160)})).filter(s=>s.layer&&s.choice);
+ return d;
+}
+function flowFaults(d){
+ const out=[],S=d.steps;
+ if(S.length<3)out.push('The data flow needs at least three steps, from the input to the output.');
+ else{if(S[0].phase!=='Input')out.push('The data flow must start with an Input step.');if(S[S.length-1].phase!=='Output')out.push('The data flow must end with an Output step.');}
+ S.forEach((s,i)=>{
+  const n=`Step ${i+1} (${s.step})`;
+  if(!STAGES.includes(s.phase))out.push(`${n} has the phase "${s.phase}". Use Input, Check, Process, Save or Output.`);
+  else if(i&&STAGES.indexOf(s.phase)<STAGES.indexOf(S[i-1].phase))out.push(`${n} is a ${s.phase} step, but it comes after a ${S[i-1].phase} step.`);
+  if(!d.parts.some(p=>p.name===s.part))out.push(`${n} runs in "${s.part}", which is not a part.`);
+  if(!s.gives)out.push(`${n} does not say what it gives.`);
+  if(s.phase!=='Input'){if(!s.takes.length)out.push(`${n} does not say what it takes.`);for(const t of s.takes)if(!S.slice(0,i).some(x=>same(x.gives,t)))out.push(`${n} takes "${t}", but no earlier step gives it.`);}
+ });
+ if(!d.stack.length)out.push('The technology stack is empty.');
+ for(const s of d.stack){const m=s.choice.match(NOTHERE);if(m&&!/\b(no|without|none|not)\b/i.test(s.choice))out.push(`The technology stack names ${m[0]}, but the software is one file that works offline without libraries.`);}
+ return out;
+}
+function drawFlow(d){
+ const X=150,W=400,H=78,GAP=46,S=d.steps,Y=i=>20+i*(H+GAP),cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s,h=Y(S.length-1)+H+20,C={Input:'#2b1fe0',Check:'#7a2d8f',Process:'#8a3a12',Save:'#0b6b50',Output:'#1b5fa8'};
+ if(!S.length)return'';let o='',lane=0;
+ for(let i=0;i<S.length;){let j=i;while(j+1<S.length&&S[j+1].phase===S[i].phase)j++;const y=Y(i),t=Y(j)+H-y;o+=`<rect x="20" y="${y}" width="112" height="${t}" rx="10" fill="${C[S[i].phase]||'#4b46a8'}"/><text x="76" y="${y+t/2+5}" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">${esc(cut(S[i].phase,11))}</text>`;i=j+1;}
+ S.forEach((s,i)=>{
+  const y=Y(i);
+  if(i<S.length-1)o+=`<path d="M${X+40} ${y+H}V${y+H+GAP-9}" stroke="#4b46a8" stroke-width="1.8"/><path d="M${X+40} ${y+H+GAP}l-6 -10h12z" fill="#4b46a8"/><text x="${X+56}" y="${y+H+GAP/2+5}" font-size="14" fill="#17123f">${esc(cut(s.gives,44))}</text>`;
+  for(const t of s.takes){let g=-1;for(let k=0;k<i;k++)if(same(S[k].gives,t))g=k;if(g<0||g===i-1)continue;const x=X+W+18+(lane++%6)*13,a=Y(g)+H-16,b=y+22;o+=`<path d="M${X+W} ${a}H${x}V${b}H${X+W+9}" fill="none" stroke="#4b46a8" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M${X+W} ${b}l10 -5v10z" fill="#4b46a8"/>`;}
+  o+=`<rect x="${X}" y="${y}" width="${W}" height="${H}" rx="9" fill="#fff" stroke="#4b46a8" stroke-width="1.4"/><text x="${X+14}" y="${y+25}" font-size="16" font-weight="700" fill="#17123f">${i+1}. ${esc(cut(s.step,42))}</text><text x="${X+14}" y="${y+46}" font-size="13" fill="#5a5685">${esc(cut('Runs in: '+s.part,54))}</text><text x="${X+14}" y="${y+65}" font-size="13" fill="#5a5685">${esc(cut('Takes: '+(s.takes.join(', ')||'what the person enters'),54))}</text>`;
+ });
+ const w=X+W+(lane?30+Math.min(lane,6)*13:20);
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${esc('Data flow: '+S.map((s,i)=>`${i+1}. ${s.step}`).join(', '))}" font-family="system-ui,sans-serif" style="max-width:100%;height:auto;display:block"><rect width="${w}" height="${h}" rx="12" fill="#f4f4fb"/>${o}</svg>`;
+}
+const flowText=(d,marks)=>`## Data flow, step by step\n${marks?'\n⟦3⟧\n\nEach arrow shows what one step hands to the next. A dashed line brings data from an earlier step.\n\n':''}| Step | Phase | What happens | Runs in | Takes | Gives |\n|---|---|---|---|---|---|\n${d.steps.map((s,i)=>`| ${i+1} | ${cell(s.phase)} | ${cell(s.step)} | ${cell(s.part)} | ${cell(s.takes.join(', ')||'what the person enters')} | ${cell(s.gives)} |`).join('\n')}`;
+// ---- Technology stack: chosen by the architect, and compared by the app with the finished code.
+function stackText(){
+ const c=job.best?.code||'',has=(re,t)=>re.test(c)?[t]:[],found=['HTML, the page itself',...has(/<style|style=/i,'CSS, written inside the file'),...has(/<script/i,'JavaScript, written inside the file'),...has(/localStorage/,'localStorage, which remembers data on the device'),...has(/indexedDB/,'IndexedDB, which stores data on the device'),...has(/<canvas|getContext/i,'Canvas, for drawing'),...has(/<svg/i,'SVG, for drawing'),...has(/\bIntl\.|toLocale/,'Intl, for dates, numbers and currencies'),...has(/<form/i,'HTML forms')],out=[...new Set((c.match(/(?:src|href)\s*=\s*["']https?:\/\/[^"'\s]+/gi)||[]).map(x=>x.replace(/^.*?https?:\/\//i,'').split('/')[0]))];
+ return`## Chosen in the design\n${job.design?.stack.length?`| Layer | Choice | Why |\n|---|---|---|\n${job.design.stack.map(s=>`| ${cell(s.layer)} | ${cell(s.choice)} | ${cell(s.why)} |`).join('\n')}`:'The design did not name a technology stack.'}\n\n## Found in the finished code, by the app\n${found.map(x=>`- ${x}`).join('\n')}\n- ${out.length?`Addresses outside the app: ${out.join(', ')}`:'No outside libraries, servers or web addresses'}\n\n## Added by the app, so it can be installed\n- Web app manifest, for the name and the icon\n- Service worker, so it opens without internet\n- Content Security Policy, which blocks outside connections\n\n## Who made it\n${whoText()}\n\n## Passwords and keys\nThe team was told to build it without any password or key inside. The app hides passwords, user names and keys that it recognises in the request, the conversation and the documents. It ${leaks(c)?'**found something in the code that looks like a password or key**':'found none in the finished code'}.`;
+}
+// ---- Code review: by someone who did not write the code. Every finding must quote the code, and the app looks for that quote.
+const reviewer=()=>org('architect')!==org('builder')?'architect':'tester',squash=t=>String(t).replace(/\s+/g,'');
+async function codeReview(spec,task){
+ const who=reviewer(),r=await ask1(who,'code',`${intro(who,task)}${spec()}${fence('the software by ⟦B⟧',job.best.code,60000)}\nReview the code. You did not write it. Look at: does it follow the design and its data flow, are the rules enforced, can it lose or mix up data, is text from people shown safely, is there a password or key in it, can people use it with a keyboard, is any code unused or hard to follow. ⟦T⟧ tests what it does, so look at the code itself.\nEvery finding must quote the exact code it is about, copied character by character, 10 to 200 characters. "must": it causes a wrong result, lost data, unsafe text or a rule of the design that is not enforced. "should": everything else.\nReply with only JSON: {"summary":"under 60 words, with what is good and what is not","findings":[{"level":"must","quote":"exact code","problem":"under 30 words","fix":"under 30 words"}]}. At most 8 findings. Use [] if there are none.`),v=json(r.text,'{','}');
+ if(!v){job.code={who,read:false,found:[],dropped:0,summary:''};return note(`The code review by ${nm(who)} could not be read.`);}
+ const code=squash(job.best.code),all=list(v.findings).slice(0,8).map(f=>({must:/^must/i.test(f?.level),quote:str(f?.quote,300),problem:str(f?.problem,300),fix:str(f?.fix,300)})).filter(f=>f.problem),real=all.filter(f=>squash(f.quote).length>7&&code.includes(squash(f.quote)));
+ job.code={who,read:true,summary:str(v.summary),found:real,dropped:all.length-real.length};
+ post1(who,'builder',`${job.code.summary||'I have read the code.'}${real.length?'\n\n'+real.map(f=>`- ${f.must?'**Must fix**':'Should improve'}: ${f.problem}`).join('\n'):'\n\nI found nothing to change.'}`,'Code review');
+ if(job.code.dropped)note(`${job.code.dropped===1?'One finding was':job.code.dropped+' findings were'} left out, because the code quoted in ${job.code.dropped===1?'it':'them'} does not exist.`);
+ const must=real.filter(f=>f.must);if(!must.length||!job.best.run.all)return;
+ const keep=job.best,fx=await ask1('builder','fix',fixPrompt(spec,`${nm(who)} reviewed your code and found these problems:\n${fence('code review',must.map(f=>`- ${f.problem}\n  Code: ${f.quote}\n  Suggested: ${f.fix}`).join('\n'))}\nFix each one that is right. If one is wrong, leave that code as it is and say why.`));
+ job.best=null;await tryBuild(fx,false);await makeItPass(spec);
+ if(!job.best.run.all){job.best=keep;note('The change broke a check, so the earlier version was kept.');}
+}
+function codeText(){
+ const c=job.code;if(!c)return'There was no code review.';if(!c.read)return'The code review could not be read, so nobody has reviewed the code.';
+ const now=squash(job.best.code),block=t=>'```\n'+t.replace(/```/g,"'''")+'\n```';
+ return`Reviewed by ${nm(c.who)}. ${org(c.who)===org('builder')?'The code was written by the same company\'s AI, so mistakes are easier to miss.':'⟦B⟧ wrote the code.'}\n\n## Summary\n${c.summary||'No summary was given.'}\n\n## Findings\n${c.found.map((f,i)=>`### ${i+1}. ${f.must?'Must fix':'Should improve'}: ${now.includes(squash(f.quote))?f.must?'code not changed':'left as a suggestion':'code changed'}\n${f.problem}\n\n${block(f.quote)}\n\nSuggested: ${f.fix||'nothing'}`).join('\n\n')||'There were no findings.'}\n\n## How the findings were checked\nThe app looked for every quoted line in the code.${c.dropped?` ${c.dropped} ${c.dropped===1?'finding was':'findings were'} left out, because the quoted code does not exist.`:' All of them are real.'} "Code changed" means the quoted line is no longer in the finished software. Whether the change is right is for the checks and the tester to say.`;
+}
+// ---- Low-level design: written by the builder from the finished code. The app looks up every function it names.
+function lldText(){
+ const part=(job.lld||'').match(/^#{1,4}\s*Functions[^\n]*\n([\s\S]*?)(?=^#{1,4}\s|(?![\s\S]))/im)?.[1]||'',names=[...new Set([...part.matchAll(/^\s*\|\s*[`*]*([A-Za-z_$][\w$]*)[^|]*\|/gm)].map(m=>m[1]).filter(n=>!/^(function|name)$/i.test(n)))],gone=names.filter(n=>!new RegExp('(^|[^\\w$])'+n.replace(/\$/g,'\\$')+'(?![\\w$])').test(job.best.code));
+ return`${job.lld}\n\n## Checked by the app\n${!names.length?'The document names no functions that could be looked up.':gone.length?`**These functions are named here, but are not in the finished code:** ${gone.join(', ')}.`:`All ${names.length===1?'of the 1 function':names.length+' functions'} named here ${names.length===1?'is':'are'} in the finished code.`}`;
+}
+const whoText=()=>`| Work | Who |\n|---|---|\n| High-level design, data flow and technology stack | ⟦A⟧ |\n| Code and low-level design | ⟦B⟧ |\n| Code review | ${nm(reviewer())} |\n| Test plan, testing and sign-off | ⟦T⟧ |\n| Drawing the diagrams, running the checks, hiding passwords and keys | The app, without AI |`;
+const docText=k=>mask(P(DOCS[k][3]()+sample()));
+
+// A reviewer can be wrong too. To stop the software, a claim needs a check that the app runs on this very version and that fails.
+async function prove(p){
+ const c=cleanTests([{name:'Found in review: '+p.text.slice(0,70),steps:p.check}])[0],code=job.best.code;
+ if(!c||!['is','see','gone'].includes(c.steps[c.steps.length-1][0])||c.steps.some(s=>!code.includes(s[1])))return p.state='unproven';
+ const x=(await runTests(code,[c])).results[1];p.why=x.why;
+ return p.state=x.ok?'wrong':/no element with data-testid/.test(x.why)?'unproven':(p.test=c,'proven');
+}
+const worksText=()=>{const n=`${job.best.run.passed} of ${job.best.run.total} checks passed`,d=job.doubts.length;return d?`It works in every check. ${n}. ⟦T⟧ has ${d===1?'a doubt':d+' doubts'} that no check could prove, so look at ${d===1?'it':'them'} yourself.`:job.tips.length?`Works, with small suggestions. ${n}, and ⟦T⟧ found nothing broken.`:`It works. ${n}. What ⟦T⟧ still objected to worked when the app tried it.`};
+const listText=()=>(job.doubts.length?'\n\nNot proven:\n'+job.doubts.map(t=>`- ${t}`).join('\n'):'')+(job.tips.length?'\n\nSmall suggestions:\n'+job.tips.map(t=>`- ${t}`).join('\n'):'');
+const STATE={small:'small',unproven:'not proven',proven:'proven, the check fails',wrong:'the app tried it, and it works'};
+async function develop(task,sample,hid){
  job={task,sample,seat:sample?OURS:{...SEAT},log:[],qa:[],rounds:[],at:new Date()};
  $('chat').textContent='';$('board').hidden=false;$('out').replaceChildren(...drawOut());phase(0);$('space').scrollIntoView();
- post1('you','architect',task);
+ post1('you','architect',task);if(hid)note('The app hid a password, user name or key in your request. It was not sent to any AI.');
  // 1. Architecture
  const a=await ask1('architect','arch',`${intro('architect',task)}Write the technical architecture in Markdown, under 700 words. Start with one line "# " and a short name for the app. Then these headings: Goal, What it must do (3 to 8 numbered requirements R1, R2 and so on, each one something a tester can check), Screens and layout, Data and state, Rules and edge cases, Out of scope. Make the decisions yourself, do not list options. If the request is too big, design the most useful first version and put the rest under Out of scope.`);
- job.arch=a.text.trim();job.name=(job.arch.match(/^#\s+(.+)$/m)?.[1]||'My app').replace(/[*_`#<>]/g,'').trim().slice(0,30)||'My app';
- post1('architect','team',job.arch,'Architecture');mark1('arch');
+ job.arch=mask(a.text.replace(/⟦\d⟧/g,'').trim());job.name=(job.arch.match(/^#\s+(.+)$/m)?.[1]||'My app').replace(/[*_`#<>]/g,'').trim().slice(0,30)||'My app';
+ post1('architect','team',job.arch,'Architecture');
+ await designData(task);mark1('arch');mark1('stack');
  // 2. Questions and answers
  phase(1);const open=[];
  for(const n of ['builder','tester']){
   const can=n==='builder'?'⟦A⟧':'⟦A⟧ or ⟦B⟧';
-  const r=await ask1(n,'read',`${intro(n,task)}${fence('architecture by ⟦A⟧',job.arch)}\n${open.length?fence('questions already asked',open.map(q=>`${nm(q.from)} to ${nm(q.to)}: ${q.q}`).join('\n'))+'\n':''}Read the architecture as the ${JOBS[n]}. Ask only questions whose answer would change your work, up to 3, to ${can}. Do not repeat a question.\nReply with only JSON: {"understood":"one or two sentences saying what you will do, in your own words","questions":[{"to":"⟦A⟧","question":""}]}. Use [] if everything is clear.`),v=json(r.text,'{','}');
+  const r=await ask1(n,'read',`${intro(n,task)}${archFence()}\n${open.length?fence('questions already asked',open.map(q=>`${nm(q.from)} to ${nm(q.to)}: ${q.q}`).join('\n'))+'\n':''}Read the architecture as the ${JOBS[n]}. Ask only questions whose answer would change your work, up to 3, to ${can}. Do not repeat a question.\nReply with only JSON: {"understood":"one or two sentences saying what you will do, in your own words","questions":[{"to":"⟦A⟧","question":""}]}. Use [] if everything is clear.`),v=json(r.text,'{','}');
   post1(n,'architect',str(v?.understood)||'I have read the architecture.');
   for(const q of list(v?.questions).slice(0,3)){const t=str(q?.question,400);let to=byName(q?.to)||'architect';if(to===n||(n==='builder'&&to!=='architect'))to='architect';if(t){open.push({from:n,to,q:t});post1(n,to,t,'Question');}}
   if(!list(v?.questions).length)post1(n,'architect','Everything is clear. No questions.');
  }
  for(const n of ['architect','builder']){
   const mine=open.filter(q=>q.to===n);if(!mine.length)continue;
-  const r=await ask1(n,'answer',`${intro(n,task)}${fence('architecture by ⟦A⟧',job.arch)}\n${job.qa.length?fence('answers already given',qaText())+'\n':''}Your teammates ask you:\n${fence('questions',mine.map((q,i)=>`${i+1}. ${nm(q.from)}: ${q.q}`).join('\n'))}\nDecide and answer each one in at most 50 words. Reply with only JSON: {"answers":[{"n":1,"answer":""}]}`),v=json(r.text,'{','}');
+  const r=await ask1(n,'answer',`${intro(n,task)}${archFence()}\n${job.qa.length?fence('answers already given',qaText())+'\n':''}Your teammates ask you:\n${fence('questions',mine.map((q,i)=>`${i+1}. ${nm(q.from)}: ${q.q}`).join('\n'))}\nDecide and answer each one in at most 50 words. Reply with only JSON: {"answers":[{"n":1,"answer":""}]}`),v=json(r.text,'{','}');
   mine.forEach((q,i)=>{const t=str(list(v?.answers).find(x=>Number(x?.n)===i+1)?.answer)||'Use your own judgment, and keep to the architecture.';job.qa.push({...q,a:t});post1(n,q.from,t,'Answer',q.q);});
  }
- const spec=()=>`${fence('architecture by ⟦A⟧',job.arch)}\n${job.qa.length?fence('questions and answers in the team',qaText())+'\n':''}`;
+ const spec=()=>`${archFence()}\n${job.qa.length?fence('questions and answers in the team',qaText())+'\n':''}`;
  // 3. Tests first, then the build
  phase(2);
  for(let i=0;i<2&&!job.tests?.length;i++){
@@ -455,50 +645,64 @@ async function develop(task,sample){
   job.tests=cleanTests(v?.tests);job.planSaid=str(v?.message);
  }
  post1('tester','builder',`${job.planSaid||'These are the checks I will run.'}\n\n${job.tests.map(t=>`- ${t.name}`).join('\n')||'- It opens without errors. I could not write more checks.'}`,'Test plan');
- const first=await ask1('builder','build',`${intro('builder',task)}${spec()}Build the complete software, following the architecture and the answers.\n${contract(job.tests)}${RULES}Start your reply with one or two sentences to ⟦T⟧ saying what you built. Then the whole file in one code block.`);
+ const first=await ask1('builder','build',`${intro('builder',task)}${spec()}Build the complete software, following the architecture and the answers. Keep your data in exactly the entities, fields and keys of the entity design, with the same names, and enforce their rules. Follow the steps of the data flow in their order.\n${contract(job.tests)}${RULES}Start your reply with one or two sentences to ⟦T⟧ saying what you built. Then the whole file in one code block.`);
  job.best=null;await tryBuild(first,true);
  await makeItPass(spec);
- // 4. The tester reviews, and marks it complete
+ // 4. The code is reviewed by someone who did not write it. Then the tester reviews the software, and marks it complete
  phase(3);
+ try{await codeReview(spec,task);mark1('code');}catch(e){if(ctl.signal.aborted)throw e;note(`${nm(reviewer())} could not review the code: `+e.message);}
  job.review=null;
  for(let i=0;i<3;i++){ // sent back twice at most
   if(!job.best.run.all)break;
   const before=job.review;
-  const r=await ask1('tester','review',`${intro('tester',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by ⟦B⟧',job.best.code,60000)}\n${before?fence('what you asked ⟦B⟧ to fix last time',before.probs.map(p=>'- '+p.text).join('\n')||before.message)+'\nThis is a new version. Check that each of those points is fixed. Do not raise any other small point now. Add something new only if it is broken.\n':'Review the software against every requirement in the architecture. All checks passed, so look for what they miss. '}Be strict about things that do not work, and do not ask for extras. List everything you find now, because you can\'t add small points later.\nSort every finding. "broken": a person can\'t do something the architecture asks for, gets a wrong result, loses data or is put at risk. "small": it works, but its look, size, wording or code could be better. When in doubt, it is broken.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","result":"works","why":"evidence in the code, under 20 words"}],"problems":[{"text":"what ⟦B⟧ must fix","kind":"broken"}]}. result is works, small or broken. Set complete to false if anything is broken or small.`),v=json(r.text,'{','}');
-  const probs=list(v?.problems).map(p=>({text:str(typeof p==='string'?p:p?.text,300),small:p?.kind==='small'})).filter(p=>p.text).slice(0,8);
+  const r=await ask1('tester','review',`${intro('tester',task)}${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('the software by ⟦B⟧',job.best.code,60000)}\n${before?fence('what you asked ⟦B⟧ to fix last time',before.probs.map(p=>'- '+p.text).join('\n')||before.message)+'\nThis is a new version. Check that each of those points is fixed. Do not raise any other small point now. Add something new only if it is broken.\n'+(job.said?fence('what ⟦B⟧ said about its last change',job.said)+'\n':'')+(before.wrong.length?fence('claims you made that the app tried, and that work',before.wrong.map(t=>'- '+t).join('\n'))+'\nDo not repeat these.\n':''):'Review the software against every requirement in the architecture, and its data against the entity design. All checks passed, so look for what they miss. '}Be strict about things that do not work, and do not ask for extras. List everything you find now, because you can\'t add small points later.\nSort every finding. "broken": a person can\'t do something the architecture asks for, gets a wrong result, loses data or is put at risk. "small": it works, but its look, size, wording or code could be better. When in doubt, it is small.\nEvery broken problem needs "check": steps in the same format as your tests, on a fresh page, ending with is, see or gone. Use only data-testid ids that are in the code. The check must fail on this version and pass once it is fixed. Work out the expected value carefully, because the app runs it: if it passes, your claim is dropped. If steps can't show the problem, leave check out and say in the text how a person can see it.\nReply with only JSON: {"complete":true,"message":"your decision to the team, under 60 words","requirements":[{"id":"R1","result":"works","why":"evidence in the code, under 20 words"}],"problems":[{"text":"what ⟦B⟧ must fix","kind":"broken","check":[["click","add"],["is","count","1"]]}]}. result is works, small or broken. Set complete to false if anything is broken or small.`),v=json(r.text,'{','}');
+  const probs=list(v?.problems).map(p=>({text:str(typeof p==='string'?p:p?.text,300),small:p?.kind==='small',check:p?.check})).filter(p=>p.text).slice(0,8);
   const reqs=list(v?.requirements).slice(0,12).map(q=>({id:str(q?.id,80),pass:q?.pass===true||q?.result==='works',small:q?.result==='small',why:str(q?.why,300)}));
   const complete=v?.complete===true&&reqs.every(q=>q.pass)&&!probs.some(p=>!p.small);
-  // Works: nothing is broken, and what is left was called small by the tester itself
-  job.review={complete,works:!complete&&!!v&&reqs.every(q=>q.pass||q.small)&&probs.every(p=>p.small)&&(probs.length>0||reqs.some(q=>q.small)),read:!!v,message:str(v?.message),reqs,probs};
+  if(!probs.some(p=>!p.small))for(const q of reqs)if(!q.pass&&!q.small)probs.push({text:`${q.id}: ${q.why||'it does not work'}`,small:false});
+  if(probs.some(p=>!p.small))status('Trying what ⟦T⟧ reported');
+  for(const p of probs)if(p.small)p.state='small';else await prove(p);
+  const left=probs.filter(p=>p.state!=='wrong'),proven=probs.filter(p=>p.state==='proven');
+  job.review={complete,read:!!v,message:str(v?.message),reqs,probs:left,wrong:[...(before?.wrong||[]),...probs.filter(p=>p.state==='wrong').map(p=>p.text)]};
   if(complete||!v)break;
-  post1('tester','builder',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p.text}${p.small?' (small)':''}`).join('\n'):''}`,job.review.works?'Small points':'Problems found');
+  post1('tester','builder',`${job.review.message||'It is not complete yet.'}${probs.length?'\n\n'+probs.map(p=>`- ${p.text} (${STATE[p.state]})`).join('\n'):''}`,proven.length?'Problems proven':'Points from the review');
+  if(proven.length){ // real, so it becomes one of the checks. The builder fixes it, or shows that the check is wrong
+   job.tests=[...job.tests,...proven.map(p=>p.test)];job.best={code:job.best.code,run:await check1(job.best.code)};job.review.probs=left.filter(p=>p.state!=='proven');
+   await makeItPass(spec);continue;
+  }
+  if(!left.length)continue; // everything it claimed works, so it looks again
   if(i===2)break;
-  const keep=job.best,fx=await ask1('builder','fix',fixPrompt(spec,`⟦T⟧ reviewed it and found these problems:\n${fence('problems found by ⟦T⟧',probs.map(p=>p.text).join('\n')||job.review.message)}`));
+  const keep=job.best,fx=await ask1('builder','fix',fixPrompt(spec,`⟦T⟧ reviewed it. No check fails, so correct only what is right, and say why if something is not:\n${fence('points from ⟦T⟧',left.map(p=>`${p.text} (${STATE[p.state]})`).join('\n'))}`));
   job.best=null;await tryBuild(fx,false);await makeItPass(spec);
   if(!job.best.run.all){job.best=keep;note('The change broke a check, so the earlier version was kept.');break;}
  }
  job.complete=job.best.run.all&&job.tests.length>0&&!!job.review?.complete;
- job.works=!job.complete&&job.best.run.all&&job.tests.length>0&&!!job.review?.works;job.tips=job.works?(job.review.probs.length?job.review.probs.map(p=>p.text):job.review.reqs.filter(q=>q.small).map(q=>`${q.id}: ${q.why}`)):[];
+ // Nothing is proven broken. What is left is a small point, or a doubt that a person can look at
+ job.works=!job.complete&&job.best.run.all&&job.tests.length>0&&!!job.review?.read;
+ const of=k=>job.works?job.review.probs.filter(p=>p.state===k).map(p=>mask(p.text)):[];job.doubts=of('unproven');job.tips=of('small');
+ if(job.works&&!job.review.probs.length)job.tips=job.review.reqs.filter(q=>q.small).map(q=>mask(`${q.id}: ${q.why}`));
  const bad=job.best.run.total-job.best.run.passed;
  post1('tester','team',job.complete?`${job.review.message||'Every requirement works.'}\n\n**I mark this software complete.** ${job.best.run.passed} of ${job.best.run.total} checks passed.`
-  :job.works?`**It works, with small suggestions.** ${job.best.run.passed} of ${job.best.run.total} checks passed, and I found nothing broken.\n\n${job.tips.map(t=>`- ${t}`).join('\n')}`
+  :job.works?`**${worksText()}**${listText()}`
   :`**I can't mark this complete.** ${bad?`${bad} of ${job.best.run.total} checks still fail.`:!job.tests.length?'There were no usable checks, so nobody has tested what it does.':job.review?.read===false||!job.review?'My review could not be read.':job.review.message||'A requirement still does not work.'}`,job.complete?'Complete':job.works?'Works':'Not complete');
  // 5. Documents
  phase(4);
- const facts=`${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('decision',job.complete?'complete':job.works?'it works, with small suggestions left: '+job.tips.join('; '):'not complete')}\n`;
- try{job.docb=(await ask1('builder','docb',`${intro('builder',task)}${facts}${fence('the software you built',job.best.code,60000)}\nWrite the builder document in Markdown, under 600 words, for the person who will use and maintain this software. Headings: What was built, How to use it, How it works inside, How it follows the architecture, Known limits. Be truthful about anything that does not work.`)).text.trim();post1('builder','team','My builder document is ready.');mark1('docb');}
+ const facts=`${spec()}${fence('results of the checks, really run',report(job.best.run),4000)}\n${fence('decision',job.complete?'complete':job.works?worksText()+listText():'not complete')}\n`;
+ try{job.lld=(await ask1('builder','lld',`${intro('builder',task)}${facts}${fence('the software you built',job.best.code,60000)}\nWrite the low-level design in Markdown, under 900 words, for a developer who has to change this software. Describe the finished code as it is, not as it was planned. Headings: Structure of the file, Functions (a table: Function, Takes, What it does, Gives back. Use only names that are in the code), Steps in the code (one line for each step of the data flow, with the function that does it), Stored data (each key, its shape and an example without real personal data), Rules and errors (each rule, where it is enforced and what the person sees), Where to change things.`)).text.replace(/⟦\d⟧/g,'').trim();post1('builder','team','My low-level design is ready.');mark1('lld');}
+ catch(e){if(ctl.signal.aborted)throw e;job.lld=P('⟦B⟧ could not write this document: ')+e.message;}
+ try{job.docb=(await ask1('builder','docb',`${intro('builder',task)}${facts}${fence('the software you built',job.best.code,60000)}\nWrite the builder document in Markdown, under 600 words, for the person who will use this software. How the code works is in the low-level design, so leave it out. Headings: What was built, How to use it, How it follows the architecture, Known limits. Be truthful about anything that does not work.`)).text.trim();post1('builder','team','My builder document is ready.');mark1('docb');}
  catch(e){if(ctl.signal.aborted)throw e;job.docb=P('⟦B⟧ could not write this document: ')+e.message;}
  try{job.doct=(await ask1('tester','doct',`${intro('tester',task)}${facts}${fence('rounds of testing',roundsText())}\n${job.review?fence('your review',JSON.stringify(job.review),6000)+'\n':''}Write the tester document in Markdown, under 500 words. Headings: What was tested, What was found and fixed, What was not tested, Decision. Use only the facts above. Do not claim a check that is not listed.`)).text.trim();post1('tester','team','My tester document is ready.');}
  catch(e){if(ctl.signal.aborted)throw e;job.doct=P('⟦T⟧ could not write this document: ')+e.message;}
- phase(5);status(job.complete?'Complete':job.works?'Works, with small suggestions':'Finished, but not complete');await finish();
+ phase(5);status(job.complete?'Complete':job.works?'Works':'Finished, but not complete');await finish();
 }
 const qaText=()=>job.qa.map(q=>`${nm(q.from)} asked ${nm(q.to)}: ${q.q}\n${nm(q.to)} answered: ${q.a}`).join('\n\n');
 const roundsText=()=>job.rounds.map((r,i)=>`Round ${i+1}: ${r.run.passed} of ${r.run.total} checks passed\n${report(r.run)}`).join('\n\n');
 const fixPrompt=(spec,why)=>`${intro('builder',job.task)}${spec()}${why}\n${fence('your current code',job.best.code,60000)}\n${contract(job.tests)}${RULES}Find the cause and return the full corrected file in one code block, after one or two sentences to ⟦T⟧ saying what you changed.`;
 // Runs a build for real, and keeps the best one seen.
 async function tryBuild(r,isNew){
- const code=codeOf(r.text),said=noteOf(r.text);status('Running the software and its checks');
- const run=code?await runTests(code,job.tests):{results:[{name:'Is a web app',ok:false,why:'the reply had no code'}],passed:0,total:job.tests.length+1,all:false};
+ const code=codeOf(r.text),said=job.said=noteOf(r.text);status('Running the software and its checks');
+ const run=code?await check1(code):{results:[{name:'Is a web app',ok:false,why:'the reply had no code'}],passed:0,total:job.tests.length+1,all:false};
  if(r.cut){run.all=false;run.results.push({name:'The code is complete',ok:false,why:'cut off at the length limit, write a shorter version'});run.total++;}
  post1('builder','tester',said||(isNew?'The software is ready for testing.':'I changed it. Please test again.'),isNew?'Build':'Fix');
  job.rounds.push({run});post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks really run: ${run.passed} of ${run.total} passed`);
@@ -511,10 +715,10 @@ async function makeItPass(spec){
  // The tester looks again at its own checks, and corrects one that is wrong.
  const settle=async q=>{
   asked++;post1('builder','tester',q,'Question');
-  const s=await ask1('tester','settle',`${intro('tester',job.task)}${spec()}${fence('your checks',JSON.stringify(job.tests),8000)}\n${fence('check results',report(job.best.run),4000)}\n${fence('question from ⟦B⟧',q)}\nAnswer ⟦B⟧. Change a check only if it really contradicts the architecture or can't be measured, never just to make it pass. A check can only read the visible text of an element, or the value of a field. It can't see colours, classes, attributes or which button is selected, so replace such a check with one on visible text, or leave it out.\nReply with only JSON: {"answer":"under 60 words","tests":null} or, if a check was wrong, "tests" with the full corrected list in the same format, each check keeping its name. If you agree that a check is wrong, you must send the corrected list, because saying so changes nothing.`),v=json(s.text,'{','}'),t=cleanTests(v?.tests);
+  const s=await ask1('tester','settle',`${intro('tester',job.task)}${spec()}${fence('your checks',JSON.stringify(job.tests),8000)}\n${fence('check results',report(job.best.run),4000)}\n${fence('question from ⟦B⟧',q)}\nAnswer ⟦B⟧. Change a check only if it really contradicts the architecture or can't be measured, never just to make it pass. A check can only read the visible text of an element, or the value of a field. It can't see colours, classes, attributes or which button is selected, so replace such a check with one on visible text, or leave it out.\nReply with only JSON: {"answer":"under 60 words","tests":null} or, if a check was wrong, "tests" with the full corrected list in the same format, each check keeping its name. If you agree that a check is wrong, you must send the corrected list, because saying so changes nothing.`),v=json(s.text,'{','}'),t=cleanTests(v?.tests,12);
   post1('tester','builder',str(v?.answer)||'The check stands. Please follow the architecture.','Answer',q);job.qa.push({from:'builder',to:'tester',q,a:str(v?.answer)||'The check stands.'});
   const all=t.length>=Math.min(3,job.tests.length)?t:job.tests.map(x=>t.find(y=>y.name===x.name)||(t.length===1&&job.tests.length===1?t[0]:x)); // it may send only the checks it changed
-  if(JSON.stringify(all)!==JSON.stringify(job.tests)){job.tests=all;note('⟦T⟧ corrected its checks.');const run=await runTests(job.best.code,job.tests);job.rounds.push({run});job.best={code:job.best.code,run};post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks run again: ${run.passed} of ${run.total} passed`);}
+  if(JSON.stringify(all)!==JSON.stringify(job.tests)){job.tests=all;note('⟦T⟧ corrected its checks.');const run=await check1(job.best.code);job.rounds.push({run});job.best={code:job.best.code,run};post1('test','team',run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n'),`Checks run again: ${run.passed} of ${run.total} passed`);}
  };
  for(let i=0;i<MAX_FIXES&&!job.best.run.all;i++){
   const why=`⟦T⟧ ran the checks and some failed:\n${fence('check results',report(job.best.run),4000)}\n${asked>1?'':'If a check contradicts the architecture or expects a wrong value or something that is not visible text, do not write code. Reply with only: QUESTION: and one short question to ⟦T⟧.\n'}`;
@@ -528,7 +732,7 @@ async function makeItPass(spec){
 }
 
 /* ---------- 5. The conversation on screen ---------- */
-const PHASES=['Architecture','Questions','Build and test','Review','Documents'];
+const PHASES=['Design','Questions','Build and test','Review','Documents'];
 function phase(n){$('phases').replaceChildren(...PHASES.map((t,i)=>{const l=el('li',{textContent:t,className:i<n?'past':i===n?'now':''});if(i===n)l.setAttribute('aria-current','step');return l}));}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // A small, safe Markdown reader: everything is escaped first, and links stay as plain text.
@@ -549,29 +753,33 @@ function md(t){
 }
 const label=k=>({you:'You',test:'Test run',team:'everyone'}[k]||nm(k));
 function post1(from,to,text,tag='',about=''){
- text=P(text);job.log.push({at:new Date(),from,to,text,tag,about});
+ text=mask(P(text));about=mask(about);job.log.push({at:new Date(),from,to,text,tag,about});
  const m=el('article',{className:'msg '+(from==='you'?'mine':from==='test'?'run':'')}),h=el('header');m.style.setProperty('--c',JOBS[from]?colors[org(from)]:colors.app);
  h.append(el('strong',{textContent:JOBS[from]?NICE[org(from)]:label(from)}),el('span',{textContent:JOBS[from]||''}),el('em',{textContent:from==='test'?tag:`to ${label(to)}${tag?`, ${tag.toLowerCase()}`:''}`}));m.append(h);
  if(about)m.append(el('blockquote',{textContent:about}));
- const b=el('div',{className:'text'});b.innerHTML=md(text);
- if(tag==='Architecture'){const d=el('details');d.append(el('summary',{textContent:`${job.name}: open the architecture`}),b);m.append(d);}else m.append(b);
+ const b=el('div',{className:'text'});b.innerHTML=draw(md(text));
+ if(tag==='Architecture'||tag==='Entity design'){const d=el('details');d.append(el('summary',{textContent:tag==='Architecture'?`${job.name}: open the architecture`:`Architecture, data flow and entity diagrams: ${job.design.entities.map(x=>x.name).join(', ')}${job.design.faults.length?' (with open faults)':', checked by the app'}`}),b);m.append(d);}else m.append(b);
  $('chat').append(m);$('chat').scrollTop=$('chat').scrollHeight;
 }
-function note(t){t=P(t);job.log.push({at:new Date(),from:'app',to:'team',text:t,tag:'',about:''});$('chat').append(el('p',{className:'aside',textContent:t}));$('chat').scrollTop=$('chat').scrollHeight;}
+function note(t){t=mask(P(t));job.log.push({at:new Date(),from:'app',to:'team',text:t,tag:'',about:''});$('chat').append(el('p',{className:'aside',textContent:t}));$('chat').scrollTop=$('chat').scrollHeight;}
 
-/* ---------- 6. What you get: the software, three documents and the conversation ---------- */
+/* ---------- 6. What you get: the software, the documents and the conversation ---------- */
 const slug=()=>job.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app';
 const sample=()=>job.sample?'\n\nThis is a sample. No AI was called, and we wrote every reply.':'';
 const DOCS={
- arch:['Architecture document','architecture','⟦A⟧',()=>job.arch+(job.qa.length?'\n\n## Questions and answers\n'+job.qa.map(q=>`**${nm(q.from)} to ${nm(q.to)}:** ${q.q}\n\n**${nm(q.to)}:** ${q.a}`).join('\n\n'):'')],
+ arch:['High-level design','high-level-design','⟦A⟧',()=>job.arch+(job.design?'\n\n'+designText(true):'')+(job.qa.length?'\n\n## Questions and answers\n'+job.qa.map(q=>`**${nm(q.from)} to ${nm(q.to)}:** ${q.q}\n\n**${nm(q.to)}:** ${q.a}`).join('\n\n'):'')+'\n\n## Who does what\n'+whoText()],
+ lld:['Low-level design','low-level-design','⟦B⟧',lldText],
+ stack:['Technology stack','technology-stack','⟦A⟧',stackText],
+ get code(){return['Code review','code-review',nm(reviewer()),codeText]},
  docb:['Builder document','builder','⟦B⟧',()=>job.docb],
- doct:['Tester document','tester','⟦T⟧',()=>`${job.doct}\n\n## Results of every round, recorded by the app\n${job.rounds.map((r,i)=>`### Round ${i+1}: ${r.run.passed} of ${r.run.total} passed\n${r.run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n')}`).join('\n\n')}${job.review?.reqs.length?`\n\n## Review of each requirement\n${job.review.reqs.map(q=>`- ${q.id}: ${q.pass?'works':q.small?'works, with a small suggestion':'**does not work**'}. ${q.why}`).join('\n')}`:''}\n\n## Decision\n${job.complete?'Marked complete by ⟦T⟧.':job.works?'Works, with small suggestions. ⟦T⟧ found nothing broken.\n\n'+job.tips.map(t=>`- ${t}`).join('\n'):'**Not marked complete.**'}`],
- log:['Conversation log','conversation','the whole team',()=>`# Conversation log\nRequest: ${job.task}\n\n`+job.log.map(m=>`**${m.at.toLocaleTimeString()} ${m.from==='app'?'App':JOBS[m.from]?NICE[org(m.from)]:label(m.from)}${JOBS[m.from]?` (${JOBS[m.from]})`:''} to ${label(m.to)}${m.tag?`, ${m.tag.toLowerCase()}`:''}**\n\n${m.text}`).join('\n\n')]};
-const docHtml=k=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(DOCS[k][0])}, ${esc(job.name)}</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1.2em;color:#17123f}h1,h2,h3,h4{line-height:1.25;margin:1.6em 0 .4em}table{border-collapse:collapse}td{border:1px solid #ccc;padding:.35em .6em}pre{overflow:auto;background:#f4f4fb;padding:1em}footer{margin-top:3em;color:#5a5685;font-size:.9em}</style><h1>${esc(DOCS[k][0])}: ${esc(job.name)}</h1>${md(P(DOCS[k][3]()+sample()))}<footer>Written by ${DOCS[k][2]==='the whole team'?'the team':P(DOCS[k][2])}, an AI, on ${job.at.toLocaleDateString()}. Have a person check it.</footer></html>`;
+ doct:['Tester document','tester','⟦T⟧',()=>`${job.doct}\n\n## Results of every round, recorded by the app\n${job.rounds.map((r,i)=>`### Round ${i+1}: ${r.run.passed} of ${r.run.total} passed\n${r.run.results.map(x=>`- ${x.ok?'Pass':'**Fail**'}: ${x.name}${x.why?`. ${x.why}`:''}`).join('\n')}`).join('\n\n')}${job.review?.reqs.length?`\n\n## Review of each requirement\n${job.review.reqs.map(q=>`- ${q.id}: ${q.pass?'works':q.small?'works, with a small suggestion':job.works?'⟦T⟧ doubts it, but no check proves it':'**does not work**'}. ${q.why}`).join('\n')}`:''}${job.review?.wrong?.length?`\n\n## Reported by ⟦T⟧, but it worked when the app tried it\n${job.review.wrong.map(t=>`- ${t}`).join('\n')}`:''}\n\n## Decision\n${job.complete?'Marked complete by ⟦T⟧.':job.works?worksText()+listText():'**Not marked complete.**'}`],
+ log:['Conversation log','conversation','the whole team',()=>`# Conversation log\nRequest: ${job.task}\n\nStarted: ${utc(job.at)}\nFinished: ${utc(job.end||new Date())}\nAll times are in UTC. It started at ${job.at.toLocaleString()} where it was made (${Intl.DateTimeFormat().resolvedOptions().timeZone||'local time'}).\n\n`+job.log.map(m=>`**${utc(m.at)} ${m.from==='app'?'App':JOBS[m.from]?NICE[org(m.from)]:label(m.from)}${JOBS[m.from]?` (${JOBS[m.from]})`:''} to ${label(m.to)}${m.tag?`, ${m.tag.toLowerCase()}`:''}**\n\n${m.text.replace(/⟦\d⟧\s*/g,'')}`).join('\n\n')]};
+const docHtml=k=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(DOCS[k][0])}, ${esc(job.name)}</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1.2em;color:#17123f}h1,h2,h3,h4{line-height:1.25;margin:1.6em 0 .4em}table{border-collapse:collapse}td{border:1px solid #ccc;padding:.35em .6em}pre{overflow:auto;background:#f4f4fb;padding:1em}figure{margin:1em 0;overflow:auto}@media(max-width:700px){figure svg{max-width:none!important}}td{vertical-align:top}tr:first-child td{font-weight:700;background:#ecebfb}footer{margin-top:3em;color:#5a5685;font-size:.9em}</style><h1>${esc(DOCS[k][0])}: ${esc(job.name)}</h1>${draw(md(docText(k)))}<footer>Written by ${DOCS[k][2]==='the whole team'?'the team':P(DOCS[k][2])}, an AI, on ${utc(job.end||job.at)}. Have a person check it.</footer></html>`;
+function fold(){const list=el('ul',{id:'docs'}),box=el('details',{id:'fold'});box.append(el('summary',{textContent:`Documents (${Object.keys(DOCS).length})`}),list);return{list,box};}
 function drawOut(){
- const h=el('h3',{textContent:'What you get'}),ul=el('ul',{id:'gets'});
- for(const [k,t] of [['app','The software, ready to install'],...Object.entries(DOCS).map(([k,d])=>[k,P(`${d[0]}, by ${d[2]}`)])]){const l=el('li',{textContent:t});l.id='g-'+k;ul.append(l);}
- return[h,ul];
+ const h=el('h3',{textContent:'What you get'}),ul=el('ul',{id:'gets'}),docs=fold();
+ for(const [k,t] of [['app','The software, ready to install'],...Object.entries(DOCS).map(([k,d])=>[k,P(`${d[0]}, by ${d[2]}`)])]){const l=el('li',{textContent:t});l.id='g-'+k;(k==='app'?ul:docs.list).append(l);}
+ return[h,ul,docs.box];
 }
 const mark1=k=>$('g-'+k)?.classList.add('ready');
 const bytes=t=>new TextEncoder().encode(t);
@@ -594,16 +802,16 @@ async function appFiles(){
   ['icon-192.png',await icon(192)],['icon-512.png',await icon(512)],['HOW-TO-INSTALL.html',bytes(HOWTO())]];
 }
 const HOWTO=()=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to install ${esc(job.name)}</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:42em;margin:2em auto;padding:0 1.2em}li{margin:.5em 0}</style><h1>How to install ${esc(job.name)}</h1><p>${job.complete||job.works?'':'<b>The tester did not mark this complete.</b> '}AI wrote this software. Have a person check it before you rely on it.</p><h2>On a laptop, straight away</h2><ol><li>Unzip the file.</li><li>Double-click <b>index.html</b>. It opens in your browser and works offline.</li></ol><h2>As an app with its own icon, on a phone or laptop</h2><p>Phones install apps like this one from a web address, so put the folder online first. It takes about a minute.</p><ol><li>Unzip the file on a computer.</li><li>Open app.netlify.com/drop and drag the folder onto the page. Any web host works too, such as GitHub Pages. Anyone with the link can open the app.</li><li>Open the link it gives you on the phone or laptop.</li><li><b>Android:</b> Chrome menu, then <b>Add to home screen</b> or <b>Install app</b>.<br><b>iPhone:</b> in Safari, the Share button, then <b>Add to Home Screen</b>.<br><b>Laptop:</b> in Chrome or Edge, the install icon in the address bar.</li></ol><p>After the first time it opens without internet. What you type stays on that device.</p></html>`;
-async function finish(){
+async function finish(){job.end=new Date();job.best.code=hideKeys(job.best.code);
  const out=$('out'),give=(name,blob)=>{const a=el('a',{download:name,href:URL.createObjectURL(blob)});return a};
  const app=await appFiles(),n=slug(),tag=job.sample?'Sample: ':'';
- const h=el('h3',{textContent:`${tag}${job.name}`}),verdict=el('p',{className:job.complete||job.works?'ok':'bad',textContent:P(job.complete?`Complete. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ⟦T⟧ signed it off.`:job.works?`Works, with small suggestions. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ⟦T⟧ found nothing broken.`:'Not complete. Read the tester document before you use it.')});
- const tips=el('ul',{className:'small',id:'tips'});(job.tips||[]).forEach(t=>tips.append(el('li',{textContent:P(t)})));
+ const h=el('h3',{textContent:`${tag}${job.name}`}),verdict=el('p',{className:job.complete||job.works?'ok':'bad',textContent:P(job.complete?`Complete. ${job.best.run.passed} of ${job.best.run.total} checks passed, and ⟦T⟧ signed it off.`:job.works?worksText():'Not complete. Read the tester document before you use it.')});
+ const tips=el('ul',{className:'small',id:'tips'});[...(job.doubts||[]).map(t=>'Not proven: '+t),...(job.tips||[])].forEach(t=>tips.append(el('li',{textContent:P(t)})));
  const all=give(n+'-everything.zip',zip([...app.map(([f,d])=>['software/'+f,d]),...Object.keys(DOCS).map(k=>['documents/'+DOCS[k][1]+'.html',bytes(docHtml(k))])]));all.className='go';all.textContent='Download everything';
- const ul=el('ul',{id:'gets'}),row=(t,a,view)=>{const l=el('li',{className:'ready'});a.textContent='Download';a.setAttribute('aria-label','Download '+t);l.append(el('span',{textContent:t}));if(view)l.append(view);l.append(a);ul.append(l);};
+ const ul=el('ul',{id:'gets'}),docs=fold(),row=(t,a,view)=>{const l=el('li',{className:'ready'});a.textContent='Download';a.setAttribute('aria-label','Download '+t);l.append(el('span',{textContent:t}));if(view)l.append(view);l.append(a);(view?docs.list:ul).append(l);};
  row('The software, ready to install',give(n+'-app.zip',zip(app)));
- for(const k in DOCS){const b=el('button',{textContent:'Read',className:'quiet',onclick(){const d=$('reader');d.querySelector('h3').textContent=P(`${DOCS[k][0]}, by ${DOCS[k][2]}`);d.querySelector('.text').innerHTML=md(P(DOCS[k][3]()+sample()));d.showModal();}});row(DOCS[k][0],give(`${n}-${DOCS[k][1]}.html`,new Blob([docHtml(k)],{type:'text/html'})),b);}
- out.replaceChildren(h,verdict,...(job.tips?.length?[tips]:[]),box(job.best.code,[]),el('p',{className:'small',textContent:'Try it here. This copy is locked away from the internet and does not save anything. AI wrote it, so have a person check it.'}),all,ul);
+ for(const k in DOCS){const b=el('button',{textContent:'Read',className:'quiet',onclick(){const d=$('reader');d.querySelector('h3').textContent=P(`${DOCS[k][0]}, by ${DOCS[k][2]}`);d.querySelector('.text').innerHTML=draw(md(docText(k)));d.showModal();}});row(DOCS[k][0],give(`${n}-${DOCS[k][1]}.html`,new Blob([docHtml(k)],{type:'text/html'})),b);}
+ out.replaceChildren(h,verdict,...(tips.children.length?[tips]:[]),box(job.best.code,[]),el('p',{className:'small',textContent:'Try it here. This copy is locked away from the internet and does not save anything. AI wrote it, so have a person check it.'}),all,ul,docs.box);
  if(matchMedia('(max-width:900px)').matches)out.scrollIntoView();
 }
 const status=t=>$('status').textContent=P(t)+(spent?`, $${spent.toFixed(spent<.1?3:2)} spent`:'')+(demo?' (sample, no AI is called)':'');
@@ -616,11 +824,11 @@ async function work(fn){
 let going=false;
 async function go1(how){if(going)return;going=true;const b=['run','sample','byhand'];for(const i of b)$(i).disabled=true;let w;try{w=await begin(how)}finally{if(!w)for(const i of b)$(i).disabled=false;going=false}}
 async function begin(how){
- const task=$('task').value.trim();demo=how==='sample';job=null;
+ const typed=$('task').value.trim(),task=mask(typed);demo=how==='sample';job=null;
  if(!demo&&!task){say('Tell the team what to make first, such as a tip calculator.');return $('task').focus();}
  if(!demo&&!LOCAL){await freshPlan();if(!OR.key&&how!=='hand'&&!ready3()){store.set('go','1');return login();} // comes back signed in, and starts by itself
   OR.hand=how==='hand';if(!OR.hand&&!ready3())return needCredit();}
- $('need').hidden=true;calls=0;spent=0;work(()=>develop(demo?'A counter that never goes below zero':task,demo));return true;
+ $('need').hidden=true;calls=0;spent=0;work(()=>develop(demo?'A counter that never goes below zero':task,demo,!demo&&task!==typed));return true;
 }
 function needCredit(){$('need').hidden=false;$('need').scrollIntoView({block:'center'});say('You are signed in for all. One thing is missing: credit.');}
 $('run').onclick=()=>go1();$('sample').onclick=()=>go1('sample');$('byhand').onclick=()=>go1('hand');
@@ -629,12 +837,15 @@ $('run').onclick=()=>go1();$('sample').onclick=()=>go1('sample');$('byhand').onc
 function DEMO(kind,n){
  const page=(dec)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tally</title><style>body{font:20px system-ui;text-align:center;padding:2em 1em;color:#17123f}p{font-size:4em;margin:.2em;font-variant-numeric:tabular-nums}button{font:inherit;padding:.6em 1.2em;border:0;border-radius:12px;background:#2b1fe0;color:#fff}button:disabled{opacity:.35}</style></head><body><h1>Tally</h1><p data-testid="count">0</p><button data-testid="dec">Less</button> <button data-testid="inc">More</button><script>let n=0;try{n=Math.max(0,+localStorage.tally||0)}catch{}const q=i=>document.querySelector('[data-testid='+i+']'),s=()=>{q('count').textContent=n;try{localStorage.tally=n}catch{}};q('inc').onclick=()=>{n++;s()};q('dec').onclick=()=>{${dec};s()};s()<\/script></body></html>`;
  return{arch:'# Tally\n## Goal\nCount things with one thumb.\n## What it must do\n1. R1: More adds one.\n2. R2: Less takes one away.\n3. R3: The number never goes below zero.\n## Screens and layout\nOne screen: a large number, with Less and More under it.\n## Data and state\nOne whole number, remembered on the device.\n## Rules and edge cases\nPressing Less at zero does nothing.\n## Out of scope\nMore than one counter.',
+ entity:'{"parts":[{"name":"Counter screen","kind":"screen","does":"Shows the number, with Less and More"},{"name":"Counting rules","kind":"logic","does":"Adds, takes away and stops at zero"},{"name":"This device","kind":"storage","does":"Remembers the number"}],"flows":[{"from":"Counter screen","to":"Counting rules","what":"Less or More was pressed"},{"from":"Counting rules","to":"This device","what":"the new number"}],"entities":[{"name":"Counter","purpose":"The one number on the screen","fields":[{"name":"name","type":"text","key":"primary","rule":"always tally"},{"name":"value","type":"whole number","key":"","rule":"0 or more"}]}],"relations":[],"steps":[{"phase":"Input","step":"Press Less or More","part":"Counter screen","takes":[],"gives":"button press"},{"phase":"Check","step":"Stop at zero","part":"Counting rules","takes":["button press"],"gives":"allowed change"},{"phase":"Process","step":"Work out the new number","part":"Counting rules","takes":["allowed change"],"gives":"new number"},{"phase":"Save","step":"Remember the number","part":"This device","takes":["new number"],"gives":"saved number"},{"phase":"Output","step":"Show the number","part":"Counter screen","takes":["new number"],"gives":"number on the screen"}],"stack":[{"layer":"Page","choice":"HTML","why":"Works in every browser"},{"layer":"Style","choice":"CSS","why":"Large number and buttons"},{"layer":"Logic","choice":"JavaScript","why":"Built into the browser"},{"layer":"Storage","choice":"localStorage","why":"One number is enough for it"}]}',
+ code:'{"summary":"Short and easy to follow. The stop at zero is in one place, and saving is safe when the browser blocks it.","findings":[{"level":"should","quote":"const q=i=>document.querySelector","problem":"The name q says little.","fix":"Call it find."}]}',
+ lld:'## Structure of the file\nOne HTML file: styles, one screen and one script.\n## Functions\n| Function | Takes | What it does | Gives back |\n|---|---|---|---|\n| q | an id | Finds a part of the screen | the element |\n| s | nothing | Shows the number and saves it | nothing |\n## Steps in the code\n1. The click on Less or More.\n2. Math.max stops at zero.\n3. The number changes.\n4. s saves it.\n5. s shows it.\n## Stored data\nThe key tally holds one whole number, such as 4.\n## Rules and errors\nNever below zero. If saving is blocked, the counter still works.\n## Where to change things\nThe step size is in the two click lines.',
  read:n==='builder'?'{"understood":"I will build one screen with a large number and two buttons.","questions":[{"to":"Gemini","question":"Should the number still be there after the app is closed?"}]}':'{"understood":"I will check adding, taking away and the stop at zero.","questions":[{"to":"Claude","question":"Will the number be plain text, so I can read it exactly?"}]}',
  answer:n==='architect'?'{"answers":[{"n":1,"answer":"Yes. Remember it on the device, and start at 0 if nothing is saved."}]}':'{"answers":[{"n":1,"answer":"Yes, only digits, with nothing around them."}]}',
  plan:'{"message":"Claude, these are the checks I will run on your build.","tests":[{"name":"R1 and R2: counts up and down","steps":[["click","inc"],["click","inc"],["click","dec"],["is","count","1"]]},{"name":"R3: stops at zero","steps":[["click","dec"],["is","count","0"],["click","inc"],["is","count","1"]]}]}',
  build:'ChatGPT, the counter is ready: one large number with Less and More.\n```html\n'+page('n--')+'\n```',fix:'ChatGPT, you were right: Less went below zero. It now stops at 0.\n```html\n'+page('n=Math.max(0,n-1)')+'\n```',settle:'{"answer":"The check stands.","tests":null}',
  review:'{"complete":true,"message":"Every requirement works, including the stop at zero.","requirements":[{"id":"R1","pass":true,"why":"More adds one"},{"id":"R2","pass":true,"why":"Less takes one away"},{"id":"R3","pass":true,"why":"Math.max keeps it at 0"}],"problems":[]}',
- docb:'## What was built\nA counter on one screen.\n## How to use it\nPress More to add one and Less to take one away.\n## How it works inside\nOne number is kept in memory and saved on the device.\n## How it follows the architecture\nR1, R2 and R3 are all built.\n## Known limits\nThere is one counter only.',
+ docb:'## What was built\nA counter on one screen.\n## How to use it\nPress More to add one and Less to take one away.\n## How it follows the architecture\nR1, R2 and R3 are all built.\n## Known limits\nThere is one counter only.',
  doct:'## What was tested\nCounting up, counting down and the stop at zero.\n## What was found and fixed\nThe first build went below zero. Claude fixed it in one round.\n## What was not tested\nWhether the number is still there after closing the app.\n## Decision\nComplete.'}[kind];
 }
 
