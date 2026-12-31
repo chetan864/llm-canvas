@@ -1,7 +1,19 @@
 # Model canvas
-One Google sign-in, three AIs, finished software. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions by name until it works, then hand over the app and its documents.
+Your own accounts, three AIs, finished software. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions by name until it works, then hand over the app and its documents.
 
 Website: https://chetan864.github.io/llm-canvas/
+
+## Free mode: four copy-and-pastes
+No new account, no payment and no key. You use the Claude, ChatGPT and Gemini accounts you are already logged in to.
+
+1. Say what you need and press **Start free**.
+2. One button copies the message and opens the right AI. Paste it there, send it, and copy the answer.
+3. Come back and press **Paste the answer**. If you allow it once, later answers are picked up by themselves when you come back. The page reads the clipboard only while it waits for an answer.
+
+Gemini designs, ChatGPT writes the tests, Claude builds, the page runs the tests for real, and ChatGPT signs it off. If a test fails, Claude gets one or two more messages. You get the app, the high-level design with its diagrams, the technology stack, the tester document and the conversation. The page never sees your logins.
+
+## Automatic mode
+One Google sign-in through OpenRouter, with a little credit. It takes the longer way below and adds a code review, a low-level design and a builder document.
 
 ## How the team works
 This is the usual team. You can give any of the three jobs to Claude, ChatGPT or Gemini, including one company for more than one job.
@@ -24,7 +36,7 @@ Passwords, user names and keys that the page recognises are hidden before a requ
 It makes web apps that run on one device: no server, no accounts, no app store package.
 
 ## Cost
-The sign-in goes through OpenRouter, which needs credit, because Claude and ChatGPT have no free access for apps. **Low-cost versions** is the usual setting and stops a run before it passes $0.50. **Strongest versions** stops at $3. Without credit, a visitor can use their own free accounts by copy and paste. **Watch a sample run** calls no AI and always makes the same counter.
+The sign-in goes through OpenRouter, which needs credit, because Claude and ChatGPT have no free access for apps. **Low-cost versions** is the usual setting and stops a run before it passes $0.50. **Strongest versions** stops at $3. Without credit, use the free mode. **Watch a sample run** calls no AI and always makes the same counter.
 
 ## API and command line
 The API still uses the earlier flow: the three argue, a person settles the disagreements, and the build is tested. It will move to the team flow next. It runs on your computer or server, with your own OpenRouter key.
