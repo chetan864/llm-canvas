@@ -72,7 +72,7 @@ model-canvas api --slack slack.json
 | `people` | Who may ask. Everyone in those channels if left out. People from other workspaces never can |
 | `deciders` | Who may pick a side and build. Anyone who may ask, if left out |
 | `limit_usd` | The most one run may spend. $0.25 if left out |
-| `daily_limit_usd` | The most Slack may start in one day (UTC). $5 if left out. The count starts again if the API restarts, so also set a limit with OpenRouter |
+| `daily_limit_usd` | The most Slack may start in one day (UTC). $5 if left out. The count starts again if the API restarts, so also set a limit in your accounts at Anthropic, OpenAI and Google |
 
 Everyone in the channel sees the task, the choices and the page.
 

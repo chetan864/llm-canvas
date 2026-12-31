@@ -379,11 +379,12 @@ class Runs:
         if self.llm.demo:
             chosen = {r: "demo/" + r for r in ROLES}
         else:
-            if team == "auto" and not hasattr(self.llm, "teams"):
-                if not self.llm.has_credit():
-                    raise RunError("your OpenRouter account has no credit, and Claude and ChatGPT have no free access for programs. Add credit, use --demo, or use the website with your free accounts")
-                team = "popular"
-            elif team == "auto":
+            if hasattr(self.llm, "need_key"):
+                try:
+                    self.llm.need_key()
+                except ModelError as e:
+                    raise RunError(str(e)) from None
+            if team == "auto":
                 team = "popular"
             ready = self.llm.teams() if hasattr(self.llm, "teams") else teams(cat)
             if team not in ready:

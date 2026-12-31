@@ -7,12 +7,12 @@ import time
 
 from . import __version__, links, server
 from .engine import RunError, Runs
-from .models import Demo, ModelError, OpenRouter
+from .models import Demo, Direct, ModelError
 
 
 def build(a):
     """Discuss, ask the person at the keyboard, build, and save the page."""
-    runs, last = Runs(Demo() if a.demo else OpenRouter()), ""
+    runs, last = Runs(Demo() if a.demo else Direct()), ""
     try:
         run = runs.start(a.task, "auto", None, a.limit, a.skip_decision)
         while True:

@@ -1,12 +1,12 @@
 # Model canvas
-One sign-in, three AIs, finished software. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions by name until it works, then hand over the app and its documents.
+Three AIs, one team, finished software. Gemini designs it, Claude builds it and ChatGPT tests it. They ask each other questions by name until it works, then hand over the app and its documents.
 
 Website: https://chetan864.github.io/llm-canvas/
 
-## Three ways to use it
-**Start automatically.** One Google sign-in through OpenRouter, with a little credit. The three talk to each other by themselves. Nothing to copy.
+## Two ways to use it
+**With your own keys.** Paste one, two or three API keys once, press **Connect and start**, and nothing has to be copied between steps. A Gemini key is free, with daily limits. Claude and ChatGPT keys are paid and need credit in your account there. With all three, Gemini designs, Claude builds and ChatGPT tests. If a key is missing, another AI does that job. Each key is tested before the run, stays in the browser tab and goes only to its own company.
 
-**Try it free, with your own keys.** Paste one, two or three API keys once, and nothing has to be copied between steps. A Gemini key is free, with daily limits. Claude and ChatGPT keys are paid and need credit in your account there. With all three, Gemini designs, Claude builds and ChatGPT tests. If a key is missing, another AI does that job. Each key is tested before the run, stays in the browser tab and goes only to its own company. A run stops before Claude and ChatGPT together pass $2.00, by the page's estimate. Gemini use is not counted in that.
+If one of them runs out of credit or reaches its limit during a run, the run pauses and keeps everything. You choose: let another AI carry on, or add credit and continue. It also pauses before Claude and ChatGPT together pass $2.00, by the page's estimate. Gemini use is not counted in that.
 
 **Carry the messages yourself.** No key and no payment. You use the accounts you are already logged in to. Each card has a message to copy and a box for the answer, about four times for a small app. The box takes any text. The [runbook](https://chetan864.github.io/llm-canvas/runbook.html) shows every step.
 
@@ -31,16 +31,16 @@ Passwords, user names and keys that the page recognises are hidden before a requ
 It makes web apps that run on one device: no server, no accounts, no app store package.
 
 ## Cost
-The sign-in goes through OpenRouter, which needs credit, because Claude and ChatGPT have no free access for apps. **Low-cost versions** is the usual setting and stops a run before it passes $0.50. **Strongest versions** stops at $3. Without credit, use the free mode. **Watch a sample run** calls no AI and always makes the same counter.
+**Watch a sample run** calls no AI and always makes the same counter.
 
 ## API and command line
-The API still uses the earlier flow: the three argue, a person settles the disagreements, and the build is tested. It will move to the team flow next. It runs on your computer or server, with your own OpenRouter key.
+The API still uses the earlier flow: the three argue, a person settles the disagreements, and the build is tested. It will move to the team flow next. It runs on your computer or server, with your own keys for Anthropic, OpenAI and Google. A model without a key is left out.
 
 ```
 pip install "git+https://github.com/chetan864/llm-canvas"
 python -m playwright install chromium
 model-canvas api --demo                      # sample replies: no key, no cost, always a counter
-model-canvas build "a bill splitter"         # a real run in the terminal, with OPENROUTER_API_KEY set
+model-canvas build "a bill splitter"         # a real run in the terminal, with ANTHROPIC_API_KEY, OPENAI_API_KEY and GEMINI_API_KEY set, or one of them
 ```
 
 It can also tell Slack, Teams, Google Chat, email or your AWS, Azure or Google Cloud function when a person is needed or a tool is ready: [deploy/connect](deploy/connect).
@@ -61,7 +61,7 @@ Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sand
 Everything here is free. Pro and Enterprise add a history, a monthly budget, approvals and company sign-in. They open soon: https://chetan864.github.io/llm-canvas/#plans
 
 ## Safety
-- Builds run in a sandboxed frame that cannot read your sign-in or keys, this page or browser storage, or send network requests. If a build tries to leave its page, Chrome may open a bare connection to that site before the request is blocked.
+- Builds run in a sandboxed frame that cannot read your keys, this page or browser storage, or send network requests. If a build tries to leave its page, Chrome may open a bare connection to that site before the request is blocked.
 - Replies from models are marked as data before another model reads them. This lowers the risk of prompt injection but cannot remove it.
 - A downloaded build runs outside the sandbox. Read it before you open it.
 
@@ -70,11 +70,8 @@ Everything here is free. Pro and Enterprise add a history, a monthly budget, app
 2. Settings > Pages > Deploy from a branch > main, / (root).
 3. Your site: https://<username>.github.io/<repo>/
 
-## Sign-in
-**Sign in with Google** opens OpenRouter, where the visitor picks Google. There is nothing for you to set up: no Google client ID, no server, no secret. The newest versions of the three are read from OpenRouter's list at each sign-in. No other company's model ever stands in.
-
 ## Keys
-The sign-in key stays in the visitor's browser tab and is sent only to OpenRouter. Visitors can enter their own Anthropic, OpenAI or Google key instead, which is used for that company's models. Never commit a key.
+Visitors paste their own Gemini, Claude or ChatGPT key. There is nothing for you to set up: no server and no secret. A key stays in the visitor's browser tab, goes only to its own company and is gone when the tab closes. No other company's model ever stands in. Never commit a key.
 
 ## Fonts
 Funnel Display and Funnel Sans are built into index.html. Copyright 2024 The Funnel Project Authors, [SIL Open Font License 1.1](https://openfontlicense.org). The MIT licence covers the rest.

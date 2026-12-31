@@ -125,14 +125,11 @@ def test_code_and_tests_are_read_safely():
 
 
 def test_teams_match_the_website():
-    cat = models.catalog([{"id": i, "name": i, "created": c, "context_length": 1000000, "pricing": {"prompt": "0", "completion": str(o / 1e6)}, "is_open_weight": w} for i, c, o, w in [
-        ("anthropic/claude-sonnet-5.6", 9, 10, False), ("anthropic/claude-sonnet-5.6:batch", 10, 5, False), ("openai/gpt-6.2-sol-pro", 9, 10, False), ("openai/gpt-6.2-sol", 8, 10, False),
-        ("openai/gpt-6.3-astra", 10, 40, False), ("google/gemini-helium", 9, 7.5, False), ("deepseek/deepseek-v4-pro-0813", 5, 3.96, True), ("deepseek/deepseek-v4.1-flash-1214", 9, .06, True),
-        ("z-ai/glm-5.4", 9, 4.4, True), ("z-ai/glm-5.2", 5, 4.9, True), ("qwen/qwen3.8-27b", 5, 1.96, True), ("qwen/qwen4-max", 9, 4.3, False), ("z-ai/glm-5.3:free", 5, 0, True),
-        ("nvidia/nemotron-3-ultra:free", 5, 0, True), ("google/gemma-4-31b-it:free", 5, 0, True)]])
-    t = models.teams(cat)
-    assert list(t["popular"].values()) == ["anthropic/claude-sonnet-5.6", "openai/gpt-6.2-sol", "google/gemini-helium"]
+    t = models.teams(models.catalog())
+    assert list(t["popular"].values()) == ["anthropic/claude-sonnet-5-6", "openai/gpt-6.1-sol", "google/gemini-3.8-flash"]
     assert list(t) == ["popular"]                              # only Claude, GPT and Gemini, never a stand-in
+    page = (ROOT / "index.html").read_text()
+    assert all("'%s'" % m[0] in page for m in models.PRICES.values())
 
 
 def test_the_website_and_the_api_use_the_same_sandbox_code():
@@ -226,19 +223,42 @@ def test_every_documented_example_works(call):
 
 
 def test_no_key_says_what_to_do(monkeypatch):
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    with pytest.raises(models.ModelError, match="OPENROUTER_API_KEY"):
-        models.OpenRouter().ask("idea", "x", "y", 10)
+    for e in models.ENV.values():
+        monkeypatch.delenv(e, raising=False)
+    with pytest.raises(models.ModelError, match="GEMINI_API_KEY"):
+        models.Direct().ask("idea", "x", "y", 10)
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "a")
+    d = models.Direct()
+    assert list(d.teams()["popular"]) == ["builder", "architect"]
+    with pytest.raises(models.ModelError, match="OPENAI_API_KEY"):
+        d.ask("idea", "openai/gpt-6.1-sol", "y", 10)
 
 
-def test_openrouter_errors_and_retries(monkeypatch):
-    o = models.OpenRouter("k")
-    replies = [(429, {"error": {"message": "busy"}}, {"Retry-After": "0"}), (200, {"choices": [{"message": {"content": "hi"}, "finish_reason": "stop"}], "usage": {"cost": .02}}, {})]
-    monkeypatch.setattr(o, "_open", lambda *a: replies.pop(0))
-    assert o.ask("idea", "m", "p", 100) == ("hi", False, .02)
-    replies[:] = [(402, {"error": {"message": "x"}}, {})]
-    with pytest.raises(models.ModelError, match="credit"):
-        o.ask("idea", "m", "p", 100)
+OK = {
+    "anthropic": ({"content": [{"type": "thinking", "thinking": "no"}, {"type": "text", "text": "hi"}], "stop_reason": "end_turn", "usage": {"input_tokens": 1000, "output_tokens": 1000}}, .012),
+    "openai": ({"choices": [{"message": {"content": "hi"}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 1000, "completion_tokens": 1000}}, .012),
+    "google": ({"candidates": [{"content": {"parts": [{"text": "no", "thought": True}, {"text": "hi"}]}, "finishReason": "STOP"}],
+                "usageMetadata": {"promptTokenCount": 1000, "candidatesTokenCount": 400, "thoughtsTokenCount": 600}}, .009)}
+
+
+@pytest.mark.parametrize("c", list(OK))
+def test_each_company_is_called_directly(monkeypatch, c):
+    d, sent = models.Direct({c: "KEY"}), []
+    model = c + "/" + models.PRICES[c][0]
+    replies = [(429, {"error": {"message": "busy"}}, {"Retry-After": "0"}), (200, OK[c][0], {})]
+    monkeypatch.setattr(d, "_open", lambda url, body, head: sent.append((url, body, head)) or replies.pop(0))
+    text, cut, cost = d.ask("idea", model, "p", 100)
+    assert (text, cut, round(cost, 6)) == ("hi", False, OK[c][1])
+    url, body, head = sent[-1]
+    assert {"anthropic": "https://api.anthropic.com/", "openai": "https://api.openai.com/", "google": "https://generativelanguage.googleapis.com/"}[c] in url
+    assert "KEY" in str(head) and "KEY" not in url + str(body)
+    replies[:] = [(429 if c != "anthropic" else 400, {"error": {"message": "Your credit balance is too low", "code": "insufficient_quota"}}, {})]
+    with pytest.raises(models.ModelError, match="no credit left"):
+        d.ask("idea", model, "p", 100)
+    replies[:] = [(401, {"error": {"message": "bad KEY"}}, {})]
+    with pytest.raises(models.ModelError, match=models.ENV[c]):
+        d.ask("idea", model, "p", 100)
 
 
 THREE = {"builder": "anthropic/m", "reviewer": "openai/m", "architect": "google/m"}
@@ -248,7 +268,7 @@ THREE = {"builder": "anthropic/m", "reviewer": "openai/m", "architect": "google/
 def test_the_plan_and_the_three_names_work_like_the_website(monkeypatch, credit, plan, models, want):
     r = runs_with(Fake(credit=credit), monkeypatch)
     if want == "no":                                           # nobody else ever stands in
-        with pytest.raises(RunError, match="no credit|must be"):
+        with pytest.raises(RunError, match="at least one key|must be"):
             r.start("x", plan, models)
         return
     team = r.start("x", plan, models).team
@@ -287,10 +307,3 @@ def test_tests_decide_first_and_a_failed_comparison_keeps_the_tool(monkeypatch):
     r.compare(run.id)
     wait(run, "done")
     assert "it broke" in run.error and run.versions[0]["works"] and r.compare(run.id)
-
-
-def test_credit_is_read_like_the_website(monkeypatch):
-    o = models.OpenRouter("k")
-    for data, want in (({"is_free_tier": True}, False), ({"is_free_tier": False}, True), ({"is_free_tier": False, "limit_remaining": 0}, False), ({"is_free_tier": False, "limit_remaining": 2}, True)):
-        monkeypatch.setattr(o, "_open", lambda path, body=None, key=False: (200, {"data": data}, {}))
-        assert o.has_credit() is want

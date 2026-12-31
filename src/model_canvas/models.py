@@ -1,19 +1,19 @@
-"""Which models to use, what they cost, and the calls themselves. Everything goes through OpenRouter with the owner's own key."""
+"""Which models to use, what they cost, and the calls themselves. Each call goes straight to Anthropic, OpenAI or Google, with the owner's own keys."""
 from __future__ import annotations
 
 import json
 import os
-import re
-import threading
 import time
 import urllib.error
 import urllib.request
 
-API = "https://openrouter.ai/api/v1/"
 ROLES = ("builder", "reviewer", "architect")
 NAMES = {"claude": "builder", "chatgpt": "reviewer", "gemini": "architect"}          # the same three slots as the website
-SKIP = re.compile(r"codex|cyber|image|audio|search|banana|preview|guard|safety|embed|toolcall|decider|omni|lfm|nano|ocr|vision|-vl|\dv\b|\dv-|math|translate"
-                  r"|moderat|distill|deep-research|legal|pixtral|mythos|chat-latest|^openai.*-pro$")
+ENV = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "google": "GEMINI_API_KEY"}
+CALLED = {"anthropic": "Claude", "openai": "ChatGPT", "google": "Gemini"}
+NO_KEY = "set at least one key: ANTHROPIC_API_KEY for Claude, OPENAI_API_KEY for ChatGPT or GEMINI_API_KEY for Gemini, or start with --demo"
+# Dollars per million tokens in and out: the list prices of December 2026, and for Gemini those from January 1, 2027. Change a version with MODEL_CANVAS_CLAUDE, _CHATGPT or _GEMINI.
+PRICES = {"anthropic": ("claude-sonnet-5-6", "Claude Sonnet 5.6", 2, 10), "openai": ("gpt-6.1-sol", "GPT-6.1 Sol", 2, 10), "google": ("gemini-3.8-flash", "Gemini 3.8 Flash", 1.5, 7.5)}
 
 
 class ModelError(Exception):
@@ -21,66 +21,47 @@ class ModelError(Exception):
 
 
 def company(model):
-    return str(model or "").lstrip("~").split("/")[0].replace("meta-llama", "meta")
+    return str(model or "").split("/")[0]
 
 
-def catalog(listing):
-    """OpenRouter's list, as {id: {...}} with prices per million tokens."""
+def catalog():
     out = {}
-    for m in listing:
-        i = m.get("id")
-        arch, price = m.get("architecture") or {}, m.get("pricing") or {}
-        if not isinstance(i, str) or re.search(r"^~|^openrouter/|:(?!free$)", i) or (m.get("context_length") or 0) < 32000 \
-                or (arch.get("output_modalities") or ["text"]) != ["text"]:
-            continue
-        free = i.endswith(":free")
-        try:
-            o, inp = float(price.get("completion") or 0) * 1e6, float(price.get("prompt") or 0) * 1e6
-        except (TypeError, ValueError):
-            continue
-        if o <= 0 and not free:
-            continue
-        name = re.sub(r"\s*\(free\)", "", re.sub(r"^[^:]+:\s*", "", str(m.get("name") or i)), flags=re.I)
-        out[i] = {"id": i, "name": name + (" (free)" if free else ""), "out": 0 if free else o, "in": 0 if free else inp or o / 3, "free": free,
-                  "open": m.get("is_open_weight") is True, "created": m.get("created") or 0, "general": not SKIP.search(i)}
+    for c, (model, name, inp, o) in PRICES.items():
+        other = os.environ.get("MODEL_CANVAS_" + CALLED[c].upper(), "")
+        i = c + "/" + (other or model)                         # for a version we don't know, a price on the safe side
+        out[i] = {"id": i, "name": other or name, "in": 10 if other else inp, "out": 50 if other else o, "free": False, "open": False, "created": 0, "general": True}
     return out
 
 
 def teams(cat):
-    """Claude, GPT and Gemini today, chosen by the same rules as the website."""
-    every = sorted(cat.values(), key=lambda m: -m["created"])
-
-    def family(m):
-        return re.sub(r"-$", "", re.sub(r"-+", "-", re.sub(r"[\d.]+", "", m["id"])))
-
-    def of(c):
-        seen, out = set(), []
-        for m in every:
-            if not m["free"] and m["general"] and company(m["id"]) == c and family(m) not in seen:
-                seen.add(family(m))
-                out.append(m)
-        return out
-
-    def mid(c, word=""):
-        return next((m["id"] for m in of(c) if word in m["id"] and 5 <= m["out"] <= 20), None)
-
-    return {"popular": dict(zip(ROLES, (mid("anthropic", "sonnet") or mid("anthropic"), mid("openai", "gpt"), mid("google", "gemini"))))}
+    """Claude builds, ChatGPT reviews and Gemini designs."""
+    of = {company(i): i for i in cat}
+    return {"popular": dict(zip(ROLES, (of.get("anthropic"), of.get("openai"), of.get("google"))))}
 
 
-class OpenRouter:
+class Direct:
     """Real calls. ask() returns (text, cut off?, cost in dollars)."""
     demo = False
 
-    def __init__(self, key=None):
-        self.key, self.cat, self.at, self.lock = key or os.environ.get("OPENROUTER_API_KEY", ""), {}, 0, threading.Lock()
+    def __init__(self, keys=None):
+        self.keys = {c: v for c, v in ((c, (keys or {}).get(c) or ("" if keys else os.environ.get(e, ""))) for c, e in ENV.items()) if v}
+        self.cat = catalog()
 
-    def _open(self, path, body=None, key=False):
-        head = {"Content-Type": "application/json", "User-Agent": "model-canvas"}
-        if body is not None or key:
-            head["Authorization"] = "Bearer " + self.key
-        req = urllib.request.Request(API + path, json.dumps(body).encode() if body is not None else None, head)
+    def catalog(self):
+        return self.cat
+
+    def teams(self):
+        """The three, without those that have no key."""
+        return {"popular": {r: m for r, m in teams(self.cat)["popular"].items() if company(m) in self.keys or not self.keys}}
+
+    def need_key(self):
+        if not self.keys:
+            raise ModelError(NO_KEY)
+
+    def _open(self, url, body, head):
+        req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": "model-canvas", **head})
         try:
-            with urllib.request.urlopen(req, timeout=300) as r:
+            with urllib.request.urlopen(req, timeout=600) as r:
                 return r.status, json.load(r), r.headers
         except urllib.error.HTTPError as e:
             try:
@@ -88,61 +69,61 @@ class OpenRouter:
             except ValueError:
                 return e.code, {}, e.headers
         except (OSError, ValueError) as e:
-            raise ModelError("OpenRouter can't be reached (%s)" % type(e).__name__) from None
+            raise ModelError("the model can't be reached (%s)" % type(e).__name__) from None
 
-    def catalog(self):
-        with self.lock:
-            if not self.cat or time.time() - self.at > 3600:
-                code, data, _ = self._open("models")
-                if code != 200:
-                    raise ModelError("OpenRouter's model list can't be read (HTTP %s)" % code)
-                self.cat, self.at = catalog(data.get("data") or []), time.time()
-            return self.cat
+    def _send(self, c, name, prompt, most):
+        key, talk = self.keys[c], [{"role": "user", "content": prompt}]
+        if c == "anthropic":
+            return self._open("https://api.anthropic.com/v1/messages", {"model": name, "max_tokens": most, "messages": talk}, {"x-api-key": key, "anthropic-version": "2023-06-01"})
+        if c == "openai":
+            return self._open("https://api.openai.com/v1/chat/completions", {"model": name, "max_completion_tokens": most, "messages": talk}, {"Authorization": "Bearer " + key})
+        return self._open("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % name,
+                          {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"maxOutputTokens": most}}, {"x-goog-api-key": key})
 
-    def has_credit(self):
-        """Whether this key can use paid models now. The same rule as the website."""
-        if not self.key:
-            raise ModelError("set OPENROUTER_API_KEY to your OpenRouter key, or start with --demo")
-        code, j, _ = self._open("key", key=True)
-        if code == 401:
-            raise ModelError("OpenRouter doesn't accept this key")
-        if code != 200:
-            raise ModelError("your OpenRouter plan can't be checked (HTTP %s)" % code)
-        k = j.get("data") or {}
-        left = k.get("limit_remaining")
-        return not k.get("is_free_tier") and not (isinstance(left, (int, float)) and left <= 0)
+    @staticmethod
+    def _read(c, j):
+        """The text, whether it was cut off, and the tokens in and out."""
+        if c == "anthropic":
+            u = j.get("usage") or {}
+            return "\n".join(p.get("text") or "" for p in j.get("content") or [] if p.get("type") == "text"), j.get("stop_reason") == "max_tokens", u.get("input_tokens"), u.get("output_tokens")
+        if c == "openai":
+            u, f = j.get("usage") or {}, (j.get("choices") or [{}])[0]
+            return (f.get("message") or {}).get("content") or "", f.get("finish_reason") == "length", u.get("prompt_tokens"), u.get("completion_tokens")
+        u, f = j.get("usageMetadata") or {}, (j.get("candidates") or [{}])[0]
+        text = "".join(p.get("text") or "" for p in (f.get("content") or {}).get("parts") or [] if not p.get("thought"))
+        return text, f.get("finishReason") == "MAX_TOKENS", u.get("promptTokenCount"), (u.get("candidatesTokenCount") or 0) + (u.get("thoughtsTokenCount") or 0)
 
     def ask(self, kind, model, prompt, most, stop=lambda: False):
-        if not self.key:
-            raise ModelError("set OPENROUTER_API_KEY to your OpenRouter key, or start with --demo")
+        self.need_key()
+        c = company(model)
+        if c not in self.keys:
+            raise ModelError("%s has no key. Set %s" % (CALLED.get(c, model), ENV.get(c, "its key")))
         for n in range(4):
             if stop():
                 raise ModelError("stopped")
-            code, j, head = self._open("chat/completions", {"model": model, "max_tokens": most, "messages": [{"role": "user", "content": prompt}]})
-            err = j.get("error") or ((j.get("choices") or [{}])[0] or {}).get("error")
-            if code == 200 and err:
-                code = err.get("code") if isinstance(err.get("code"), int) else 500
+            code, j, head = self._send(c, model.split("/", 1)[1], prompt, most)
             if code == 200:
-                c, use, m = (j.get("choices") or [{}])[0], j.get("usage") or {}, self.cat.get(model) or {"in": 15, "out": 40}
-                text = (c.get("message") or {}).get("content") or ""
-                cost = use.get("cost")
-                if not isinstance(cost, (int, float)):
-                    cost = ((use.get("prompt_tokens") or len(prompt) / 4) * m["in"] + (use.get("completion_tokens") or len(text) / 3) * m["out"]) / 1e6
-                cut = c.get("finish_reason") == "length"
-                return text, cut, float(cost)
-            busy = code == 429 or code >= 500 or ((err or {}).get("metadata") or {}).get("limit_source") == "openrouter_in_flight_budget"
-            if busy and n < 3:
+                text, cut, inp, out = self._read(c, j)
+                m = self.cat.get(model) or {"in": 15, "out": 50}
+                return text, cut, ((inp or len(prompt) / 4) * m["in"] + (out or len(text) / 3) * m["out"]) / 1e6
+            said = json.dumps(j.get("error") or {}).lower()
+            empty = any(w in said for w in ("credit balance", "insufficient_quota", "billing", "perday"))
+            if (code == 429 or code >= 500) and not empty and n < 3:
                 try:
                     wait = float(head.get("Retry-After") or 5 * (n + 1))
                 except ValueError:
                     wait = 5
-                for _ in range(int(min(wait, 30) * 4)):
+                for _ in range(int(min(wait, 60) * 4)):
                     if stop():
                         raise ModelError("stopped")
                     time.sleep(.25)
                 continue
-            raise ModelError({401: "OpenRouter doesn't accept this key", 402: "your OpenRouter credit is used up. Add credit"}.get(
-                code, str((err or {}).get("message") or "HTTP %s" % code)[:300]))
+            if empty:
+                raise ModelError("%s has no credit left, or its limit is used up. Add credit in your account there" % CALLED[c])
+            if code == 401 or "api key not valid" in said:
+                raise ModelError("%s doesn't accept its key. Check %s" % (CALLED[c], ENV[c]))
+            err = j.get("error")
+            raise ModelError(str((err.get("message") if isinstance(err, dict) else "") or "HTTP %s" % code)[:300])
 
 
 class Demo:

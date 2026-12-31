@@ -9,7 +9,7 @@ from . import __version__, runner
 from .apihost import TOKEN_ENV, ApiError, Route, add_arguments, need, serve
 from .engine import RunError, Runs
 from .links import LinkError, Links, read
-from .models import NAMES, Demo, ModelError, OpenRouter, teams
+from .models import NAMES, Demo, Direct, ModelError, teams
 
 PORT = 8709                                                 # only the usual one. Change it with --port or CANVAS_PORT
 
@@ -107,7 +107,7 @@ def start_api(a):
     except LinkError as e:
         print("model-canvas: %s" % e, file=sys.stderr)
         return 4
-    runs = Runs(Demo() if a.demo else OpenRouter(), links=links)
+    runs = Runs(Demo() if a.demo else Direct(), links=links)
     if getattr(a, "join", None):
         a.join(runs)
     if a.slack:

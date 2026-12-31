@@ -3,7 +3,7 @@ import json
 import time
 from pathlib import Path
 
-from model_canvas import runner
+from model_canvas import models, runner
 
 ROOT = Path(__file__).parents[1]
 GOOD = "<!doctype html><html><body><p data-testid=n>0</p><button data-testid=inc>+</button><script>let n=0;document.querySelector('button').onclick=()=>document.querySelector('p').textContent=++n</script></body></html>"
@@ -25,8 +25,9 @@ class Fake:
     def catalog(self):
         return self.cat
 
-    def has_credit(self):
-        return self.says.get("credit", True)
+    def need_key(self):
+        if not self.says.get("credit", True):
+            raise models.ModelError(models.NO_KEY)
 
     def ask(self, kind, model, prompt, most, stop=lambda: False):
         self.sent.append((kind, model, prompt, most))
