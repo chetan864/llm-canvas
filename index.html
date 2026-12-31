@@ -161,7 +161,12 @@ async function ask(n,kind,prompt,j){
  return{text,cut};
 }
 const NICE={claude:'Claude',chatgpt:'ChatGPT',gemini:'Gemini'};
-function json(raw,open,close){try{return JSON.parse(raw.slice(raw.indexOf(open),raw.lastIndexOf(close)+1))}catch{return null}}
+// Reads the object or list in a reply. It forgives the usual slips: a comma too many, and line breaks inside a text.
+function json(raw,open,close){
+ raw=String(raw);const cut=raw.slice(raw.indexOf(open),raw.lastIndexOf(close)+1),tidy=cut.replace(/"(?:[^"\\]|\\[\s\S])*"/g,m=>m.replace(/\r?\n/g,'\\n').replace(/\t/g,' ').replace(/\\(?!["\\/bfnrtu])/g,'\\\\')).replace(/("(?:[^"\\]|\\[\s\S])*")|,(?=\s*[}\]])/g,(m,t)=>t||'');
+ for(const t of [cut,tidy])try{return JSON.parse(t)}catch{}
+ return null;
+}
 
 /* ---------- 1b. One sign-in for all three models, through OpenRouter ---------- */
 // OpenRouter's own page offers Google. It returns a key for this visitor only. No server and no secret in this file.
@@ -424,7 +429,15 @@ const intro=(n,task)=>`You are ${nm(n)}, the ${JOBS[n]} in a team of three. ⟦A
 
 let job=null;
 // One reply from one teammate. Text from the others is always fenced as data before it gets here.
-async function ask1(n,kind,prompt){status(`${nm(n)} is ${DOING[kind]}`);const r=await ask(org(n),kind,GUARD+P(prompt),n);if(SUSPECT.test(r.text)&&kind!=='build'&&kind!=='fix')note('This reply has wording that looks like instructions to another AI. It was passed on only as information.');return r;}
+async function ask1(n,kind,prompt){
+ status(`${nm(n)} is ${DOING[kind]}`);let r=await ask(org(n),kind,GUARD+P(prompt),n);
+ // One slip in the format must not lose a whole review, so it gets one more chance to write the same answer properly
+ if(['read','answer','settle','code','review'].includes(kind)&&!json(r.text,'{','}')){
+  status(`${nm(n)} is writing its answer again`);
+  r=await ask(org(n),kind,GUARD+P(prompt)+`\n${fence('your last answer',r.text,9000)}\nYour last answer could not be read, because it is not valid JSON. Send the same answer again as one valid JSON object. Put a backslash before every double quote inside a text, write no line breaks inside a text, and add nothing before or after the object.`,n);
+ }
+ if(SUSPECT.test(r.text)&&kind!=='build'&&kind!=='fix')note('This reply has wording that looks like instructions to another AI. It was passed on only as information.');return r;
+}
 const DOING={arch:'designing the architecture',entity:'designing the data and its flow',read:'reading the architecture',answer:'answering',plan:'writing the tests',build:'building the software',fix:'fixing the problems',settle:'answering ⟦B⟧',review:'checking the finished software',code:'reviewing the code',lld:'writing the low-level design',docb:'writing the builder document',doct:'writing the tester document'};
 
 // ---- The design as data: parts of the app, and entities with fields, keys and relations. The app checks it and draws it.
