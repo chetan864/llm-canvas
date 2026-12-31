@@ -402,7 +402,7 @@ const forget=()=>{try{sessionStorage.removeItem('canvasFree')}catch{}};
 function resume(){
  let k;try{k=JSON.parse(sessionStorage.canvasFree||'null')}catch{}
  if(!k?.task||!Array.isArray(k.got)||!k.got.length)return false;
- Object.assign(SEAT,k.seat);refresh();$('task').value=k.task;replay=k.got.filter(x=>NICE[x?.n]&&typeof x.t==='string');demo=false;OR.hand=true;$('need').hidden=true;calls=0;spent=0;work(()=>quick(k.task,false));return true;
+ Object.assign(SEAT,k.seat);refresh();$('task').value=k.task;replay=k.got.map((x,i)=>typeof x==='string'?{n:k.seat?.[['architect','tester'][i]||'builder'],t:x}:x).filter(x=>NICE[x?.n]&&typeof x.t==='string');demo=false;OR.hand=true;$('need').hidden=true;calls=0;spent=0;work(()=>quick(k.task,false));return true;
 }
 addEventListener('beforeunload',e=>{if(OR.hand&&!$('stop').disabled)e.preventDefault();}); // leaving would lose the steps already done
 
