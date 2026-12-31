@@ -62,7 +62,7 @@ h1{font-weight:700;font-size:clamp(2.6rem,4.7vw,4.05rem);line-height:1;letter-sp
 #trail{list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0;padding:0}#trail:empty{display:none}#trail li{padding:4px 12px;border-radius:99px;background:#ffffff80}#trail li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}#trail .now{background:var(--navy);color:#fff;font-weight:600}#trail .past::before{content:"\2713";width:auto;height:auto;background:none;font-weight:700}
 #todo{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;max-width:720px}#todo>li{background:#fff;color:#17123f;border-radius:18px;padding:22px 24px;display:grid;gap:4px;box-shadow:0 10px 30px #120c4a2e}#todo .who{font-size:1.25rem;margin-bottom:6px}#todo .who::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);margin-right:9px}
 #todo p{margin:0;color:#17123f;max-width:none;font-size:1.08rem}#todo .one,#todo .two,#todo .ask2{display:grid;gap:14px;justify-items:start}#todo .big{font-size:1.2rem;padding:15px 28px;border-radius:14px;background:#2b1fe0;color:#fff}#todo .link{background:none;color:#2b1fe0;padding:2px;text-decoration:underline;font-weight:600}
-#todo .mini{margin:0;padding:0 0 0 1.5em;font-size:1.12rem;display:grid;gap:9px}#todo .mini svg{vertical-align:-4px}#todo kbd{font:inherit;font-weight:700;border:1.5px solid #b9b5e6;border-bottom-width:3px;border-radius:7px;padding:1px 9px;background:#fff}#todo textarea{width:100%;background:#f6f5fe;color:#17123f;border:2px dashed #8f88e8;border-radius:14px;padding:14px;font-size:1.05rem}#todo textarea:focus,#todo .look{border-style:solid;border-color:#2b1fe0}#todo q{display:block;color:#4d4977;background:#f6f5fe;border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;width:100%}#todo [hidden]{display:none}
+#todo .mini{margin:0;padding:0 0 0 1.5em;font-size:1.12rem;display:grid;gap:9px}#todo .mini svg{vertical-align:-4px}#todo kbd{font:inherit;font-weight:700;border:1.5px solid #b9b5e6;border-bottom-width:3px;border-radius:7px;padding:1px 9px;background:#fff}#todo textarea{width:100%;background:#f6f5fe;color:#17123f;border:2px dashed #8f88e8;border-radius:14px;padding:14px;font-size:1.05rem}#todo textarea:focus,#todo .look{border-style:solid;border-color:#2b1fe0}#todo q{display:block;color:#4d4977;background:#f6f5fe;border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;width:100%}#todo [hidden]{display:none}#todo .part{font-size:1.12rem}#todo .two .part:not(:first-child){margin-top:8px;padding-top:16px;border-top:1.5px solid #e4e2f7;width:100%}#todo>.done{background:#0b6b50;color:#fff}#todo>.done b{font-size:1.35rem}#todo>.done p{color:#fff}
 #board{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);height:calc(100vh - 64px);min-height:520px;border-top:1px solid var(--line)}
 #chat{overflow:auto;padding:22px 28px 40px;border-right:1px solid var(--line)}#out{overflow:auto;padding:22px 28px 40px;background:var(--card)}
 .msg{max-width:640px;margin:0 0 20px;padding-left:16px;border-left:4px solid var(--c)}.msg header{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.msg header span{color:var(--soft)}.msg header em{font-style:normal;color:var(--soft);font-size:.92rem}
@@ -316,55 +316,70 @@ function copyText(t){ // works at once, before the new tab takes over
  const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
 }
 const MAC=/Mac|iPhone|iPad/.test(navigator.platform||''),TOUCH=matchMedia('(pointer:coarse)').matches;
-let lastReply='',step=0;
+let step=0,earlier=[],replay=[]; // earlier: the answers already taken. replay: answers kept from before the tab was reloaded
+const flat=t=>String(t).replace(/[\s`]+/g,'').slice(0,300),same3=(a,b)=>flat(a).length>40&&flat(a)===flat(b);
+// What each answer has to contain, and what to tell the visitor about each step.
+const NEEDS={design:['parts','entities','requirements','goal'],tests:['tests','situations'],review:['complete','problems','message']};
+const INSIDE={design:'Your request is already inside it.',tests:'Your request and the design are already inside it.',build:'The design and the tests are already inside it.',fix:'The app and the failed tests are already inside it.',settle:'The question is already inside it.',review:'The app and the test results are already inside it.'};
+const NEXT={design:'Next: the tests.',tests:'Next: building the app.',build:'Testing the app now. Keep this tab open.',fix:'Testing the app again. Keep this tab open.',settle:'Testing again. Keep this tab open.',review:'Making your files now.'};
+const unwait=()=>{document.querySelectorAll('#todo>.done').forEach(x=>x.remove());if(!$('todo').children.length)$('hand').hidden=true;};
 const JSONY=['design','tests','sense','agree','walk','entity','read','answer','plan','settle','code','review'];
 // Is this the answer we wait for? "stop" means it can't be, "maybe" means it is unusual, and the visitor decides.
 function lookAt(n,kind,t,full){
  const N=NICE[n];
  if(t.slice(0,60)===full.slice(0,60))return{stop:`That is the message for ${N}. Send it there first, then copy ${N}'s answer.`};
- if(t===lastReply)return{stop:`That is the answer from the step before. Copy ${N}'s new answer.`};
+ if(job&&t.length<job.task.length+40&&flat(t)===flat(job.task))return{stop:`That is your request. This box needs ${N}'s answer.`};
+ const old=earlier.find(x=>same3(x.t,t));if(old)return{stop:old.n===n?`That is ${N}'s earlier answer. Copy the new one, at the bottom of the chat.`:`That is ${NICE[old.n]}'s answer. This step needs ${N}'s answer.`};
  if(kind==='build'||kind==='fix'&&!/QUESTION:/i.test(t)){
   if(!/<\w[\s\S]*>/.test(t))return{stop:`I can't find the app in what you copied. Copy ${N}'s whole answer.`};
   return/<\/html>/i.test(t)?{}:{maybe:`The end of the app seems to be missing.`};
  }
- return JSONY.includes(kind)&&!json(t,'{','}',true)?{maybe:`This doesn't look like ${N}'s usual answer.`}:{};
+ if(!JSONY.includes(kind))return{};
+ const v=json(t,'{','}',true);if(v&&(!NEEDS[kind]||NEEDS[kind].some(k=>k in v)))return{};
+ return{maybe:`This doesn't look like ${N}'s usual answer.`};
 }
 const COPYICON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 // One thing on the screen at a time: first "copy and open", then "paste the answer".
 function paste(n,kind,prompt){
+ if(replay.length){const t=replay.shift();earlier.push({n,t});return Promise.resolve({text:t,cut:false,by:NICE[n]});}
+ unwait();
  const N=NICE[n],code=kind==='build'||kind==='fix',full=(prompt+(code?'\nPut the whole file in one code block in your reply, not in an artifact or a canvas.':['arch','lld','docb','doct'].includes(kind)?'\nWrite it in your reply, not in a canvas or an artifact.':'\nPut the JSON in one code block in your reply, not in a canvas or an artifact.')).trim();
  return new Promise((ok,no)=>{
-  const li=el('li'),key=t=>el('kbd',{textContent:t}),was=document.title;let open=false,busy=false,held='';
+  const li=el('li'),key=t=>el('kbd',{textContent:t}),was=document.title;let open=false,held='';
   li.style.setProperty('--c',colors[n]);document.title='Your turn: '+N;
   const go=el('button',{textContent:`Copy and open ${N}`,className:'big'}),one=el('div',{className:'one'}),two=el('div',{className:'two',hidden:true});
-  one.append(el('p',{textContent:`This copies a message for you and opens ${N}.`}),go);
-  const box=el('textarea',{rows:3,placeholder:TOUCH?'Or hold a finger here and choose Paste':`Or press ${MAC?'⌘':'Ctrl'} + V`}),put=el('button',{textContent:`Paste ${N}'s answer`,className:'big'}),how=el('ol',{className:'mini'}),s1=el('li'),s2=el('li'),again=el('button',{className:'link',textContent:`Open ${N} again`});
+  one.append(el('p',{textContent:`We wrote the message for ${N}. ${INSIDE[kind]||''}`}),go);
+  const box=el('textarea',{rows:3,placeholder:`${N}'s answer goes here, not your request`}),put=el('button',{textContent:`Paste ${N}'s answer`,className:'big'}),how=el('ol',{className:'mini'}),s1=el('li'),s2=el('li'),again=el('button',{className:'link',textContent:`Open ${N} again`});
   box.setAttribute('aria-label',`${N}'s answer`);
-  if(TOUCH)s1.append('Paste the message and send it.');else s1.append('Press ',key(MAC?'⌘':'Ctrl'),' ',key('V'),' then ',key('Enter'),'.');
-  s2.innerHTML=`When it has finished, press ${COPYICON} copy under the answer.`;how.append(s1,s2,el('li',{textContent:'Come back here.'}));
-  two.append(el('p',{textContent:`In ${N}:`}),how,put,box,again);
+  if(TOUCH)s1.append('Paste the copied message and send it. Don\'t type anything.');else s1.append('Press ',key(MAC?'⌘':'Ctrl'),' ',key('V'),' then ',key('Enter'),'. Don\'t type anything.');
+  s2.innerHTML=`When ${N} has finished, press ${COPYICON} copy under its answer.`;how.append(s1,s2);
+  two.append(el('b',{className:'part',textContent:`First, in the ${N} tab`}),how,el('b',{className:'part',textContent:`Then, back here: paste ${N}'s answer`}),put,box,again);
   const ask=el('div',{className:'ask2',hidden:true}),said=el('p',{role:'status'}),peek=el('q'),yes=el('button',{className:'big',textContent:'Continue anyway'}),retry=el('button',{className:'link',textContent:'Paste again'});
   ask.append(said,peek,yes,retry);li.append(el('b',{className:'who',textContent:`Ask ${N} to ${DOES[kind]}`}),one,two,ask);
   const show=x=>{one.hidden=x!==one;two.hidden=x!==two;ask.hidden=x!==ask;};
   const end=f=>{ctl.signal.removeEventListener('abort',stop);removeEventListener('focus',home);document.removeEventListener('paste',drop);document.title=was;li.remove();$('hand').hidden=!$('todo').children.length;f();},stop=()=>end(()=>no(ctl.signal.reason));
-  const use=t=>{lastReply=t;end(()=>ok({text:t,cut:false,by:N}));};
+  const use=t=>{
+   if(li.className)return;earlier.push({n,t});if(job?.quick)keep(t);
+   li.className='done';li.setAttribute('role','status');li.replaceChildren(el('b',{textContent:`✓ ${N}'s answer is in`}),el('p',{textContent:NEXT[kind]||''}));
+   $('hand').scrollIntoView({block:'start'});setTimeout(()=>{if(ctl.signal.aborted)return;ctl.signal.removeEventListener('abort',stop);removeEventListener('focus',home);document.removeEventListener('paste',drop);document.title=was;if(!code&&kind!=='settle'&&kind!=='review')unwait();ok({text:t,cut:false,by:N});},1300);
+  };
   const take=(raw,quiet)=>{
-   const t=String(raw||'').trim();if(!t)return;const r=lookAt(n,kind,t,full);
+   if(li.className)return;const t=String(raw||'').trim();if(!t)return;const r=lookAt(n,kind,t,full);
    if(!r.stop&&!r.maybe)return use(t);if(quiet)return;
    box.value='';said.textContent=r.stop||r.maybe;peek.textContent=t.replace(/\s+/g,' ').slice(0,110)+(t.length>110?'…':'');held=t;yes.hidden=!!r.stop;retry.className=r.stop?'big':'link';show(ask);
   };
+  const look=()=>{box.focus();box.placeholder=TOUCH?'Hold a finger here and choose Paste':`Press ${MAC?'⌘':'Ctrl'} + V now`;box.classList.add('look');};
+  // Some browsers never answer this question, so after three seconds the visitor is shown the other way.
   const read=async quiet=>{
-   if(busy)return;busy=true;
-   try{const t=await navigator.clipboard.readText();if(t.trim())take(t,quiet);else if(!quiet)box.focus();}
-   catch{if(!quiet){box.focus();box.placeholder=TOUCH?'Hold a finger here and choose Paste':`Press ${MAC?'⌘':'Ctrl'} + V now`;box.classList.add('look');}}
-   finally{busy=false}
+   try{const t=await Promise.race([navigator.clipboard.readText(),new Promise((_,x)=>setTimeout(x,3000))]);if(t.trim())take(t,quiet);else if(!quiet)look();}
+   catch{if(!quiet&&li.isConnected&&!box.value)look();}
   };
   // Back on this page: a complete answer is picked up by itself, but only if the visitor allowed it, and only while we wait for one.
   const home=async()=>{if(!open||!ask.hidden)return;try{if((await navigator.permissions.query({name:'clipboard-read'})).state==='granted')setTimeout(()=>li.isConnected&&read(true),150)}catch{}};
   const drop=e=>{if(e.target===$('task')||!open)return;const t=e.clipboardData?.getData('text');if(t){e.preventDefault();take(t);}}; // Ctrl+V anywhere on the page works
   const launch=()=>{
    if(!copyText(full)&&!li.querySelector('.full')){const m=el('textarea',{value:full,readOnly:true,rows:4,className:'full'});two.prepend(el('p',{textContent:'Your browser blocked the copy. Copy this text yourself:'}),m);}
-   open=true;show(two);window.open(SITE[n],'_blank','noopener');
+   open=true;show(two);$('hand').scrollIntoView({block:'start'});window.open(SITE[n],'_blank','noopener');
   };
   go.onclick=again.onclick=launch;put.onclick=()=>read(false);yes.onclick=()=>use(held);retry.onclick=()=>{show(two);box.focus();};
   box.oninput=()=>{clearTimeout(box.t);box.t=setTimeout(()=>take(box.value),300)};
@@ -372,6 +387,14 @@ function paste(n,kind,prompt){
   if(kind==='fix'||kind==='settle')$('turn').textContent=kind==='fix'?'Extra step: some checks failed':'Extra step: one question';
   $('todo').append(li);$('hand').hidden=false;$('hand').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});go.focus({preventScroll:true});
  });
+}
+// Phones often close a tab in the background. The answers are kept in this tab, so the visitor carries on where they were.
+const keep=t=>{try{const k=JSON.parse(sessionStorage.canvasFree||'{}');sessionStorage.canvasFree=JSON.stringify({task:job.task,seat:job.seat,got:k.task===job.task&&JSON.stringify(k.seat)===JSON.stringify(job.seat)?[...(k.got||[]),t]:[t]});}catch{}};
+const forget=()=>{try{sessionStorage.removeItem('canvasFree')}catch{}};
+function resume(){
+ let k;try{k=JSON.parse(sessionStorage.canvasFree||'null')}catch{}
+ if(!k?.task||!Array.isArray(k.got)||!k.got.length)return false;
+ Object.assign(SEAT,k.seat);refresh();$('task').value=k.task;replay=k.got.map(String);demo=false;OR.hand=true;$('need').hidden=true;calls=0;spent=0;work(()=>quick(k.task,false));return true;
 }
 addEventListener('beforeunload',e=>{if(OR.hand&&!$('stop').disabled)e.preventDefault();}); // leaving would lose the steps already done
 
@@ -774,7 +797,7 @@ const QUICK=[['architect','designs'],['tester','writes tests'],['builder','build
 function trail(k){step=k;$('trail').replaceChildren(...QUICK.map(([j,t],i)=>{const l=el('li',{className:i<k?'past':i===k?'now':'',textContent:`${NICE[org(j)]} ${t}`});l.style.setProperty('--c',colors[org(j)]);if(i===k)l.setAttribute('aria-current','step');return l;}));$('turn').textContent=`Your turn: step ${k+1} of ${QUICK.length}`;}
 const lines=(v,n=12)=>list(v).slice(0,n).map(x=>str(x,400)).filter(Boolean);
 async function quick(task,hid){
- job={task,quick:true,sample:false,seat:{...SEAT},log:[],qa:[],rounds:[],sense:[],at:new Date()};lastReply='';
+ job={task,quick:true,sample:false,seat:{...SEAT},log:[],qa:[],rounds:[],sense:[],at:new Date()};earlier=[];
  PHASES=['Design','Tests','Build and test','Sign-off'];
  $('chat').textContent='';$('board').hidden=false;$('out').replaceChildren(...drawOut());phase(0);
  post1('you','architect',task);if(hid)note('The app hid a password, user name or key in your request. It is not in the messages you copy.');
@@ -803,7 +826,7 @@ async function quick(task,hid){
  phase(3);trail(3);
  await signOff(task,1);
  job.doct='## What was tested\nThe app ran every check below on the finished software. A check that fails is run again before it counts.\n## What was not tested\nThe look in detail, saved data after closing the app, and other browsers. Free mode has no code review and no low-level design. The automatic mode has both.';mark1('doct');
- $('trail').textContent='';phase(4);status(job.complete?'Complete':job.works?'Works':'Finished, but not complete');await finish();
+ $('trail').textContent='';phase(4);status(job.complete?'Complete':job.works?'Works':'Finished, but not complete');await finish();forget();
 }
 async function develop(task,sample,hid){
  PHASES=ALLPHASES;$('trail').textContent='';$('turn').textContent='Your turn';
@@ -990,7 +1013,7 @@ function busy(on){if(on)$('space').hidden=false;for(const i of ['run','sample','
 $('stop').onclick=()=>ctl.abort();
 async function work(fn){
  ctl=new AbortController();busy(true);
- try{await fn()}catch(e){status(ctl.signal.aborted?'Stopped':'Stopped: '+e.message);if(job&&!ctl.signal.aborted)note('The team had to stop: '+e.message)}finally{busy(false)}
+ try{await fn()}catch(e){status(ctl.signal.aborted?'Stopped':'Stopped: '+e.message);if(job&&!ctl.signal.aborted)note('The team had to stop: '+e.message)}finally{busy(false);unwait();if(ctl.signal.aborted)forget();}
 }
 let going=false;
 async function go1(how){if(going)return;going=true;const b=['run','sample','byhand'];for(const i of b)$(i).disabled=true;let w;try{w=await begin(how)}finally{if(!w)for(const i of b)$(i).disabled=false;going=false}}
@@ -999,7 +1022,7 @@ async function begin(how){
  if(!demo&&!task){say('Tell the team what to make first, such as a tip calculator.');return $('task').focus();}
  if(!demo&&!LOCAL){await freshPlan();if(!OR.key&&how!=='hand'&&!ready3()){store.set('go','1');return login();} // comes back signed in, and starts by itself
   OR.hand=how==='hand';if(!OR.hand&&!ready3())return needCredit();}
- $('need').hidden=true;calls=0;spent=0;work(()=>how==='hand'?quick(task,task!==typed):develop(demo?'A counter that never goes below zero':task,demo,!demo&&task!==typed));return true;
+ $('need').hidden=true;calls=0;spent=0;if(how==='hand'){replay=[];forget();}work(()=>how==='hand'?quick(task,task!==typed):develop(demo?'A counter that never goes below zero':task,demo,!demo&&task!==typed));return true;
 }
 function needCredit(){$('need').hidden=false;$('need').scrollIntoView({block:'center'});say('You are signed in for all. One thing is missing: credit.');}
 $('run').onclick=()=>go1();$('sample').onclick=()=>go1('sample');$('byhand').onclick=()=>go1('hand');
@@ -1034,5 +1057,5 @@ for(const j in JOBS){
 }
 $('ours').onclick=()=>{Object.assign(SEAT,OURS);saveSeats();$('seat-architect').focus()};
 function saveSeats(){try{localStorage.canvasSeats=JSON.stringify(SEAT)}catch{}refresh();}
-refresh();if(LOCAL)looks();else start();
+refresh();if(LOCAL)looks();else if(!resume())start();
 </script></body></html>

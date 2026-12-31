@@ -12,7 +12,7 @@ Website: https://chetan864.github.io/llm-canvas/
 2. Copy the answer, come back and press **Paste Gemini's answer**. If you allow it once, later answers are picked up by themselves in browsers that support it. The page reads the clipboard only while it waits for an answer.
 3. The next card is for ChatGPT, then Claude, then ChatGPT again. If a check fails, Claude gets one or two more messages.
 
-The three do not discuss with each other in this mode. You get the app, the high-level design with its diagrams, the technology stack, the tester document and the conversation. The page never sees your logins.
+The page tells you if you paste the wrong thing. The answers are kept in the tab until the run ends, so a reload carries on where you were. The three do not discuss with each other in this mode. You get the app, the high-level design with its diagrams, the technology stack, the tester document and the conversation. The page never sees your logins.
 
 ## How the team works
 This is the usual team. You can give any of the three jobs to Claude, ChatGPT or Gemini, including one company for more than one job.
