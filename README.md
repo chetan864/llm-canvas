@@ -6,13 +6,14 @@ Website: https://chetan864.github.io/llm-canvas/
 ## How the team works
 This is the usual team. You can give any of the three jobs to Claude, ChatGPT or Gemini, including one company for more than one job.
 
-1. **Design.** Gemini writes the high-level design, with numbered requirements. It also gives the parts, the entities with their keys and relations, the data flow in phases (Input, Check, Process, Save, Output) and the technology stack. The page checks this for mistakes, sends them back, and draws the three diagrams itself.
-2. **Questions.** Claude and ChatGPT read it, say what they understood, and ask Gemini or each other. Every answer is passed on to the whole team.
-3. **Tests, then the build.** ChatGPT writes the checks from the design. Claude builds the software from the design, the answers and the checks.
-4. **Back and forth.** The page really runs the checks. Failures go back to Claude, up to 4 times. If Claude thinks a check is wrong, it asks ChatGPT, who answers or corrects it.
-5. **Code review.** Gemini, who did not write the code, reviews it. Every finding must quote the code, and the page leaves out a finding whose quote does not exist. What must be fixed goes back to Claude.
-6. **Review.** ChatGPT reviews the software against every requirement, up to three times. To stop it, a claim needs proof: a check that the page runs and that fails. Then it goes back to Claude. If the check passes, the claim is dropped. A claim that no check can show is listed as not proven. Software that passes everything is marked complete. If only small points or doubts are left, the result says it works and lists them.
-7. **Documents.** Claude writes the low-level design from the finished code, and the page looks up every function it names. Claude and ChatGPT also hand over the builder and tester documents.
+1. **Everyday test.** Before there is a design, ChatGPT reads only the request and writes three everyday examples with the answer any person would expect, such as: everyone paid the same, so nobody owes anything. They are worked through the design by hand, and then really run on the software. If the design disagrees, the design changes.
+2. **Design.** Gemini writes the high-level design, with numbered requirements. It also gives the parts, the entities with their keys and relations, the data flow in phases (Input, Check, Process, Save, Output) and the technology stack. The page checks this for mistakes, sends them back, and draws the three diagrams itself.
+3. **Questions.** Claude and ChatGPT read it, say what they understood, and ask Gemini or each other. Every answer is passed on to the whole team.
+4. **Tests, then the build.** ChatGPT writes the checks from the design. Claude builds the software from the design, the answers and the checks.
+5. **Back and forth.** The page really runs the checks. It also looks at the app at three screen widths, for words broken in the middle and pages wider than the screen. Failures go back to Claude, up to 4 times. If Claude thinks a check is wrong, it asks ChatGPT, who answers or corrects it.
+6. **Code review.** Gemini, who did not write the code, reviews it. Every finding must quote the code, and the page leaves out a finding whose quote does not exist. What must be fixed goes back to Claude.
+7. **Review.** ChatGPT reviews the software against every requirement, up to three times. To stop it, a claim needs proof: a check that the page runs and that fails. Then it goes back to Claude. If the check passes, the claim is dropped. A claim that no check can show is listed as not proven. Software that passes everything is marked complete. If only small points or doubts are left, the result says it works and lists them.
+8. **Documents.** Claude writes the low-level design from the finished code, and the page looks up every function it names. Claude and ChatGPT also hand over the builder and tester documents.
 
 ## What you download
 - The software as a folder that opens with a double-click on a laptop. Put online, it installs on a phone or laptop with its own icon and works offline. A guide is inside.

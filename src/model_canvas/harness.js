@@ -7,7 +7,21 @@ function harness(nonce,steps){ // runs inside the sandbox, before the build's ow
  addEventListener('securitypolicyviolation',e=>add(`Blocked by the sandbox: ${e.effectiveDirective} ${e.blockedURI}`));
  const get=id=>document.querySelector(`[data-testid="${id}"]`),shown=e=>!!e&&e.getClientRects().length>0;
  const text=e=>(('value'in e&&e.tagName!=='BUTTON'&&e.tagName!=='LI')?String(e.value):e.innerText||e.textContent||'').trim();
+ // Is a word broken in the middle, or is the page wider than the screen? People see that at once, and no check on text does.
+ function look(){
+  const tiny=e=>{for(;e&&e!==document.body;e=e.parentElement)if(e.getBoundingClientRect().width<=2)return true;return false},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),r=document.createRange();
+  for(let n;n=w.nextNode();){
+   const p=n.parentElement;if(!p||!shown(p)||/^(SCRIPT|STYLE|TEXTAREA|OPTION|PRE|CODE)$/.test(p.tagName)||getComputedStyle(p).hyphens==='auto'||tiny(p))continue;
+   for(const m of n.data.matchAll(/[\p{Script=Latin}\p{N}]{2,16}/gu)){
+    if(/[\p{Script=Latin}\p{N}]/u.test(n.data[m.index+m[0].length]||''))continue; if(n.data.slice(0,m.index).match(/\S*$/)[0].length+n.data.slice(m.index).match(/^\S*/)[0].length>18)continue; // an address or a link may wrap
+    r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=[...r.getClientRects()].filter(x=>x.width>0);
+    if(b.some(x=>Math.abs(x.top-b[0].top)>b[0].height*.6))throw Error(`"${m[0]}" is broken in the middle when the screen is ${innerWidth} px wide`);
+   }
+  }
+  const s=document.scrollingElement;if(s.scrollWidth>innerWidth+2)throw Error(`the page is ${s.scrollWidth} px wide on a screen of ${innerWidth} px, so it has to be moved sideways`);
+ }
  async function step([op,id,v='']){
+  if(op==='look')return look();
   let e,last='';
   for(let i=0;i<15;i++){ // allow up to 1.5s for the page to catch up
    e=get(id);
@@ -45,10 +59,10 @@ function sandboxDoc(html,nonce,steps){
  return`<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><script>(${harness})(${JSON.stringify(nonce)},${JSON.stringify(steps).replace(/</g,'\\u003c')})<\/script>`+html;
 }
 function box(html,steps,nonce=hex()){const f=el('iframe',{title:'Sandboxed build'});f.setAttribute('sandbox','allow-scripts allow-forms');f.srcdoc=sandboxDoc(html,nonce,steps);return f;}
-function runOne(html,steps){
+function runOne(html,steps,wide=800){
  return new Promise(done=>{
   const nonce=hex(),f=box(html,steps,nonce);f.tabIndex=-1;f.setAttribute('aria-hidden','true');
-  f.style.cssText='position:fixed;right:0;bottom:0;width:800px;height:600px;opacity:.01;pointer-events:none;border:0';
+  f.style.cssText='position:fixed;right:0;bottom:0;height:600px;opacity:.01;pointer-events:none;border:0;width:'+wide+'px';
   const end=r=>{clearTimeout(t);removeEventListener('message',on);f.remove();done(r)};
   const on=e=>{if(e.source===f.contentWindow&&e.data?.nonce===nonce)end({errs:[].concat(e.data.errs||[]).map(String),fail:String(e.data.fail||'')})};
   const t=setTimeout(()=>end({errs:[],fail:'did not finish in 25 seconds (endless loop, or it left the page?)'}),25000);
