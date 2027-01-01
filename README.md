@@ -42,6 +42,7 @@ python -m playwright install chromium
 model-canvas api --demo                      # sample replies: no key, no cost, always a counter
 model-canvas build "a bill splitter"         # a real run in the terminal, with ANTHROPIC_API_KEY, OPENAI_API_KEY and GEMINI_API_KEY set, or one of them
 model-canvas app --engine langgraph             # the whole team on your computer. LangGraph is optional: pip install -U "model-canvas[langgraph]"
+model-canvas app --engine microsoft             # the same with Microsoft Agent Framework: pip install -U "model-canvas[microsoft]"
 ```
 
 It can also tell Slack, Teams, Google Chat, email or your AWS, Azure or Google Cloud function when a person is needed or a tool is ready: [deploy/connect](deploy/connect).

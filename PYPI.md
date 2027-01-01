@@ -34,10 +34,18 @@ pip install -U "model-canvas[langgraph]"
 model-canvas app --engine langgraph
 ```
 
+Or with Microsoft's engine, on Python 3.11 or newer:
+
+```
+pip install -U "model-canvas[microsoft]"
+model-canvas app --engine microsoft
+```
+
 Your browser opens the same page as the [website](https://chetan864.github.io/llm-canvas/), running on your own computer. Choose the architect, the builder, the tester and the engine. Press "Watch a sample run" to try it with no key and no cost.
 
 - **Built-in** works exactly as on the website.
 - **LangGraph** saves each answer on your computer, so a stopped run can carry on after you close the app. It can also wait for you to approve the design. Keys are never saved.
+- **Microsoft Agent Framework** does the same as LangGraph, for teams that already build with Microsoft's tools. No Azure or Microsoft account is needed.
 
 [How the engines differ](https://chetan864.github.io/llm-canvas/how-it-works.html#engines), and a [step-by-step runbook](https://chetan864.github.io/llm-canvas/runbook.html#langgraph).
 
@@ -60,7 +68,7 @@ This starts an HTTP API on your computer and prints its address and token. It ca
 
 ## What to expect
 
-It makes small, one-page web tools, not changes to code you already have. `model-canvas app` has finished its first real run with LangGraph. The `build` command and the API have been tested with sample replies and a real browser, but not yet with live models, so please [tell us what breaks](https://github.com/chetan864/llm-canvas/issues).
+It makes small, one-page web tools, not changes to code you already have. `model-canvas app` has finished a first real run with LangGraph and one with Microsoft Agent Framework. The `build` command and the API have been tested with sample replies and a real browser, but not yet with live models, so please [tell us what breaks](https://github.com/chetan864/llm-canvas/issues).
 
 There is also a [website](https://chetan864.github.io/llm-canvas/) that needs no installation, where the three work as architect, builder and tester.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-canvas"
-version = "0.7.1"
+version = "0.8.0"
 description = "Turn a request into a small, tested web tool. Claude, ChatGPT and Gemini discuss it, a person decides, and the build is checked in a real browser."
 readme = "PYPI.md"
 license = "MIT"
@@ -25,6 +25,7 @@ classifiers = [
 test = ["pytest"]
 slack = ["slack_sdk>=3.27"]
 langgraph = ["langgraph>=1.0,<2", "langgraph-checkpoint-sqlite>=3.0,<4"]
+microsoft = ["agent-framework-core>=1.29,<2; python_version>='3.11'"]
 
 [project.urls]
 Homepage = "https://chetan864.github.io/llm-canvas/"

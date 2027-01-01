@@ -1,6 +1,7 @@
 """`model-canvas app`: the website, on this computer, with a choice of engine.
 
-The page is the website's own page. With the Built-in engine it works exactly as it does online. With LangGraph, addon.js sends each message through graph.py.
+The page is the website's own page. With the Built-in engine it works exactly as it does online. With LangGraph or Microsoft
+Agent Framework, addon.js sends each message through graph.py or microsoft.py.
 Only this computer can reach it, and its address holds a secret that changes every time."""
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ ADDON = Path(__file__).with_name("addon.js")
 USUAL = {"architect": "gemini", "builder": "claude", "tester": "chatgpt"}
 CALLS = ("start", "open", "ask", "keep", "gate", "answer", "end", "list", "delete")
 NEED = 'LangGraph is not installed. Run:  pip install -U "model-canvas[langgraph]"'
+NEED_MS = 'Microsoft Agent Framework is not installed. It needs Python 3.11 or newer. Run:  pip install -U "model-canvas[microsoft]"'
 
 
 def page(here):
@@ -31,8 +33,8 @@ def page(here):
     return html[:i].replace(old, "connect-src 'self' https://") + "<script>\n" + addon + "</script>" + html[i:]
 
 
-def make(here, runs=None, port=0):
-    """The server, and the path that only this computer's user is told."""
+def make(here, runs=None, port=0, ms=None):
+    """The server, and the path that only this computer's user is told. runs: the LangGraph runs. ms: the Microsoft ones."""
     secret = "/" + secrets.token_urlsafe(24)
     files = {"/" + f.relative_to(SITE).as_posix(): f for f in SITE.rglob("*") if f.is_file() and f.name != "index.html"}
 
@@ -86,18 +88,19 @@ def make(here, runs=None, port=0):
             p, size = self.inside(), self.headers.get("Content-Length", "")
             if not self.ours() or p is None or self.headers.get("Origin") != "http://" + self.headers.get("Host", ""):
                 return self.json(403, {"error": "not allowed"})
-            what = p[4:] if p.startswith("/lg/") else ""
+            what = p[4:] if p.startswith(("/lg/", "/ms/")) else ""
+            mine, need = (ms, NEED_MS) if p.startswith("/ms/") else (runs, NEED)
             if what not in CALLS or not size.isdigit() or int(size) > 4_000_000 or self.headers.get("Content-Type") != "application/json":
                 return self.json(400, {"error": "that can't be read"})
             try:
                 body = json.loads(self.rfile.read(int(size)))
-                if runs is None:
-                    raise RunError(NEED)
+                if mine is None:
+                    raise RunError(need)
                 if what == "list":
-                    return self.json(200, runs.list())
+                    return self.json(200, mine.list())
                 if not isinstance(body, dict):
                     raise ValueError
-                return self.json(200, runs.ask(body, self.headers.get("X-Key", "")) if what == "ask" else getattr(runs, what)(body))
+                return self.json(200, mine.ask(body, self.headers.get("X-Key", "")) if what == "ask" else getattr(mine, what)(body))
             except RunError as e:
                 return self.json(400, {"error": str(e)})
             except ValueError:
@@ -117,9 +120,18 @@ def langgraph(**more):
     return Runs(**more)
 
 
+def microsoft(**more):
+    """The saved runs, or None when Microsoft Agent Framework isn't installed."""
+    try:
+        from .microsoft import Runs
+    except ImportError:
+        return None
+    return Runs(**more)
+
+
 def setup(sub):
-    p = sub.add_parser("app", help="open the website on this computer, with a choice of engine: built-in or LangGraph")
-    p.add_argument("--engine", choices=("builtin", "langgraph"), default="builtin", help="what carries the messages (default: builtin)")
+    p = sub.add_parser("app", help="open the website on this computer, with a choice of engine: built-in, LangGraph or Microsoft Agent Framework")
+    p.add_argument("--engine", choices=("builtin", "langgraph", "microsoft"), default="builtin", help="what carries the messages (default: builtin)")
     for j, who in USUAL.items():
         p.add_argument("--" + j, choices=("gemini", "claude", "chatgpt"), default=who, help="default: " + who)
     p.add_argument("--port", type=int, default=0, help="default: any free one")
@@ -128,12 +140,14 @@ def setup(sub):
     return p
 
 
-def run(a, runs=langgraph):
+def run(a, runs=langgraph, ms=microsoft):
     try:
-        runs = runs()
+        runs, ms = runs(), ms()
         if a.engine == "langgraph" and runs is None:
             raise RunError(NEED)
-        srv, path = make({"ready": runs is not None, "engine": a.engine, "seat": {j: getattr(a, j) for j in USUAL}}, runs, a.port)
+        if a.engine == "microsoft" and ms is None:
+            raise RunError(NEED_MS)
+        srv, path = make({"ready": runs is not None, "microsoft": ms is not None, "engine": a.engine, "seat": {j: getattr(a, j) for j in USUAL}}, runs, a.port, ms)
     except (RunError, OSError) as e:
         print("model-canvas: %s" % e, file=sys.stderr)
         return 4
