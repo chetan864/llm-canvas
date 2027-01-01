@@ -5,7 +5,7 @@ import argparse
 import sys
 import time
 
-from . import __version__, links, server
+from . import __version__, app, links, server
 from .engine import RunError, Runs
 from .models import Demo, Direct, ModelError
 
@@ -59,6 +59,7 @@ def main(argv=None):
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
     server.setup(sub)
+    app.setup(sub)
     b = sub.add_parser("build", help="build one small tool from the command line")
     b.add_argument("task")
     b.add_argument("--limit", type=float, default=.5, metavar="USD", help="stop before spending more than this (default 0.50)")
