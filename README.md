@@ -51,7 +51,7 @@ The window or app that calls it reads two settings: `CANVAS_URL`, the address pr
 
 To ask, decide and get the finished page inside Slack: `model-canvas api --slack slack.json`. Setup is in [deploy/connect](deploy/connect).
 
-This free version is ready to try and to pilot with one team. It keeps runs in memory, and names sent through the API are not checked. A company edition with sign-in, approvals, history, a monthly budget and your own AI models is built and being tested. It is not on sale yet.
+This free version is ready to try and to pilot with one team. It keeps runs in memory, and names sent through the API are not checked. A company edition with sign-in, approvals, history, a monthly budget and your own AI models is open as a free 30-day pilot: https://chetan864.github.io/llm-canvas/#plans. It hasn't been tried with a live company sign-in yet, and no outside expert has checked its security.
 
 How three AIs work as one team, and how to use the same idea in your own app: https://chetan864.github.io/llm-canvas/how-it-works.html (example: [examples/team.py](examples/team.py))
 
@@ -62,7 +62,7 @@ Setup, every call, safety and a runbook: https://chetan864.github.io/llm-canvas/
 Tests: `pip install ".[test]"`, then `pytest`. The API reuses the website's sandbox code, and a test checks that the two stay the same.
 
 ## Plans
-Everything here is free. Pro and Enterprise add a history, a monthly budget, approvals and company sign-in. They open soon: https://chetan864.github.io/llm-canvas/#plans
+Everything here is free. Pro and Enterprise add a history, a monthly budget, approvals and company sign-in. Pro is on sale, and Enterprise starts with a free pilot: https://chetan864.github.io/llm-canvas/#plans
 
 ## Safety
 - Builds run in a sandboxed frame that cannot read your keys, this page or browser storage, or send network requests. If a build tries to leave its page, Chrome may open a bare connection to that site before the request is blocked.
