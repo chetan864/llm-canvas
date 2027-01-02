@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-canvas"
-version = "0.8.4"
+version = "0.8.5"
 description = "Turn a request into a small, tested web tool. Claude, ChatGPT and Gemini discuss it, a person decides, and the build is checked in a real browser."
 readme = "PYPI.md"
 license = "MIT"
