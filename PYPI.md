@@ -72,6 +72,6 @@ It makes small, one-page web tools, not changes to code you already have. `model
 
 There is also a [website](https://chetan864.github.io/llm-canvas/) that needs no installation, where the three work as architect, builder and tester.
 
-Need it to read from or write to your own database or system, or to handle large amounts of data? [Ask us](mailto:chetan.vs9202@gmail.com?subject=Model%20canvas%20custom%20work) and we can add it. [Pro](https://chetan864.github.io/llm-canvas/buy.html) keeps every run and its cost, for $39 once plus tax. [Enterprise](https://chetan864.github.io/llm-canvas/#plans) adds company sign-in and approvals, and starts with a free 30-day pilot.
+Need it to read from or write to your own database or system, or to handle large amounts of data? We can add it: write to chetan.vs9202@gmail.com. [Pro](https://chetan864.github.io/llm-canvas/buy.html) keeps your API, LangGraph and Microsoft runs, and lists what your API runs cost, for $39 once plus tax ([how to install it](https://chetan864.github.io/llm-canvas/runbook.html#pro)). [Enterprise](https://chetan864.github.io/llm-canvas/company.html) adds company sign-in and approvals, and starts with a free 30-day pilot.
 
-Free and open source under the MIT licence. This whole app is also for sale, to anyone who wants to own it: [write to us](mailto:chetan.vs9202@gmail.com?subject=Buying%20Model%20canvas).
+Free and open source under the MIT licence. This whole app is also for sale, to anyone who wants to own it: write to chetan.vs9202@gmail.com.

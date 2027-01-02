@@ -307,3 +307,10 @@ def test_tests_decide_first_and_a_failed_comparison_keeps_the_tool(monkeypatch):
     r.compare(run.id)
     wait(run, "done")
     assert "it broke" in run.error and run.versions[0]["works"] and r.compare(run.id)
+
+
+def test_a_run_id_never_looks_like_an_option(monkeypatch):
+    """A command that takes a run's ID would read one that starts with a dash as an option."""
+    from model_canvas import engine
+    monkeypatch.setattr(engine.secrets, "token_urlsafe", lambda n=None: "-abc")
+    assert not engine.Run(None, "a counter", {}, 1).id.startswith("-")

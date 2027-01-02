@@ -55,7 +55,7 @@ class Run:
     def __init__(self, llm, task, team, limit, auto=False, check=runner.run_tests, tell=lambda event, run: None):
         self.tell = tell
         self.llm, self.task, self.team, self.limit, self.auto, self.check = llm, task, team, limit, auto, check
-        self.id, self.state, self.step, self.error = secrets.token_urlsafe(16), "working", "waiting for a free slot", ""
+        self.id, self.state, self.step, self.error = "r" + secrets.token_urlsafe(16), "working", "waiting for a free slot", ""
         self.ideas, self.critiques, self.splits, self.versions, self.decision, self.comparison = [], [], [], [], None, None
         self.spent = self.held = 0.0
         self.calls, self.touched, self.stopping, self.lock = 0, time.time(), False, threading.Lock()
